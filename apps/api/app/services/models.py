@@ -117,10 +117,7 @@ class ProviderGateway:
     def _provider_chain(self) -> list[tuple[str, Any, Any, str]]:
         settings = self.settings
         chain: list[tuple[str, Any, Any, str]] = []
-        if settings.gemini_api_key and settings.gemini_model:
-            chain.append(("gemini", settings.gemini_base_url, settings.gemini_api_key, settings.gemini_model))
-        if settings.groq_api_key and settings.groq_model:
-            chain.append(("groq", settings.groq_base_url, settings.groq_api_key, settings.groq_model))
+        # OpenRouter then AIMLAPI are the intended paid path. Gemini and Groq stay optional.
         if settings.openrouter_api_key and settings.openrouter_primary_model:
             chain.append(
                 (
@@ -139,6 +136,10 @@ class ProviderGateway:
                     settings.aimlapi_fallback_model,
                 )
             )
+        if settings.gemini_api_key and settings.gemini_model:
+            chain.append(("gemini", settings.gemini_base_url, settings.gemini_api_key, settings.gemini_model))
+        if settings.groq_api_key and settings.groq_model:
+            chain.append(("groq", settings.groq_base_url, settings.groq_api_key, settings.groq_model))
         return chain
 
     async def _complete_with_fallback(self, request: ModelRequest, run_id: str | None) -> ModelResult:

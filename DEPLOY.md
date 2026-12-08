@@ -64,8 +64,8 @@ Optional model keys (Dashboard → the service → Environment). Leave them empt
 | :--- | :--- | :--- |
 | `GEMINI_API_KEY` | [Google AI Studio](https://aistudio.google.com/apikey) | No credit card. The console shows the current quota. Default model `gemini-2.5-flash`. |
 | `GROQ_API_KEY` | [Groq console](https://console.groq.com/keys) | No credit card. Used only if Gemini is missing or fails. |
-| `OPENROUTER_API_KEY` | [OpenRouter](https://openrouter.ai/keys) | Set `OPENROUTER_PRIMARY_MODEL` to a `:free` model (the blueprint sets `google/gemma-2-9b-it:free`). Free models are rate-limited and sometimes unavailable. |
-| `AIMLAPI_API_KEY` | AIMLAPI | Paid fallback from the old deploy. Leave empty. |
+| `OPENROUTER_API_KEY` | [OpenRouter keys](https://openrouter.ai/keys) | Primary. Default model is `google/gemini-2.5-flash` (low cost, structured JSON). Set `OPENROUTER_PRIMARY_MODEL` to a `:free` model if the key has no balance. |
+| `AIMLAPI_API_KEY` | [AIMLAPI](https://aimlapi.com/) | Fallback only, after OpenRouter fails. Default model `gpt-4o-mini`. |
 
 After adding a key, save. Render restarts the service. You do not rebuild the image for env changes.
 

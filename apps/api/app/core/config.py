@@ -86,10 +86,11 @@ class Settings(BaseSettings):
     groq_model: str = "llama-3.3-70b-versatile"
     openrouter_api_key: SecretStr | None = None
     openrouter_base_url: AnyHttpUrl = "https://openrouter.ai/api/v1"
-    openrouter_primary_model: str = Field(default="openai/gpt-4.1-mini")
+    # Cheap structured-output model. Override with a :free model if the key has no balance.
+    openrouter_primary_model: str = Field(default="google/gemini-2.5-flash")
     aimlapi_api_key: SecretStr | None = None
     aimlapi_base_url: AnyHttpUrl = "https://api.aimlapi.com/v1"
-    aimlapi_fallback_model: str = Field(default="gpt-4.1-mini")
+    aimlapi_fallback_model: str = Field(default="gpt-4o-mini")
 
     otel_exporter_otlp_endpoint: AnyHttpUrl | None = None
     otel_service_name: str = "planproof-api"

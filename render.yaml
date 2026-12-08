@@ -26,7 +26,9 @@ services:
       - key: GROQ_MODEL
         value: llama-3.3-70b-versatile
       - key: OPENROUTER_PRIMARY_MODEL
-        value: google/gemma-2-9b-it:free
+        value: google/gemini-2.5-flash
+      - key: AIMLAPI_FALLBACK_MODEL
+        value: gpt-4o-mini
       - key: MONGODB_URI
         sync: false
       - key: SESSION_SECRET

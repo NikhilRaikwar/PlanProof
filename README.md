@@ -72,7 +72,7 @@ One historical production run is recorded in [docs/production-readiness.md](docs
 | API | Python 3.12, FastAPI, Pydantic v2, uv |
 | Orchestration | LangGraph state machine in `apps/api/app/workflow/engine.py` |
 | State | MongoDB (Atlas M0 in the free deploy) |
-| Models | Gemini, Groq, OpenRouter, then AIMLAPI. OpenAI-compatible chat completions. 7-day response cache. |
+| Models | OpenRouter `google/gemini-2.5-flash`, then AIMLAPI `gpt-4o-mini`. Optional Gemini and Groq keys. 7-day response cache. |
 | Tests | pytest, Ruff, Playwright |
 
 ## Quickstart
