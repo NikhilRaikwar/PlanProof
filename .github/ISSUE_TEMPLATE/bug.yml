@@ -1,0 +1,19 @@
+name: Bug
+description: Something in PlanProof behaved differently from the code or the docs
+title: "bug: "
+labels: []
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw. Include the run id if you have one.
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Where
+      description: Local, Render, or Vercel. Do not paste API keys, Mongo URIs, or session tokens.
+    validations:
+      required: true

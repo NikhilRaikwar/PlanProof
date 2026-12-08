@@ -1,41 +1,33 @@
+# Local stack for the free-tier runtime: one API process runs verification inline.
+# The legacy Redis/dramatiq worker is not part of this path.
 services:
-  redis:
-    image: redis:7.4-alpine
-    command: ["redis-server", "--appendonly", "no"]
+  mongo:
+    image: mongo:7
     ports:
-      - "127.0.0.1:6379:6379"
+      - "127.0.0.1:27017:27017"
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
       interval: 5s
-      timeout: 3s
-      retries: 10
+      timeout: 5s
+      retries: 12
 
   api:
     build:
       context: .
       dockerfile: apps/api/Dockerfile
-    env_file: .env
     environment:
       PLANPROOF_ENV: development
+      PLANPROOF_RUNTIME_ROLE: api
+      PLANPROOF_EXECUTION_MODE: inline
+      PLANPROOF_DEMO_MODE: "true"
       PLANPROOF_WEB_ORIGINS: http://localhost:3000
-      REDIS_URL: redis://redis:6379/0
+      MONGODB_URI: mongodb://mongo:27017
+      MONGODB_DATABASE: planproof
+      SESSION_SECRET: local-dev-session-secret-32chars
     ports:
       - "8000:8080"
     depends_on:
-      redis:
-        condition: service_healthy
-
-  worker:
-    build:
-      context: .
-      dockerfile: apps/api/Dockerfile
-    command: [".venv/bin/dramatiq", "app.workflow.worker"]
-    env_file: .env
-    environment:
-      PLANPROOF_ENV: development
-      REDIS_URL: redis://redis:6379/0
-    depends_on:
-      redis:
+      mongo:
         condition: service_healthy
 
   web:
@@ -43,6 +35,8 @@ services:
       context: .
       args:
         NEXT_PUBLIC_PLANPROOF_API_URL: http://localhost:8000
+    environment:
+      PLANPROOF_API_URL: http://api:8080
     ports:
       - "3000:8080"
     depends_on:

@@ -11,6 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.api import (
+    demo,
     evaluations,
     github,
     health,
@@ -60,6 +61,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app_instance: FastAPI) -> AsyncIterator[None]:
+        from app.api.internal_tasks import TaskPayload, run_verification_job
+        from app.services.inline_executor import configure_inline_executor
+
+        async def _run_inline(run_id: str, execution_generation: int) -> None:
+            await run_verification_job(
+                mongo,
+                runtime_settings,
+                run_id,
+                TaskPayload(run_id=run_id, execution_generation=execution_generation),
+            )
+
+        configure_inline_executor(_run_inline)
         try:
             # Connection creation is lazy; this does not make /health/live depend on Atlas.
             await mongo.connect()
@@ -174,8 +187,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         CORSMiddleware,
         allow_origins=runtime_settings.web_origins,
         allow_credentials=True,
-        allow_methods=["GET", "POST"],
-        allow_headers=["Content-Type", "Idempotency-Key"],
+        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_headers=["Authorization", "Content-Type", "Idempotency-Key", "X-Request-ID"],
     )
 
     configure_observability(runtime_settings, app)
@@ -183,6 +196,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     if runtime_settings.planproof_runtime_role == "api":
         app.include_router(github.router)
+        app.include_router(demo.router)
         app.include_router(projects.router)
         app.include_router(snapshots.router)
         app.include_router(verification.router)
@@ -197,6 +211,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             )
         # Development fallback: mount all routes for testing
         app.include_router(github.router)
+        app.include_router(demo.router)
         app.include_router(projects.router)
         app.include_router(snapshots.router)
         app.include_router(verification.router)

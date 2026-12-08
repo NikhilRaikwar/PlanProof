@@ -11,7 +11,7 @@ CASE_DIRECTORY = Path(__file__).parents[3] / "evals" / "cases" / "v1"
 def test_versioned_case_set_has_meaningful_breadth() -> None:
     cases = load_cases(CASE_DIRECTORY)
 
-    assert len(cases) >= 20
+    assert len(cases) == 27
     assert len({case.case_id for case in cases}) == len(cases)
     tags = {tag for case in cases for tag in case.tags}
     assert {"schema", "security", "provider", "human", "budgets"} <= tags

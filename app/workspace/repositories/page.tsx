@@ -49,7 +49,7 @@ export default function RepositoriesPage() {
     setError('')
     try {
       const [projects, ghRepos] = await Promise.all([
-        api.workspaceProjects().catch(() => api.projects().catch(() => [])),
+        api.workspaceProjects(Boolean(session?.demo)).catch(() => api.projects().catch(() => [])),
         api.githubRepositories().catch(() => [])
       ])
 

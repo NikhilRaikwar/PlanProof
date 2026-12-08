@@ -202,7 +202,24 @@ export type RunProjection = {
 }
 
 export type EvaluationRun = { eval_run_id: string; timestamp: string; sample_count: number; metrics: Record<string, number>; limitations: string[] }
-export type Session = { connected: true; account_login: string; installation_id: number; session_token?: string }
+export type Session = {
+  connected: true
+  account_login: string
+  installation_id: number
+  session_token?: string
+  demo?: boolean
+  project_id?: string
+  snapshot_id?: string
+  change_request?: string
+  candidate_plan?: string
+}
+export type DemoBrief = {
+  fixture_id: string
+  change_request: string
+  candidate_plan: string
+  replay: boolean
+  note: string
+}
 export type GitHubRepository = { id: number; owner: string; name: string; full_name: string; private: boolean; default_branch: string }
 export type GitHubRef = { name: string; commit_sha: string }
 
@@ -228,13 +245,17 @@ export function setStoredSessionToken(token: string | null) {
 }
 
 function getBaseUrl(): string {
+  // Prefer the public API origin so a sleeping free-tier host can cold-start in the
+  // browser. A same-origin rewrite is the fallback when that variable is unset.
+  const configured = (process.env.NEXT_PUBLIC_PLANPROOF_API_URL || '').replace(/\/$/, '')
+  if (configured) return configured
   if (typeof window !== 'undefined') {
     if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
       return ''
     }
-    return (process.env.NEXT_PUBLIC_PLANPROOF_API_URL || 'http://127.0.0.1:8000').replace(/\/$/, '')
+    return 'http://127.0.0.1:8000'
   }
-  return (process.env.PLANPROOF_API_URL || process.env.NEXT_PUBLIC_PLANPROOF_API_URL || '').replace(/\/$/, '')
+  return (process.env.PLANPROOF_API_URL || '').replace(/\/$/, '')
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -285,6 +306,23 @@ export const api = {
     const base = getBaseUrl()
     return `${base}/v1/auth/github/connect`
   },
+  demoBrief: () => request<DemoBrief>('/demo/brief'),
+  startDemo: async () => {
+    const sess = await request<Session>('/auth/demo', { method: 'POST', body: '{}' })
+    if (sess.session_token) {
+      setStoredSessionToken(sess.session_token)
+    }
+    if (typeof window !== 'undefined' && sess.change_request && sess.candidate_plan) {
+      sessionStorage.setItem(
+        'planproof:demo-brief',
+        JSON.stringify({
+          change_request: sess.change_request,
+          candidate_plan: sess.candidate_plan,
+        })
+      )
+    }
+    return sess
+  },
   githubRepositories: () => request<GitHubRepository[]>('/github/repositories'),
   githubRefs: (repositoryId: number) => request<GitHubRef[]>(`/github/repositories/${repositoryId}/refs`),
   createConnectedSnapshot: (repositoryId: number, requested_ref?: string) => request<Snapshot>(`/github/repositories/${repositoryId}/snapshots`, { method: 'POST', body: JSON.stringify({ requested_ref }) }),
@@ -304,5 +342,10 @@ export const api = {
   revisedPlan: (runId: string) => request<RevisedPlan | null>(`/verification-runs/${runId}/revised-plan`),
   revisedPlans: (runId: string) => request<RevisedPlan[]>(`/verification-runs/${runId}/revised-plans`),
   latestEvaluation: () => request<EvaluationRun>('/evaluations/latest'),
-  eventsUrl: (id: string) => `${getBaseUrl()}/v1/verification-runs/${id}/events`,
+  eventsUrl: (id: string) => {
+    const token = getStoredSessionToken()
+    const base = `${getBaseUrl()}/v1/verification-runs/${id}/events`
+    if (!token) return base
+    return `${base}?access_token=${encodeURIComponent(token)}`
+  },
 }

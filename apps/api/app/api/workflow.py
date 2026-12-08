@@ -209,6 +209,35 @@ async def dispatch_verification_run(
         return False
 
     execution_gen = claimed.get("execution_generation", 0)
+    if settings.planproof_execution_mode == "inline":
+        from app.services.inline_executor import schedule_inline_verification
+
+        success = schedule_inline_verification(run_id, execution_gen)
+        if success:
+            await database.verification_runs.update_one(
+                {"id": run_id},
+                {
+                    "$set": {
+                        "enqueue_state": "DISPATCHED",
+                        "dispatch_claimed_at": None,
+                        "updated_at": datetime.now(UTC),
+                    }
+                },
+            )
+            return True
+        await database.verification_runs.update_one(
+            {"id": run_id},
+            {
+                "$set": {
+                    "enqueue_state": "DISPATCH_FAILED",
+                    "dispatch_claimed_at": None,
+                    "dispatch_error": "inline executor is not configured",
+                    "updated_at": datetime.now(UTC),
+                }
+            },
+        )
+        return False
+
     dispatcher = CloudTasksDispatcher(settings)
     try:
         success = await dispatcher.dispatch_run(run_id, execution_generation=execution_gen)
@@ -540,6 +569,9 @@ async def get_run_events(
     events = await RunRepository(mongo).list_events(run_id, last_event_id)
 
     async def stream():
+        # The handler sends the backlog and closes. Ask EventSource to wait
+        # before reconnecting so a free-tier API is not polled in a tight loop.
+        yield "retry: 15000\n\n"
         for event in events:
             payload = json.dumps({"type": event.event_type, "summary": event.summary})
             yield f"id: {event.sequence}\nevent: {event.event_type}\ndata: {payload}\n\n"

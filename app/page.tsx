@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
+import { useRouter } from 'next/navigation'
 import { motion, type Variants } from 'framer-motion'
 import { 
   ArrowRight, 
@@ -18,7 +19,7 @@ import {
   Cpu
 } from 'lucide-react'
 import Link from 'next/link'
-import { api } from '@/lib/api'
+import { api, ApiError } from '@/lib/api'
 import { StructuredData } from '@/components/structured-data'
 
 // Animation variants
@@ -77,6 +78,28 @@ function PlayIcon({ className = "w-3 h-3", size = 11 }: { className?: string; si
 // SCENE 1: HERO SECTION
 // -------------------------------------------------------------
 function HeroSection({ connected }: { connected: boolean }) {
+  const router = useRouter()
+  const [startingDemo, setStartingDemo] = useState(false)
+  const [demoError, setDemoError] = useState('')
+
+  async function startBundledDemo() {
+    setDemoError('')
+    setStartingDemo(true)
+    try {
+      await api.startDemo()
+      router.push('/workspace/new-verification?demo=1')
+    } catch (error) {
+      const message = error instanceof ApiError ? error.message : 'The demo API is unavailable.'
+      setDemoError(
+        message === 'PlanProof backend is unavailable.'
+          ? 'The API is not reachable yet. On the free host it wakes about a minute after the first request. Try again shortly.'
+          : message
+      )
+    } finally {
+      setStartingDemo(false)
+    }
+  }
+
   return (
     <section className="scene-hero scene-hero-centered" id="hero">
       <div className="hero-ambient-glow hero-glow-left" aria-hidden="true" />
@@ -120,6 +143,14 @@ function HeroSection({ connected }: { connected: boolean }) {
                 <ArrowRight className="w-3.5 h-3.5" />
               </a>
             )}
+            <button
+              type="button"
+              className="btn-secondary-light"
+              onClick={() => void startBundledDemo()}
+              disabled={startingDemo}
+            >
+              <span>{startingDemo ? 'Starting demo…' : 'Try the bundled demo'}</span>
+            </button>
             <a href="#how-it-works" className="btn-secondary-light">
               <div className="play-icon-circle-light">
                 <PlayIcon className="w-2.5 h-2.5 fill-current ml-0.5" />
@@ -127,6 +158,11 @@ function HeroSection({ connected }: { connected: boolean }) {
               <span>How it works</span>
             </a>
           </motion.div>
+          {demoError ? (
+            <p className="hero-trust-note" role="alert">
+              {demoError}
+            </p>
+          ) : null}
 
           {/* Trust Points */}
           <motion.div variants={fadeInUp} className="hero-trust-note">

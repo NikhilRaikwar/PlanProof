@@ -998,30 +998,42 @@ class VerificationWorkflow:
                 l_end = min(len(lines), prev_ev.get("line_end", len(lines)))
                 snippet = "\n".join(lines[l_start - 1 : l_end])
 
-                if check_evidence_sufficiency(
-                    obligation, p, snippet, prev_ev.get("matched_query") or p
-                ):
+                # Reuse only when this obligation's own query is sufficient.
+                # The previous match query can sit inside the snippet without proving the new claim.
+                reused = None
+                for query, terminal, desc in extract_obligation_queries(obligation):
+                    if check_evidence_sufficiency(obligation, p, snippet, query):
+                        reused = (query, terminal, desc)
+                        break
+                if reused is not None:
+                    query, terminal, desc = reused
+                    contradicts = terminal == ObligationStatus.DISPROVED
                     evidence = await EvidenceAuthority(self.verification).issue_source_range(
                         snapshot_id=run.snapshot_id,
                         run_id=run.id,
                         obligation_id=obligation.id,
-                        matched_query=prev_ev.get("matched_query") or p,
-                        relationship="SUPPORTS",
+                        matched_query=query,
+                        relationship="CONTRADICTS" if contradicts else "SUPPORTS",
                         tool_run_id=prev_ev["source_tool_run_id"],
                         path=p,
                         line_start=l_start,
                         line_end=l_end,
-                        summary=f"Reused verified source fact in {p}:{l_start}-{l_end}",
+                        summary=f"Reused source fact ({desc}) in {p}:{l_start}-{l_end}",
                     )
                     await EvidenceAuthority(self.verification).validate(evidence.id)
-                    obligation.evidence_ids.append(evidence.id)
-                    obligation.status = ObligationStatus.VERIFIED
+                    if contradicts:
+                        obligation.counter_evidence_ids.append(evidence.id)
+                    else:
+                        obligation.evidence_ids.append(evidence.id)
+                    obligation.status = terminal
                     await self._event(
                         run.id,
                         "evidence_added",
-                        f"Reused existing snapshot evidence from {p}:{l_start}-{l_end}",
+                        f"Reused snapshot evidence from {p}:{l_start}-{l_end}",
                     )
-                    await self._event(run.id, "obligation_completed", "Obligation became VERIFIED")
+                    await self._event(
+                        run.id, "obligation_completed", f"Obligation became {terminal}"
+                    )
                     return
         except Exception:
             pass

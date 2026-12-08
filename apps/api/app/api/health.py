@@ -17,6 +17,9 @@ class HealthResponse(BaseModel):
     status: str
     mongo: str | None = None
     queue: str | None = None
+    execution_mode: str | None = None
+    demo_mode: bool | None = None
+    model_providers: list[str] | None = None
 
 
 @router.get("/live", response_model=HealthResponse)
@@ -43,5 +46,16 @@ async def ready(
             detail="required dependency is unavailable",
         ) from exc
 
-    queue_status = "cloud_tasks" if request.app.state.settings.planproof_verification_enabled else "disabled"
-    return HealthResponse(status="ok", mongo="ok", queue=queue_status)
+    settings = request.app.state.settings
+    if not settings.planproof_verification_enabled:
+        queue_status = "disabled"
+    else:
+        queue_status = settings.planproof_execution_mode
+    return HealthResponse(
+        status="ok",
+        mongo="ok",
+        queue=queue_status,
+        execution_mode=settings.planproof_execution_mode,
+        demo_mode=settings.planproof_demo_mode,
+        model_providers=settings.configured_model_provider_names(),
+    )

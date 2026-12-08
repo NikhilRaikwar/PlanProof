@@ -1,3 +1,11 @@
+"""Legacy Redis/dramatiq worker.
+
+The free deployment and current production path do not use this module.
+Verification runs either in-process (`PLANPROOF_EXECUTION_MODE=inline`) or via
+Cloud Tasks (`app.api.internal_tasks`). Kept because an integration test imports
+`_execute`.
+"""
+
 import asyncio
 import logging
 

@@ -45,7 +45,9 @@ const nextConfig = {
     ]
   },
   async rewrites() {
-    const apiTarget = process.env.PLANPROOF_API_URL || 'https://planproof-api-530622821497.asia-south1.run.app'
+    // Browser calls stay on this origin. Set PLANPROOF_API_URL to the public API
+    // before `next build`. The old Cloud Run default is offline.
+    const apiTarget = process.env.PLANPROOF_API_URL || 'http://127.0.0.1:8000'
     return [
       {
         source: '/v1/:path*',
