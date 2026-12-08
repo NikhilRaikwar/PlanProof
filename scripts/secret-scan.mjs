@@ -2,7 +2,9 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 
 const patterns = [
-  /mongodb\+srv:\/\/[^\s"']+/i,
+  // A real Atlas URI has a host or user after the scheme. A docs mention of
+  // `mongodb+srv://` with nothing after it is not a credential.
+  /mongodb\+srv:\/\/[a-z0-9][^\s"'`]{7,}/i,
   /-----BEGIN (?:RSA |OPENSSH )?PRIVATE KEY-----/,
   /(?:OPENROUTER_API_KEY|AIMLAPI_API_KEY|GEMINI_API_KEY|GROQ_API_KEY|SESSION_SECRET|MONGODB_URI|REDIS_URL)\s*=\s*(?!["']?(?:$|\$\{|<|YOUR_|CHANGEME|local-dev-|mongodb:\/\/(?:127\.0\.0\.1|localhost|mongo)(?::|\/|$)))["']?[^\s"']{12,}/,
 ]
