@@ -1,8 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Cloud Run containers use the minimal standalone server output. Build-time
-  // type errors intentionally fail the build; production must not mask them.
-  output: 'standalone',
+  // Docker and Cloud Run use the standalone server. Vercel builds its own
+  // output and fails if standalone is forced (missing next-server.js.nft.json).
+  ...(process.env.VERCEL ? {} : { output: 'standalone' }),
   images: {
     unoptimized: true,
   },
