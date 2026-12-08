@@ -2,7 +2,7 @@
 
 PlanProof verifies an AI-generated engineering plan against an exact repository snapshot, separates proposed future actions from present-state facts, and returns an evidence-grounded advisory implementation plan before coding begins.
 
-PlanProof uses one bounded, auditable verification orchestrator rather than a multi-agent swarm. A run is immutable with respect to project, snapshot, and plan version. MongoDB Atlas is the canonical system of record; Cloud Tasks provides durable serverless asynchronous dispatch to scale-to-zero Cloud Run workers.
+PlanProof uses one bounded, auditable verification orchestrator rather than a multi-agent swarm. A run is immutable with respect to project, snapshot, and plan version. MongoDB is the canonical system of record. The free deployment runs that worker in the API process (`PLANPROOF_EXECUTION_MODE=inline`). Cloud Tasks remains the optional GCP dispatcher and is not required to boot.
 
 ```mermaid
 flowchart TD

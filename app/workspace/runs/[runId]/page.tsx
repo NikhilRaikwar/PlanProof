@@ -116,7 +116,7 @@ export default function RunReportPage() {
 
   useEffect(() => {
     if (!projection || terminalStatuses.has(projection.run.status)) return
-    const source = new EventSource(api.eventsUrl(runId))
+    const source = new EventSource(api.eventsUrl(runId), { withCredentials: true })
     source.onopen = () => setStreamState('live')
     const receive = (event: MessageEvent) => {
       setEvents(old => old.some(item => item.startsWith(`${event.lastEventId}:`)) ? old : [...old, `${event.lastEventId}:${event.data}`])

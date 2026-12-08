@@ -375,6 +375,7 @@ async def claim_session(
             "account_login": session["account_login"],
             "installation_id": session["installation_id"],
             "session_token": payload.session_token,
+            "demo": bool(session.get("demo")),
         }
     )
     resp.set_cookie(
@@ -397,6 +398,7 @@ async def session_status(
         "connected": True,
         "account_login": session["account_login"],
         "installation_id": session["installation_id"],
+        "demo": bool(session.get("demo")),
     }
 
 

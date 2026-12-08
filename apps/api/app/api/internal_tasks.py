@@ -186,11 +186,20 @@ async def execute_verification_task(
     _caller: Annotated[dict, Depends(verify_tasks_invoker_auth)],
     payload: TaskPayload | None = None,
 ) -> dict[str, Any]:
-    """Execute a verification run invoked by Google Cloud Tasks.
-    
-    Reloads all canonical state from MongoDB. Uses atomic state & lease fencing so duplicate
-    or stale generation deliveries do not cause duplicate workflow executions. Returns
-    retryable HTTP 503 if another execution claim is currently active and unexpired.
+    """Cloud Tasks entrypoint. The inline executor calls run_verification_job directly."""
+    return await run_verification_job(mongo, settings, run_id, payload)
+
+
+async def run_verification_job(
+    mongo: MongoManager,
+    settings: Settings,
+    run_id: str,
+    payload: TaskPayload | None = None,
+) -> dict[str, Any]:
+    """Execute a verification run from durable MongoDB state.
+
+    Cloud Tasks and the in-process inline executor both use this. Lease fencing
+    makes duplicate or stale deliveries safe.
     """
     database = mongo.database()
     quota_service = QuotaService(database, settings)

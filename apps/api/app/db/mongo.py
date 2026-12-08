@@ -20,6 +20,11 @@ class MongoManager:
     def is_configured(self) -> bool:
         return self._settings.mongo_is_configured
 
+    @property
+    def client(self) -> AsyncMongoClient | None:
+        """Expose the client so quota writes can use a replica-set transaction on Atlas."""
+        return self._client
+
     async def connect(self) -> None:
         if not self.is_configured or self._client is not None:
             return

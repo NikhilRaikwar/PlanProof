@@ -53,6 +53,15 @@ def _extract_session_token(request: Request, cookie_param: str | None, settings:
         if validated:
             return validated
 
+    # EventSource cannot set Authorization. Accept the same signed token on the
+    # events stream only, so a cross-origin demo can subscribe.
+    if request.url.path.endswith("/events"):
+        query_token = request.query_params.get("access_token")
+        if query_token:
+            validated = validate_signed_cookie(query_token, settings)
+            if validated:
+                return validated
+
     # 2. Check Authorization: Bearer <signed_token> header
     auth = request.headers.get("Authorization")
     if auth and auth.startswith("Bearer "):

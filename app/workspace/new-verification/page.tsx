@@ -25,7 +25,7 @@ type SnapshotRow = {
 
 export default function NewVerificationPage() {
   const router = useRouter()
-  const { selectedRepo, selectRepository } = useWorkspace()
+  const { selectedRepo, selectRepository, session, loading: workspaceLoading } = useWorkspace()
   const [rows, setRows] = useState<SnapshotRow[]>([])
   const [selectedSnapshotId, setSelectedSnapshotId] = useState('')
   const [changeRequest, setChangeRequest] = useState('')
@@ -36,9 +36,10 @@ export default function NewVerificationPage() {
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
+    if (workspaceLoading) return
     void (async () => {
       try {
-        const ps = await api.workspaceProjects().catch(() => api.projects().catch(() => []))
+        const ps = await api.workspaceProjects(Boolean(session?.demo)).catch(() => api.projects().catch(() => []))
         const pairs: SnapshotRow[] = []
 
         await Promise.all(
@@ -74,13 +75,31 @@ export default function NewVerificationPage() {
         if (chosen) {
           setSelectedSnapshotId(chosen.snapshot.id)
         }
+        const demoRequested =
+          typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('demo') === '1'
+        if (demoRequested && !changeRequest && !candidatePlan) {
+          let brief: { change_request?: string; candidate_plan?: string } | null = null
+          const stored = sessionStorage.getItem('planproof:demo-brief')
+          if (stored) {
+            try {
+              brief = JSON.parse(stored) as { change_request?: string; candidate_plan?: string }
+            } catch {
+              brief = null
+            }
+          }
+          if (!brief) {
+            brief = await api.demoBrief().catch(() => null)
+          }
+          if (brief?.change_request) setChangeRequest(brief.change_request)
+          if (brief?.candidate_plan) setCandidatePlan(brief.candidate_plan)
+        }
       } catch (e) {
         setError(e instanceof ApiError ? e.message : 'Could not load repository snapshots.')
       } finally {
         setLoading(false)
       }
     })()
-  }, [])
+  }, [workspaceLoading, session?.demo])
 
   const handleStart = async (e: React.FormEvent) => {
     e.preventDefault()

@@ -1,17 +1,23 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
+import logging
 import random
 import time
+from datetime import UTC, datetime, timedelta
 from typing import Any, Protocol
 
 import httpx
 from pydantic import BaseModel, Field
 
 from app.core.config import Settings
+from app.demo.catalog import replay_content, replay_matches
 from app.domain.verification import ModelCall
 from app.repositories.verification import VerificationRepository
+
+logger = logging.getLogger(__name__)
 
 
 class ModelBudgetExceededError(RuntimeError):
@@ -71,27 +77,12 @@ class ProviderGateway:
                         f"run model call budget exceeded (max {self.settings.verification_max_model_calls})"
                     )
 
-        try:
-            result = await self._attempt(
-                "openrouter",
-                self.settings.openrouter_base_url,
-                self.settings.openrouter_api_key,
-                self.settings.openrouter_primary_model,
-                request,
-                run_id=run_id,
-            )
-        except Exception:
-            if not self.settings.aimlapi_api_key:
-                raise
-            result = await self._attempt(
-                "aimlapi",
-                self.settings.aimlapi_base_url,
-                self.settings.aimlapi_api_key,
-                self.settings.aimlapi_fallback_model,
-                request,
-                run_id=run_id,
-                fallback=True,
-            )
+        cached = await self._read_cache(request)
+        if cached is not None:
+            result = cached
+        else:
+            result = await self._complete_with_fallback(request, run_id=run_id)
+            await self._write_cache(request, result)
 
         if self.verification:
             # Authoritative accounting in single location
@@ -122,6 +113,126 @@ class ProviderGateway:
                 )
             )
         return result
+
+    def _provider_chain(self) -> list[tuple[str, Any, Any, str]]:
+        settings = self.settings
+        chain: list[tuple[str, Any, Any, str]] = []
+        # OpenRouter then AIMLAPI are the intended paid path. Gemini and Groq stay optional.
+        if settings.openrouter_api_key and settings.openrouter_primary_model:
+            chain.append(
+                (
+                    "openrouter",
+                    settings.openrouter_base_url,
+                    settings.openrouter_api_key,
+                    settings.openrouter_primary_model,
+                )
+            )
+        if settings.aimlapi_api_key and settings.aimlapi_fallback_model:
+            chain.append(
+                (
+                    "aimlapi",
+                    settings.aimlapi_base_url,
+                    settings.aimlapi_api_key,
+                    settings.aimlapi_fallback_model,
+                )
+            )
+        if settings.gemini_api_key and settings.gemini_model:
+            chain.append(("gemini", settings.gemini_base_url, settings.gemini_api_key, settings.gemini_model))
+        if settings.groq_api_key and settings.groq_model:
+            chain.append(("groq", settings.groq_base_url, settings.groq_api_key, settings.groq_model))
+        return chain
+
+    async def _complete_with_fallback(self, request: ModelRequest, run_id: str | None) -> ModelResult:
+        providers = self._provider_chain()
+        last_error: Exception | None = None
+        for index, (provider, base_url, key, model) in enumerate(providers):
+            try:
+                return await self._attempt(
+                    provider,
+                    base_url,
+                    key,
+                    model,
+                    request,
+                    run_id=run_id,
+                    fallback=index > 0,
+                )
+            except ModelBudgetExceededError:
+                raise
+            except Exception as exc:
+                last_error = exc
+                logger.warning(
+                    "model_provider_failed provider=%s error_type=%s", provider, type(exc).__name__
+                )
+        replay = self._demo_replay_result(request)
+        if replay is not None:
+            logger.info("demo_replay_served reason=%s", "provider_unavailable" if providers else "no_provider")
+            return replay
+        if not providers:
+            raise ProviderUnavailable(
+                "No model provider is configured. Set GEMINI_API_KEY, GROQ_API_KEY, or OPENROUTER_API_KEY. "
+                "The bundled payments demo still runs when PLANPROOF_DEMO_MODE=true."
+            )
+        raise ProviderUnavailable(
+            "Every configured model provider failed. Check the key, quota, and model name. "
+            "The bundled payments demo still runs when PLANPROOF_DEMO_MODE=true."
+        ) from last_error
+
+    def _demo_replay_result(self, request: ModelRequest) -> ModelResult | None:
+        if not self.settings.planproof_demo_mode or not replay_matches(request.user):
+            return None
+        return ModelResult(
+            provider="demo-replay",
+            model="bundled-payments-fixture",
+            content=replay_content(),
+            latency_ms=0,
+            retry_count=0,
+            used_fallback=True,
+        )
+
+    async def _read_cache(self, request: ModelRequest) -> ModelResult | None:
+        if not self.settings.planproof_model_cache or self.verification is None:
+            return None
+        digest = _prompt_digest(request)
+        try:
+            hit = await self.verification.database.model_response_cache.find_one({"digest": digest})
+        except Exception:
+            return None
+        if not hit or not hit.get("content") or hit.get("provider") == "demo-replay":
+            return None
+        return ModelResult(
+            provider="cache",
+            model=str(hit.get("model") or "cache"),
+            content=str(hit["content"]),
+            latency_ms=0,
+            retry_count=0,
+            used_fallback=False,
+        )
+
+    async def _write_cache(self, request: ModelRequest, result: ModelResult) -> None:
+        if (
+            not self.settings.planproof_model_cache
+            or self.verification is None
+            or result.provider in {"cache", "demo-replay"}
+            or not result.content
+        ):
+            return
+        digest = _prompt_digest(request)
+        try:
+            await self.verification.database.model_response_cache.update_one(
+                {"digest": digest},
+                {
+                    "$set": {
+                        "digest": digest,
+                        "content": result.content,
+                        "provider": result.provider,
+                        "model": result.model,
+                        "expires_at": datetime.now(UTC) + timedelta(days=7),
+                    }
+                },
+                upsert=True,
+            )
+        except Exception:
+            logger.warning("model_cache_write_failed")
 
     async def complete_structured(
         self,
@@ -185,7 +296,7 @@ class ProviderGateway:
         for retry in range(2):
             await self._authorize_provider_attempt(run_id)
             try:
-                async with httpx.AsyncClient(timeout=12) as client:
+                async with httpx.AsyncClient(timeout=self.settings.planproof_model_timeout_seconds) as client:
                     response = await client.post(
                         f"{str(base_url).rstrip('/')}/chat/completions",
                         headers={"Authorization": f"Bearer {key.get_secret_value()}"},
@@ -216,6 +327,11 @@ class ProviderGateway:
                     raise
                 await asyncio.sleep((0.1 * (2**retry)) + random.uniform(0, 0.05))
         raise RuntimeError("unreachable")
+
+
+def _prompt_digest(request: ModelRequest) -> str:
+    payload = f"{request.system}\n{request.user}".encode()
+    return hashlib.sha256(payload).hexdigest()
 
 
 def parse_json_object(content: str) -> dict:

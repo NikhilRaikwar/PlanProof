@@ -92,6 +92,10 @@ INDEXES: dict[str, list[IndexModel]] = {
     "model_calls": [
         IndexModel([("provider", ASCENDING), ("model", ASCENDING), ("created_at", DESCENDING)])
     ],
+    "model_response_cache": [
+        IndexModel([("digest", ASCENDING)], unique=True),
+        IndexModel([("expires_at", ASCENDING)], expireAfterSeconds=0),
+    ],
     "events": [IndexModel([("run_id", ASCENDING), ("sequence", ASCENDING)], unique=True)],
     "human_questions": [
         IndexModel([("status", ASCENDING), ("created_at", ASCENDING)]),

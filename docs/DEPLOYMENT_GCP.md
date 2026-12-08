@@ -1,5 +1,9 @@
 # Google Cloud deployment runbook
 
+> **Historical.** This is the September 2026 topology. It is offline. The free
+> deployment that replaces it is [DEPLOY.md](../DEPLOY.md). Do not follow this
+> runbook unless you are deliberately paying for GCP.
+
 This runbook targets GCP project `planproof-ai` in `asia-south1`. It uses immutable
 Artifact Registry digests, Secret Manager references, and Direct VPC egress. It never
 places a production secret in source, a Cloud Build substitution, or a browser bundle.

@@ -10,6 +10,8 @@ The evaluator calculates only metrics backed by supplied results: critical-assum
 
 Regression policy is explicit at the caller/CI layer. The comparator returns `PASS`, `REGRESSION`, or `INSUFFICIENT_DATA`; it never hides thresholds in the harness.
 
+The repository currently checks in **27** case definitions under `evals/cases/v1`. It does **not** check in an observed full-suite score. A unit test that feeds a perfect `CaseResult` only proves the scorer. With no observed report, the regression gate is `INSUFFICIENT_DATA`, not a 100% accuracy claim.
+
 ## Run an observed evaluation
 
 The harness accepts only observed `CaseResult` JSON. It does not use expected case

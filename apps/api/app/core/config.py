@@ -19,6 +19,11 @@ class Settings(BaseSettings):
 
     planproof_env: str = Field(default="development", pattern="^(development|test|production)$")
     planproof_runtime_role: str = Field(default="api", pattern="^(api|worker)$")
+    # cloud_tasks keeps the historical GCP path. inline runs the worker in this process.
+    planproof_execution_mode: str = Field(default="cloud_tasks", pattern="^(inline|cloud_tasks)$")
+    planproof_demo_mode: bool = False
+    planproof_model_cache: bool = True
+    planproof_model_timeout_seconds: float = Field(default=20, ge=2, le=60)
     planproof_api_url: AnyHttpUrl = "http://localhost:8000"
     planproof_web_origins: str = "http://localhost:3000"
 
@@ -72,12 +77,20 @@ class Settings(BaseSettings):
     github_client_id: str | None = None
     github_client_secret: SecretStr | None = None
 
+    # Free-tier providers are tried in this order. A missing key skips that provider.
+    gemini_api_key: SecretStr | None = None
+    gemini_base_url: AnyHttpUrl = "https://generativelanguage.googleapis.com/v1beta/openai"
+    gemini_model: str = "gemini-2.5-flash"
+    groq_api_key: SecretStr | None = None
+    groq_base_url: AnyHttpUrl = "https://api.groq.com/openai/v1"
+    groq_model: str = "llama-3.3-70b-versatile"
     openrouter_api_key: SecretStr | None = None
     openrouter_base_url: AnyHttpUrl = "https://openrouter.ai/api/v1"
-    openrouter_primary_model: str = Field(default="openai/gpt-4.1-mini")
+    # Cheap structured-output model. Override with a :free model if the key has no balance.
+    openrouter_primary_model: str = Field(default="google/gemini-2.5-flash")
     aimlapi_api_key: SecretStr | None = None
     aimlapi_base_url: AnyHttpUrl = "https://api.aimlapi.com/v1"
-    aimlapi_fallback_model: str = Field(default="gpt-4.1-mini")
+    aimlapi_fallback_model: str = Field(default="gpt-4o-mini")
 
     otel_exporter_otlp_endpoint: AnyHttpUrl | None = None
     otel_service_name: str = "planproof-api"
@@ -101,15 +114,29 @@ class Settings(BaseSettings):
             if self.planproof_runtime_role == "api":
                 if self.session_secret is None:
                     raise ValueError("SESSION_SECRET is required in production")
-                if not self.github_app_id or not self.github_app_private_key:
-                    raise ValueError("GITHUB_APP_ID and GITHUB_APP_PRIVATE_KEY are required in production")
-                if self.planproof_verification_enabled:
+                # The bundled demo boots without a GitHub App. Live GitHub installs still require one.
+                if not self.planproof_demo_mode and (
+                    not self.github_app_id or not self.github_app_private_key
+                ):
+                    raise ValueError(
+                        "GITHUB_APP_ID and GITHUB_APP_PRIVATE_KEY are required in production"
+                    )
+                if (
+                    self.planproof_verification_enabled
+                    and self.planproof_execution_mode == "cloud_tasks"
+                ):
                     if not self.planproof_gcp_project_id:
-                        raise ValueError("PLANPROOF_GCP_PROJECT_ID is required in production for Cloud Tasks")
+                        raise ValueError(
+                            "PLANPROOF_GCP_PROJECT_ID is required in production for Cloud Tasks"
+                        )
                     if not self.planproof_worker_service_url:
-                        raise ValueError("PLANPROOF_WORKER_SERVICE_URL is required in production for Cloud Tasks")
+                        raise ValueError(
+                            "PLANPROOF_WORKER_SERVICE_URL is required in production for Cloud Tasks"
+                        )
                     if not self.planproof_tasks_invoker_service_account:
-                        raise ValueError("PLANPROOF_TASKS_INVOKER_SERVICE_ACCOUNT is required in production for OIDC")
+                        raise ValueError(
+                            "PLANPROOF_TASKS_INVOKER_SERVICE_ACCOUNT is required in production for OIDC"
+                        )
         return self
 
     @field_validator("github_app_id", "github_app_slug", mode="before")
@@ -162,6 +189,19 @@ class Settings(BaseSettings):
     @property
     def web_origins(self) -> list[str]:
         return self.planproof_web_origins.split(",")
+
+    def configured_model_provider_names(self) -> list[str]:
+        """Provider ids that have a key. Never includes the key itself."""
+        names: list[str] = []
+        if self.gemini_api_key:
+            names.append("gemini")
+        if self.groq_api_key:
+            names.append("groq")
+        if self.openrouter_api_key:
+            names.append("openrouter")
+        if self.aimlapi_api_key:
+            names.append("aimlapi")
+        return names
 
 
 @lru_cache

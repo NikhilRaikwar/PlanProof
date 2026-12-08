@@ -1,0 +1,39 @@
+# Render Blueprint for the PlanProof API only.
+# The Next.js UI is deployed separately on Vercel. See DEPLOY.md.
+services:
+  - type: web
+    name: planproof-api
+    runtime: docker
+    dockerfilePath: apps/api/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health/live
+    envVars:
+      - key: PLANPROOF_ENV
+        value: production
+      - key: PLANPROOF_RUNTIME_ROLE
+        value: api
+      - key: PLANPROOF_EXECUTION_MODE
+        value: inline
+      - key: PLANPROOF_DEMO_MODE
+        value: "true"
+      - key: PLANPROOF_MODEL_CACHE
+        value: "true"
+      - key: MONGODB_DATABASE
+        value: planproof
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: OPENROUTER_PRIMARY_MODEL
+        value: google/gemini-2.5-flash
+      - key: AIMLAPI_FALLBACK_MODEL
+        value: gpt-4o-mini
+      - key: MONGODB_URI
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      - key: PLANPROOF_WEB_ORIGINS
+        sync: false
+      # Optional. Add in the Render dashboard. Leave unset to use demo replay only.
+      # GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY, AIMLAPI_API_KEY

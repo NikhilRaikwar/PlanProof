@@ -1,8 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Cloud Run containers use the minimal standalone server output. Build-time
-  // type errors intentionally fail the build; production must not mask them.
-  output: 'standalone',
+  // Docker and Cloud Run use the standalone server. Vercel builds its own
+  // output and fails if standalone is forced (missing next-server.js.nft.json).
+  ...(process.env.VERCEL ? {} : { output: 'standalone' }),
   images: {
     unoptimized: true,
   },
@@ -45,7 +45,9 @@ const nextConfig = {
     ]
   },
   async rewrites() {
-    const apiTarget = process.env.PLANPROOF_API_URL || 'https://planproof-api-530622821497.asia-south1.run.app'
+    // Browser calls stay on this origin. Set PLANPROOF_API_URL to the public API
+    // before `next build`. The old Cloud Run default is offline.
+    const apiTarget = process.env.PLANPROOF_API_URL || 'http://127.0.0.1:8000'
     return [
       {
         source: '/v1/:path*',

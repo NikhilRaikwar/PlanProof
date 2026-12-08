@@ -69,19 +69,20 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
       }
       setSession(sess)
 
-      if (!sess?.installation_id) {
+      if (!sess?.account_login) {
         setSelectedRepo(null)
         setUserProjects([])
         setLoading(false)
         return
       }
 
-      // 1. Fetch user projects (DEMO is excluded by backend default)
-      const projects = await api.workspaceProjects(false).catch(() => [])
-      // Double check: ensure no demo fixtures leak into normal workspace
-      const verifiedProjects = projects.filter(
-        p => p.data_scope !== 'DEMO' && !p.name.startsWith('e2e-')
-      )
+      const includeDemo = Boolean(sess.demo)
+      const projects = await api.workspaceProjects(includeDemo).catch(() => [])
+      const verifiedProjects = projects.filter(p => {
+        if (p.name.startsWith('e2e-')) return false
+        if (!includeDemo && p.data_scope === 'DEMO') return false
+        return true
+      })
       setUserProjects(verifiedProjects)
 
       // 2. Read tenant-scoped persisted context from localStorage
