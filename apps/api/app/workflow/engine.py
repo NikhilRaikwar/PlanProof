@@ -21,7 +21,7 @@ from app.repositories.runs import RunRepository
 from app.repositories.verification import VerificationRepository
 from app.services.evidence import EvidenceAuthority
 from app.services.investigation_planning import InvestigationPlanningService
-from app.services.models import ProviderGateway
+from app.services.models import ModelGateway, ProviderGateway
 from app.services.obligations import ObligationExtractionService
 from app.services.repository_tools import (
     CheckPathMembershipInput,
@@ -626,6 +626,17 @@ def check_evidence_sufficiency(obligation, path: str, snippet: str, matched_quer
     snippet_lower = snippet.casefold()
     path_lower = path.casefold()
 
+    # A definition claim is not proved by a filename token such as
+    # `test_deprecations` inside `tests/test_deprecations.py`.
+    if "is defined in" in statement_lower:
+        defined_names = [
+            token.strip()
+            for token in re.findall(r"`([^`]+)`", obligation.statement)
+            if token.strip() and not _is_file_path(token.strip())
+        ]
+        if not defined_names or not any(name in snippet for name in defined_names):
+            return False
+
     # 1. Higher-order unverifiable terms cannot be verified by a static repository snippet
     if any(term in statement_lower for term in UNVERIFIABLE_QUALITATIVE_TERMS):
         return False
@@ -695,21 +706,14 @@ def check_evidence_sufficiency(obligation, path: str, snippet: str, matched_quer
         if ident.lower() not in STOP_WORDS and not _is_file_path(ident) and ident not in snippet:
             return False
 
-    # 6. Call / Invocation / Usage claims
-    is_call_claim = any(
-        kw in statement_lower
-        for kw in [
-            "invok",
-            "calls ",
-            "called",
-            "calling",
-            "execut",
-            "triggers",
-            "trigger",
-            "handles submitted",
-            "when handling",
-            "processes input",
-        ]
+    # 6. Call / Invocation / Usage claims.
+    # Match words, not substrings: "executor" must not count as "execute".
+    is_call_claim = bool(
+        re.search(
+            r"\b(invok(?:e|es|ed|ing)|calls?|called|calling|execut(?:e|es|ed|ing)|triggers?|triggered|triggering)\b"
+            r"|handles submitted|when handling|processes input",
+            statement_lower,
+        )
     )
     if is_call_claim:
         primary_symbols = _extract_primary_obligation_symbols(obligation)
@@ -739,14 +743,24 @@ class VerificationWorkflow:
     """A single bounded orchestrator; MongoDB remains the durable source of truth."""
 
     def __init__(
-        self, runs: RunRepository, verification: VerificationRepository, settings: Settings
+        self,
+        runs: RunRepository,
+        verification: VerificationRepository,
+        settings: Settings,
+        model_gateway: ModelGateway | None = None,
     ):
         self.runs, self.verification, self.settings = runs, verification, settings
+        self.model_gateway = model_gateway
         graph = StateGraph(WorkflowState)
         graph.add_node("execute", self._execute)
         graph.add_edge(START, "execute")
         graph.add_edge("execute", END)
         self.graph = graph.compile()
+
+    def _gateway(self) -> ModelGateway:
+        if self.model_gateway is not None:
+            return self.model_gateway
+        return ProviderGateway(self.settings, self.verification)
 
     async def run(self, run_id: str) -> None:
         run = await self.runs.get_run(run_id)
@@ -809,7 +823,7 @@ class VerificationWorkflow:
             await self.runs.update_run(run)
             try:
                 extracted = await ObligationExtractionService(
-                    ProviderGateway(self.settings, self.verification), self.verification
+                    self._gateway(), self.verification
                 ).extract(
                     run.project_id,
                     run.snapshot_id,
@@ -842,7 +856,7 @@ class VerificationWorkflow:
 
         # Stage 5: Investigation Planning Proposal Layer
         try:
-            gateway = ProviderGateway(self.settings, self.verification)
+            gateway = self._gateway()
             inv_planner = InvestigationPlanningService(gateway, self.verification)
             await inv_planner.plan(run.id, run.snapshot_id, obligations)
         except Exception:
@@ -922,7 +936,7 @@ class VerificationWorkflow:
                 # Phase 7: Synthesize Provisional Revised Plan v1 BEFORE entering HUMAN_WAIT
                 try:
                     rev_service = PlanRevisionService(
-                        ProviderGateway(self.settings, self.verification), self.verification
+                        self._gateway(), self.verification
                     )
                     await rev_service.synthesize(
                         run.id,
@@ -1260,9 +1274,12 @@ class VerificationWorkflow:
                             {"run_id": run.id, "tool_name": "find_symbol"},
                             sort=[("started_at", -1)],
                         )
+                        tool_status = tool_doc.get("status") if tool_doc else None
+                        if hasattr(tool_status, "value"):
+                            tool_status = tool_status.value
                         if (
                             not tool_doc
-                            or tool_doc.get("status") != "succeeded"
+                            or str(tool_status).casefold() != "succeeded"
                             or tool_doc.get("snapshot_id") != run.snapshot_id
                         ):
                             continue
@@ -1440,7 +1457,7 @@ class VerificationWorkflow:
             )
             revision_version = existing_revisions + 1
             rev_service = PlanRevisionService(
-                ProviderGateway(self.settings, self.verification), self.verification
+                self._gateway(), self.verification
             )
             await rev_service.synthesize(
                 run.id,

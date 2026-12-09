@@ -18,6 +18,11 @@ class EvalExpectation(BaseModel):
     statement_hint: str = Field(min_length=1, max_length=500)
     accepted_statuses: set[ExpectedStatus] = Field(min_length=1)
     required_evidence_paths: list[str] = Field(default_factory=list)
+    # diff: labeled from a parent snapshot and the merged patch.
+    # synthetic_absence: a name planted so it cannot occur in the snapshot.
+    # author: a hand-written v1 expectation. Precision and recall use diff only.
+    label_source: str = "diff"
+    claim_kind: str = "unspecified"
 
 
 class EvaluationCase(BaseModel):
@@ -34,6 +39,21 @@ class EvaluationCase(BaseModel):
     tool_index_configuration: dict[str, Any] = Field(default_factory=dict)
     budget_configuration: dict[str, int | float] = Field(default_factory=dict)
     tags: set[str] = Field(min_length=1)
+    source_url: str = ""
+    base_sha: str = ""
+    head_sha: str = ""
+    license_spdx: str = ""
+    repository: str = ""
+    pull_request: int | None = None
+
+
+class ClaimObservation(BaseModel):
+    statement: str
+    gold_status: str
+    predicted_status: str
+    evidence_valid: bool = False
+    claim_kind: str = "unspecified"
+    label_source: str = "diff"
 
 
 class CaseResult(BaseModel):
@@ -48,6 +68,8 @@ class CaseResult(BaseModel):
     tool_calls: int | None = Field(default=None, ge=0)
     token_usage: int | None = Field(default=None, ge=0)
     estimated_model_cost_usd: float | None = Field(default=None, ge=0)
+    run_status: str | None = None
+    observations: list[ClaimObservation] = Field(default_factory=list)
 
 
 class RegressionStatus(StrEnum):
