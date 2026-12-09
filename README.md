@@ -8,89 +8,115 @@
 
 [![CI](https://github.com/NikhilRaikwar/PlanProof/actions/workflows/ci.yml/badge.svg)](https://github.com/NikhilRaikwar/PlanProof/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/)
-
-[Live deploy](DEPLOY.md) · [How a run works](#how-a-run-works) · [Evaluations](#evaluations) · [Quickstart](#quickstart)
 
 </div>
 
-PlanProof takes a change request and a candidate implementation plan, splits proposed edits from claims about the current code, and checks those claims against an immutable snapshot. The model may suggest what to look at. Deterministic tools and a gate decide what is true. The revised plan is advisory and has to cite server-issued evidence.
+A change request and a candidate plan go in. PlanProof splits proposed edits from claims about the current code, checks those claims against an immutable snapshot, and will not mark a claim true without a server-issued evidence record. The model may suggest what to look at. The tools and the gate decide what is true.
 
-The previous Google Cloud deployment is offline. The reason, and the click-by-click free deploy (Vercel + Render + Atlas), is in [DEPLOY.md](DEPLOY.md).
+The hosted Google Cloud deployment is offline. Local run is `make setup && make up`. The free hosted path is [DEPLOY.md](DEPLOY.md). There is no production URL in this README.
 
-![Verification run](docs/screenshots/verification-run.png)
+## Results
+
+Replay run, seed 0, no model key. 111 cases, 281 claims, taken from merged pull requests in 12 public MIT, Apache-2.0, and BSD repositories. The parent commit is the snapshot. Gold labels come from the diff, not from a model judge. Source of every number: [`evals/reports/eval-report.json`](evals/reports/eval-report.json).
+
+```bash
+make eval
+```
+
+| System | How it ran | Precision | Recall | Exact status | Unsupported-verdict rate |
+| :--- | :--- | ---: | ---: | ---: | ---: |
+| PlanProof gate | Replay extractor, real graph and evidence hashes | 1.000 (259/259) | 1.000 (259/259) | 0.943 (265/281) | 0.000 (0/265) |
+| Ungated lexical | Reads the snapshot, no evidence record | 1.000 (259/259) | 1.000 (259/259) | 1.000 (281/281) | 1.000 |
+| Always verified | No tools | 0.922 (259/281) | 1.000 | 0.922 (259/281) | 1.000 |
+| Plain LLM | Not run | — | — | — | — |
+| LLM with tools, no gate | Not run | — | — | — | — |
+
+Replay host latency for the gate, ingest plus the graph: p50 10 ms, p95 16 ms. That clock is in the report and is not a CI gate. Replay does not bill a provider, so there is no cost figure. Three model-gateway calls are counted per case (extraction, investigation planning, revision). The last two are fixed empty JSON.
+
+The 16 exact-status misses are symbol-absence claims. The identifier is not in the parent file. The gate returns `INCONCLUSIVE` instead of proving the negative. Path absence is `DISPROVED` with a manifest record. The lexical baseline answers those 16 as `DISPROVED` and has no evidence, which is why its exact status is higher and its unsupported-verdict rate is 1.
+
+The plain LLM and the tool-using LLM are implemented. This environment has no provider key and no recorded completion cache, so those rows stay `not_run`. Details, including two gate bugs this suite exposed and the fixes, are in [docs/FAILURE_ANALYSIS.md](docs/FAILURE_ANALYSIS.md). The metric definitions are in [docs/EVALUATIONS.md](docs/EVALUATIONS.md).
 
 ## Architecture
 
 ```mermaid
-flowchart LR
-  Browser[Browser on Vercel]
-  API[FastAPI on Render]
-  Mongo[(MongoDB Atlas M0)]
+flowchart TD
+  Plan[Change request and candidate plan]
+  Extract[Obligation extraction]
+  Models[Provider chain]
+  Replay[Replay extractor]
+  Snap[Immutable snapshot]
+  Index[Python ast and tree-sitter]
   Tools[Snapshot tools]
-  Models[Gemini, Groq, or OpenRouter free]
-  Replay[Recorded demo claims]
+  Gate[Evidence gate]
+  Revised[Advisory revised plan]
 
-  Browser -->|HTTPS, bearer session| API
-  API --> Mongo
-  API -->|inline worker, same process| Tools
-  API --> Models
-  Models -.->|missing key or provider failure| Replay
-  Replay --> Tools
+  Plan --> Extract
+  Extract --> Models
+  Extract --> Replay
+  Models -->|keys present| Extract
+  Replay -->|no key, or demo plan| Extract
+  Snap --> Index
+  Index --> Tools
+  Extract --> Gate
+  Tools --> Gate
+  Gate --> Revised
 ```
 
-The free runtime does not use Cloud Tasks, Redis, or a second worker service. `PLANPROOF_EXECUTION_MODE=inline` schedules the same job the Cloud Tasks endpoint runs. Cloud Tasks is still in the tree for the old GCP path. Production boots without it when the mode is `inline`.
+The browser talks to a FastAPI process. `PLANPROOF_EXECUTION_MODE=inline` runs the LangGraph workflow in that process. MongoDB holds snapshots, tool runs, and evidence. The eval command uses the same workflow class and an in-memory store so CI does not need Atlas.
+
+Default provider order, skipping any key that is empty: OpenRouter, AIMLAPI, Gemini, Groq, OpenAI, Anthropic. `PLANPROOF_PROVIDER_CHAIN=anthropic,openai` swaps Claude and OpenAI to the front. Anthropic uses the Messages API. The others use the OpenAI chat API. A failed provider is retried on 408, 429, and 5xx, then the next provider is tried. If every provider fails and the bundled payments plan is in demo mode, a recorded claim list is used and the tools still run. Any other missing provider fails the run.
 
 ## How a run works
 
-1. **Snapshot.** A public repo, a GitHub App install, or the bundled `payments-platform` fixture is copied into Mongo as files plus symbols. Python symbols come from `ast.parse`. TypeScript symbols come from a regex scan, not a compiler.
-2. **Claims.** The model returns a JSON list of obligations with a semantic role: current-state assumption, existing dependency, proposed action, constraint, or human decision. Proposed actions are kept for the revised plan and are not "verified" as if they already exist in the repo.
-3. **Tools.** The server authorizes `list_files`, `search_code_lexical`, `read_file_range`, `find_symbol`, `find_references`, and path membership. Evidence rows store the snapshot id, tool run id, path, line range, and SHA-256 of the file. A mismatched hash is dropped.
-4. **Gate.** Statuses are `VERIFIED`, `DISPROVED`, `INCONCLUSIVE`, or `HUMAN_REQUIRED`. The run ends `COMPLETE`, `BLOCKED`, `INCONCLUSIVE`, `HUMAN_WAIT` / `HUMAN_DECISION_REQUIRED`, or `FAILED`. A human answer does not erase a code contradiction.
-5. **Revised plan.** An advisory plan is synthesized from authorized facts. If the model call fails, the gate result still stands.
+1. **Snapshot.** A public repo, a GitHub App install, or the bundled payments fixture is copied. Python symbols come from `ast`. JavaScript and TypeScript symbols come from tree-sitter, with a regex fallback if a file does not parse.
+2. **Claims.** The model returns obligations with a role: current-state assumption, existing dependency, proposed action, constraint, or human decision. Proposed actions are kept for the revised plan and are not verified as if they already exist.
+3. **Tools.** `list_files`, `search_code_lexical`, `read_file_range`, `find_symbol`, `find_references`, and path membership. Evidence stores the snapshot id, tool run id, path, line range, and SHA-256. A mismatched hash is dropped.
+4. **Gate.** Statuses are `VERIFIED`, `DISPROVED`, `INCONCLUSIVE`, or `HUMAN_REQUIRED`. A human answer does not erase a code contradiction.
+5. **Revised plan.** Advisory, and it has to cite server-issued evidence. If that model call fails, the gate result still stands.
 
-Budgets are hard: default 3 model calls and 20 tool calls per run. A missing or exhausted provider fails the run instead of inventing a verification. The one exception is the bundled payments demo: if `PLANPROOF_DEMO_MODE=true` and the plan text is the shipped demo, a recorded claim list is used and the tools still run on the fixture. The trace says `demo-replay`. That is not a benchmark score.
+Budgets default to 3 model calls and 20 tool calls. The trace for the bundled demo says `demo-replay`. That is not the table above.
 
-Deep dives: [architecture](docs/ARCHITECTURE.md), [security](docs/SECURITY.md), [evaluation harness](docs/EVALUATIONS.md), [historical GCP notes](docs/DEPLOYMENT_GCP.md).
+## Design decisions
 
-## Evaluations
+- **The gate is the product, the model is a proposer.** Verdicts require a tool run and a content hash. That is why unsupported-verdict rate is a headline metric and why the lexical baseline, which is accurate on this structural set, still scores 1.0 unsupported.
+- **Labels come from the diff.** A model judge would be circular and easy to over-trust. The cost is that the claims are structural: file existence and a definition. Behavioral claims are not in this table.
+- **Replay is a function of the plan text.** CI is reproducible without keys. It does not measure free-text extraction. Live mode is the same command with `--mode live`, and it refuses to run if no key is set.
+- **Tree-sitter instead of a regex scan.** Names and end lines come from the grammar. A file that fails to parse falls back to the old regex so one syntax error does not drop the snapshot.
+- **Inline execution for the free deploy.** Cloud Tasks remains in the tree for the old GCP path. The Docker Compose stack does not start Redis or a second worker.
 
-Case definitions live in [`evals/cases/v1`](evals/cases/v1). There are **27** versioned cases (schema, API contracts, dependencies, idempotency, prompt injection, provider failure, human escalation, budgets). The loader checks structure and unique ids. Runtime code does not import the expected answers.
+## Failure modes
 
-The harness scores only an observed `CaseResult` file. It can report critical-assumption recall, status accuracy, evidence provenance, escalation rate, and tool success. If you do not pass observed results, it does not emit those rates. The regression comparator returns `PASS`, `REGRESSION`, or `INSUFFICIENT_DATA`.
+- Symbol absence stays `INCONCLUSIVE`. The gate can prove a path is missing. It does not yet prove a name is missing.
+- A qualitative claim ("secure", "backward compatible") cannot be verified from a snippet.
+- Provider outage or a bad JSON response fails the run, or falls back to demo replay only for the bundled payments plan.
+- Tree-sitter is not a typechecker. Reference search is still partial.
+- The scored set is 111 pull requests, not a sample of all code review. The v1 directory is 27 hand-written case definitions and is not this table.
 
-This repo does **not** contain an observed full-suite report. A unit test that feeds a perfect result only checks the scorer. Treat older README lines that said "100% status accuracy" as withdrawn. CI runs the harness tests and the 27-case load. It does not call a paid model.
+Longer write-up: [docs/FAILURE_ANALYSIS.md](docs/FAILURE_ANALYSIS.md).
 
-One historical production run is recorded in [docs/production-readiness.md](docs/production-readiness.md): run `375a0873-1fd5-4172-a025-19510cc03d6a` on `NikhilRaikwar/Aelix` finished `INCONCLUSIVE` on 24 September 2026. That is one run, not a suite score.
+## What I'd do next
 
-## Tech stack
-
-| Layer | Choice |
-| :--- | :--- |
-| UI | Next.js 16, React 19, Tailwind 4 |
-| API | Python 3.12, FastAPI, Pydantic v2, uv |
-| Orchestration | LangGraph state machine in `apps/api/app/workflow/engine.py` |
-| State | MongoDB (Atlas M0 in the free deploy) |
-| Models | OpenRouter `google/gemini-2.5-flash`, then AIMLAPI `gpt-4o-mini`. Optional Gemini and Groq keys. 7-day response cache. |
-| Tests | pytest, Ruff, Playwright |
+1. Run `--mode live` on these 111 cases with one pinned model, commit the cache, and add a live column next to replay.
+2. Issue a negative symbol record when the index is complete and the name is absent, so those 16 claims can be `DISPROVED` with evidence instead of `INCONCLUSIVE`.
+3. Score extraction on the raw pull-request body, separate from the gate, so the replay parser is not the only extractor in the table.
+4. Replace partial lexical references with a real reference pass.
+5. Sandboxed test execution. PlanProof does not run repo tests today.
 
 ## Quickstart
 
-Requirements: Node 22, Python 3.11–3.13, [uv](https://docs.astral.sh/uv/), MongoDB on `localhost:27017` or Docker.
+Requirements: Docker, or Node 22, Python 3.11–3.13, and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 git clone https://github.com/NikhilRaikwar/PlanProof.git
 cd PlanProof
-cp .env.example .env
-# Put a 32+ character SESSION_SECRET in .env. Model keys can stay empty.
+make setup
+make up
 ```
 
-```bash
-docker compose up --build
-```
+Open `http://localhost:3000` and choose **Try the bundled demo**. Model keys in `.env` can stay empty.
 
-Or two terminals, with Mongo already running:
+Without Docker, with MongoDB already on `localhost:27017`:
 
 ```bash
 cd apps/api
@@ -105,51 +131,29 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000` and choose **Try the bundled demo**.
-
 ### Tests
 
 ```bash
-npm run secret:scan
-npm run typecheck
-npm run build
-npm run test:ui
-
-cd apps/api
-uv run ruff check app tests
-uv run pytest -q
+make test
+make eval
 ```
 
 `pytest -m integration` talks to a real MongoDB and is not part of CI.
-
-## Deploy
-
-[DEPLOY.md](DEPLOY.md) is the runbook: Atlas M0, the Render blueprint button, the Vercel button, and the three env vars you have to paste (`MONGODB_URI`, `SESSION_SECRET`, `PLANPROOF_WEB_ORIGINS`, plus `NEXT_PUBLIC_PLANPROOF_API_URL` on Vercel).
-
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/NikhilRaikwar/PlanProof)
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/NikhilRaikwar/PlanProof&env=NEXT_PUBLIC_PLANPROOF_API_URL&envDescription=Render%20API%20origin%2C%20no%20trailing%20slash&project-name=planproof&repository-name=planproof)
 
 ## Where to look
 
 | Piece | Path |
 | :--- | :--- |
-| API app | `apps/api/app/main.py` |
-| Gate and tool loop | `apps/api/app/workflow/engine.py` |
-| Model chain, cache, demo replay | `apps/api/app/services/models.py` |
-| Inline worker | `apps/api/app/services/inline_executor.py` |
-| Demo session | `apps/api/app/api/demo.py` |
-| Recorded demo claims | `apps/api/app/demo/catalog.py` |
-| Fixture repo | `demo-repos/payments-platform` |
-| Cases | `evals/cases/v1` |
+| Workflow | `apps/api/app/workflow/engine.py` |
+| Provider chain | `apps/api/app/services/models.py` |
+| Tree-sitter symbols | `apps/api/app/ingestion/parsers.py` |
+| Eval executor | `apps/api/evaluation/executor.py` |
+| Corpus builder | `apps/api/evaluation/build_corpus.py` |
+| Cases, snapshots, report | `evals/cases/v2`, `evals/snapshots/v2`, `evals/reports/eval-report.json` |
 | UI | `app/page.tsx`, `app/workspace` |
-
-## Roadmap
-
-- Tree-sitter or LSP symbol graphs. TS/JS is regex today, and reference search is marked `PARTIAL_LEXICAL`.
-- A checked-in observed eval report, produced by a run against the 27 cases, with the gate compared to a baseline.
-- Sandboxed test execution. PlanProof does not run repo tests or build scripts.
-- More than one tenant's worth of quota. The defaults are a public demo: 3 runs per account per day.
 
 ## License
 
 [MIT](LICENSE). Built by [Nikhil Raikwar](https://github.com/NikhilRaikwar).
+
+Third-party snapshot bytes under `evals/snapshots/v2` stay under the upstream license recorded in [`evals/corpus/v2-manifest.json`](evals/corpus/v2-manifest.json).
