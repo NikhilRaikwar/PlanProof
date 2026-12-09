@@ -114,40 +114,58 @@ class ProviderGateway:
             )
         return result
 
-    def _provider_chain(self) -> list[tuple[str, Any, Any, str]]:
+    def _provider_specs(self) -> dict[str, tuple[str, str, Any, Any, str]]:
+        """name -> (name, protocol, base_url, key, model). Protocol is openai or anthropic."""
         settings = self.settings
-        chain: list[tuple[str, Any, Any, str]] = []
-        # OpenRouter then AIMLAPI are the intended paid path. Gemini and Groq stay optional.
-        if settings.openrouter_api_key and settings.openrouter_primary_model:
-            chain.append(
-                (
-                    "openrouter",
-                    settings.openrouter_base_url,
-                    settings.openrouter_api_key,
-                    settings.openrouter_primary_model,
-                )
-            )
-        if settings.aimlapi_api_key and settings.aimlapi_fallback_model:
-            chain.append(
-                (
-                    "aimlapi",
-                    settings.aimlapi_base_url,
-                    settings.aimlapi_api_key,
-                    settings.aimlapi_fallback_model,
-                )
-            )
-        if settings.gemini_api_key and settings.gemini_model:
-            chain.append(("gemini", settings.gemini_base_url, settings.gemini_api_key, settings.gemini_model))
-        if settings.groq_api_key and settings.groq_model:
-            chain.append(("groq", settings.groq_base_url, settings.groq_api_key, settings.groq_model))
-        return chain
+        specs: dict[str, tuple[str, str, Any, Any, str]] = {}
+
+        def add(name: str, protocol: str, base_url: Any, key: Any, model: str | None) -> None:
+            if key and model:
+                specs[name] = (name, protocol, base_url, key, model)
+
+        add(
+            "openrouter",
+            "openai",
+            settings.openrouter_base_url,
+            settings.openrouter_api_key,
+            settings.openrouter_primary_model,
+        )
+        add(
+            "aimlapi",
+            "openai",
+            settings.aimlapi_base_url,
+            settings.aimlapi_api_key,
+            settings.aimlapi_fallback_model,
+        )
+        add("gemini", "openai", settings.gemini_base_url, settings.gemini_api_key, settings.gemini_model)
+        add("groq", "openai", settings.groq_base_url, settings.groq_api_key, settings.groq_model)
+        add("openai", "openai", settings.openai_base_url, settings.openai_api_key, settings.openai_model)
+        add(
+            "anthropic",
+            "anthropic",
+            settings.anthropic_base_url,
+            settings.anthropic_api_key,
+            settings.anthropic_model,
+        )
+        return specs
+
+    def _provider_chain(self) -> list[tuple[str, str, Any, Any, str]]:
+        specs = self._provider_specs()
+        configured = self.settings.planproof_provider_chain.strip()
+        if configured:
+            order = [item.strip() for item in configured.split(",") if item.strip()]
+        else:
+            # Historical order first, so an existing OpenRouter key stays primary.
+            order = ["openrouter", "aimlapi", "gemini", "groq", "openai", "anthropic"]
+        return [specs[name] for name in order if name in specs]
 
     async def _complete_with_fallback(self, request: ModelRequest, run_id: str | None) -> ModelResult:
         providers = self._provider_chain()
         last_error: Exception | None = None
-        for index, (provider, base_url, key, model) in enumerate(providers):
+        for index, (provider, protocol, base_url, key, model) in enumerate(providers):
             try:
-                return await self._attempt(
+                attempt = self._attempt_anthropic if protocol == "anthropic" else self._attempt
+                return await attempt(
                     provider,
                     base_url,
                     key,
@@ -169,7 +187,9 @@ class ProviderGateway:
             return replay
         if not providers:
             raise ProviderUnavailable(
-                "No model provider is configured. Set GEMINI_API_KEY, GROQ_API_KEY, or OPENROUTER_API_KEY. "
+                "No model provider is configured. Set OPENROUTER_API_KEY, OPENAI_API_KEY, "
+                "ANTHROPIC_API_KEY, GEMINI_API_KEY, or GROQ_API_KEY. "
+                "PLANPROOF_PROVIDER_CHAIN selects the order, for example anthropic,openai. "
                 "The bundled payments demo still runs when PLANPROOF_DEMO_MODE=true."
             )
         raise ProviderUnavailable(
@@ -318,6 +338,76 @@ class ProviderGateway:
                 )
             except httpx.HTTPStatusError as exc:
                 if exc.response.status_code not in {408, 429, 500, 502, 503, 504}:
+                    raise
+                if retry == 1:
+                    raise ProviderUnavailable(provider) from exc
+                await asyncio.sleep((0.1 * (2**retry)) + random.uniform(0, 0.05))
+            except (httpx.TimeoutException, httpx.TransportError):
+                if retry == 1:
+                    raise
+                await asyncio.sleep((0.1 * (2**retry)) + random.uniform(0, 0.05))
+        raise RuntimeError("unreachable")
+
+    async def _attempt_anthropic(
+        self,
+        provider: str,
+        base_url: Any,
+        key: Any,
+        model: str | None,
+        request: ModelRequest,
+        run_id: str | None = None,
+        fallback: bool = False,
+    ) -> ModelResult:
+        if not key or not model:
+            raise RuntimeError(f"{provider} is not configured")
+        started = time.monotonic()
+        payload: dict[str, Any] = {
+            "model": model,
+            "max_tokens": self.settings.planproof_max_model_output_tokens,
+            "temperature": 0,
+            "system": request.system,
+            "messages": [{"role": "user", "content": request.user}],
+        }
+        headers = {
+            "x-api-key": key.get_secret_value(),
+            "anthropic-version": "2023-06-01",
+            "content-type": "application/json",
+        }
+        url = f"{str(base_url).rstrip('/')}/v1/messages"
+        for retry in range(2):
+            await self._authorize_provider_attempt(run_id)
+            try:
+                async with httpx.AsyncClient(timeout=self.settings.planproof_model_timeout_seconds) as client:
+                    response = await client.post(url, headers=headers, json=payload)
+                response.raise_for_status()
+                body = response.json()
+                usage = body.get("usage") or {}
+                blocks = body.get("content") or []
+                text = "".join(
+                    block.get("text", "")
+                    for block in blocks
+                    if isinstance(block, dict) and block.get("type", "text") == "text"
+                )
+                if not text:
+                    raise ProviderUnavailable(provider)
+                prompt_tokens = usage.get("input_tokens")
+                completion_tokens = usage.get("output_tokens")
+                total = None
+                if prompt_tokens is not None or completion_tokens is not None:
+                    total = int(prompt_tokens or 0) + int(completion_tokens or 0)
+                return ModelResult(
+                    provider=provider,
+                    model=model,
+                    content=text,
+                    latency_ms=int((time.monotonic() - started) * 1000),
+                    retry_count=retry,
+                    used_fallback=fallback,
+                    prompt_tokens=prompt_tokens,
+                    completion_tokens=completion_tokens,
+                    total_tokens=total,
+                )
+            except httpx.HTTPStatusError as exc:
+                if exc.response.status_code not in {408, 429, 500, 502, 503, 504, 529}:
                     raise
                 if retry == 1:
                     raise ProviderUnavailable(provider) from exc
