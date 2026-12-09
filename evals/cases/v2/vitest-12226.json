@@ -1,0 +1,68 @@
+{
+  "case_id": "vitest-12226",
+  "case_version": "v2",
+  "fixture_repo": "vitest-12226",
+  "fixture_revision": "a10882ab41de72d7b1b30b8b9dce0475fe13a3d5",
+  "change_request": "fix(experimental): fix trace timeline with fake timer\n\n- follow-up to https://github.com/vitest-dev/vitest/pull/11753\n\nPreviously, the trace timeline read `performance.now()` directly, so it was affected by fake timers and the timings could get skewed. This PR fixes it by stashing `performance.now` like we do in other places.\n\nRepro:\n\n```ts\ntest('fake timers', async () => {\n  vi.useFakeTimers()\n  await vi.waitFor(() => {}, { timeout: 100 })\n  await expect.poll(() => 1, { timeout: 200 }).toBe(2)\n})\n```\n\n| 🔴 Before | 🟢 After |\n| --- | --- |\n| ![Trace timeline before the fix](https://gist.githubusercontent.com/hi-ogawa/50f9e569f7bf0b6f0df0a977da1794b4/raw/trace-fake-timers-before.png) | ![Trace timeline after the fix](https://gist.githubusercontent.com/hi-ogawa/50f9e569f7bf0b6f0df0a977da1794b4/raw/trace-fake-timers-after.png) |\n\nBefore shows `+-43ms` (negative number with `+` prefix) because it computes `(faked now at vi.waitFor) - (real now at test start)` and \"faked now\" is zero initially while \"real now\" is non-zero.",
+  "candidate_plan": "Claims about the current snapshot:\n- packages/vitest/src/runtime/trace-timeline.ts exists in the current snapshot.\n- `createTraceRangeId` is defined in `packages/vitest/src/runtime/trace-timeline.ts`.\n- test/e2e/test/trace-timeline.test.ts exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "packages/vitest/src/runtime/trace-timeline.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/vitest/src/runtime/trace-timeline.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`createTraceRangeId` is defined in `packages/vitest/src/runtime/trace-timeline.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/vitest/src/runtime/trace-timeline.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "test/e2e/test/trace-timeline.test.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "test/e2e/test/trace-timeline.test.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/vitest-dev/vitest/pull/12226",
+  "base_sha": "a10882ab41de72d7b1b30b8b9dce0475fe13a3d5",
+  "head_sha": "ee621a784b203e5bc6945675066fa18ff422e2bf",
+  "license_spdx": "MIT",
+  "repository": "vitest-dev/vitest",
+  "pull_request": 12226
+}

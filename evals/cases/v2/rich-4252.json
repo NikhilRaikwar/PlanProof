@@ -1,0 +1,68 @@
+{
+  "case_id": "rich-4252",
+  "case_version": "v2",
+  "fixture_repo": "rich-4252",
+  "fixture_revision": "4a9a4637c91640fded310bc657af57f4ffd86bdc",
+  "change_request": "formatting\n\nBump black.\n\nAlso updated the pre-commit hook so we use the black version specified in pyproject.toml",
+  "candidate_plan": "Claims about the current snapshot:\n- examples/bars.py exists in the current snapshot.\n- examples/cp_progress.py exists in the current snapshot.\n- examples/exception.py exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "examples/bars.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "examples/bars.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "examples/cp_progress.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "examples/cp_progress.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "examples/exception.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "examples/exception.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/Textualize/rich/pull/4252",
+  "base_sha": "4a9a4637c91640fded310bc657af57f4ffd86bdc",
+  "head_sha": "b502fbdd4009c7375b86b5b4c956978851c67b77",
+  "license_spdx": "MIT",
+  "repository": "Textualize/rich",
+  "pull_request": 4252
+}

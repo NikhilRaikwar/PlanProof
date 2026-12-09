@@ -1,0 +1,68 @@
+{
+  "case_id": "zod-6790",
+  "case_version": "v2",
+  "fixture_repo": "zod-6790",
+  "fixture_revision": "d0e9ecbeee66b84463228edf1b777dca7a7659d3",
+  "change_request": "fix(v4): fail an intersection whose operand stopped at a rejected key\n\nWhen a record rejected a key inside `z.intersection`, the record's `.pipe()` or `.refine()` never ran, and the intersection then dropped the record's `invalid_key` because the other side accepts that key. The parse passed, and the pipe never saw the input:\n\n```ts\nconst schema = z.intersection(\n  z.record(z.string().regex(/^a/), z.any()).pipe(z.object({ role: z.literal(\"user\") })),\n  z.looseObject({})\n);\n\nschema.safeParse({ role: \"admin\" }).success;\n// true since 4.5.0, false now\n```\n\nAn intersection now reconciles a key against the other side only if the side that rejected it finished its parse. A check skipped because of an issue, a pipe that stopped, and a union that adopted no option leave a flag on their payload, and the intersection keeps that side's key issues unless another issue already fails the parse. Issue lists for parses that already failed don't change.\n\nThis also fixes a union of strict objects with shared keys inside an intersection (from #6772, unreleased). The union handed back the raw input, which the intersection accepted, or threw \"Unmergable intersection\" when a coerced key differed.\n\nThe new test crosses pipe, refine, check, transform, catch, default, optional, nullable, brand, readonly, lazy, union and a nested intersection with both key issues (a record's `invalid_key`, a strict object's `unrecognized_keys`), on either side, sync and async. It runs in the compile-mode project too.\n\n| axis | result |\n| --- | --- |\n| runtime | on a clean 8-core VM, interleaved against `main` with a `main`-against-`main` control in the same run: a passing intersection +1.7% and a failing one +3.4% (control −0.6% and +1.9%). Checks, unions, pipes and objects are within the control's spread, passing and failing |\n| memory | unchanged: the flag lives on the transient parse payload, so schemas are the same size (footprint and realworld benches within ±1 B per schema) |\n| bundle | `zod-mini-boolean` / `-string` / `-object` +9 / +10 / +13 B gzipped, a `zod/mini` bundle using `z.intersection` +70 B (1.3%), classic +65 to +76 B. The `zod-mini-boolean` ceiling moves to 3082 |",
+  "candidate_plan": "Claims about the current snapshot:\n- packages/treeshake/bundle-size.test.ts exists in the current snapshot.\n- `bundle` is defined in `packages/treeshake/bundle-size.test.ts`.\n- packages/zod/src/v4/classic/tests/intersection.test.ts exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "packages/treeshake/bundle-size.test.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/treeshake/bundle-size.test.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`bundle` is defined in `packages/treeshake/bundle-size.test.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/treeshake/bundle-size.test.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "packages/zod/src/v4/classic/tests/intersection.test.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/zod/src/v4/classic/tests/intersection.test.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/colinhacks/zod/pull/6790",
+  "base_sha": "d0e9ecbeee66b84463228edf1b777dca7a7659d3",
+  "head_sha": "fa1302b2e91f6c0af6e73d5e9a40f8fa9d25af83",
+  "license_spdx": "MIT",
+  "repository": "colinhacks/zod",
+  "pull_request": 6790
+}

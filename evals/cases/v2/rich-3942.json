@@ -1,0 +1,68 @@
+{
+  "case_id": "rich-3942",
+  "case_version": "v2",
+  "fixture_repo": "rich-3942",
+  "fixture_revision": "c595fa95068dd2c5095d25446b2f0571bc0b3995",
+  "change_request": "Update to markdown styles\n\nUpdates to Markdown styling",
+  "candidate_plan": "Claims about the current snapshot:\n- rich/default_styles.py exists in the current snapshot.\n- tests/test_markdown.py exists in the current snapshot.\n- `render` is defined in `tests/test_markdown.py`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "rich/default_styles.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "rich/default_styles.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "tests/test_markdown.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_markdown.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`render` is defined in `tests/test_markdown.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_markdown.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/Textualize/rich/pull/3942",
+  "base_sha": "c595fa95068dd2c5095d25446b2f0571bc0b3995",
+  "head_sha": "97b5beacc3d9c1336d4bc6a3d69fec363bfe5d2c",
+  "license_spdx": "MIT",
+  "repository": "Textualize/rich",
+  "pull_request": 3942
+}

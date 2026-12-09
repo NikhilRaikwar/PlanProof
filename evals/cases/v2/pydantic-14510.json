@@ -1,0 +1,57 @@
+{
+  "case_id": "pydantic-14510",
+  "case_version": "v2",
+  "fixture_repo": "pydantic-14510",
+  "fixture_revision": "8ca313b5cb49b557fe3512cfa14f0741c9c84d69",
+  "change_request": "[2.14] Handle `RecursionError` and `OverflowError` during pattern validation (#14503)\n\nBackport of #14503 to `v2.14-fixes`.\n\nCommit message description:\n\n```text\n(cherry picked from commit 64f5eac33396103afeb5422615c773496e9579af)\n\nBackport-of: #14503\nCo-authored-by: Victorien <65306057+Viicos@users.noreply.github.com>\n```",
+  "candidate_plan": "Claims about the current snapshot:\n- tests/types/test_pattern.py exists in the current snapshot.\n- `test_compiled_pattern_in_field` is defined in `tests/types/test_pattern.py`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "tests/types/test_pattern.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/types/test_pattern.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`test_compiled_pattern_in_field` is defined in `tests/types/test_pattern.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/types/test_pattern.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/pydantic/pydantic/pull/14510",
+  "base_sha": "8ca313b5cb49b557fe3512cfa14f0741c9c84d69",
+  "head_sha": "da169445cc9402ddf023c17e47ae743ce8225fbc",
+  "license_spdx": "MIT",
+  "repository": "pydantic/pydantic",
+  "pull_request": 14510
+}

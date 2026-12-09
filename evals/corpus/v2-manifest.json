@@ -1,0 +1,1135 @@
+{
+  "case_set_version": "v2",
+  "cases": [
+    {
+      "base_sha": "7cff5f79bc78649bbcd3fd9aa7a74c86e0f63016",
+      "case_id": "httpx-3871",
+      "claims": 1,
+      "head_sha": "3b05b151e434eb45b351027c78cfaf40c80f397c",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3871,
+      "repository": "encode/httpx",
+      "url": "https://github.com/encode/httpx/pull/3871"
+    },
+    {
+      "base_sha": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+      "case_id": "httpx-3832",
+      "claims": 1,
+      "head_sha": "aa6d8bb0ba7e457010fe0b392fe59876a9b9f2cb",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3832,
+      "repository": "encode/httpx",
+      "url": "https://github.com/encode/httpx/pull/3832"
+    },
+    {
+      "base_sha": "ca097c96f97d8d2a5da09b8ca736c7e78a2467f6",
+      "case_id": "httpx-3699",
+      "claims": 3,
+      "head_sha": "4b9f63e507c4ea75fa59f6bbdfb103e2f014a6f9",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3699,
+      "repository": "encode/httpx",
+      "url": "https://github.com/encode/httpx/pull/3699"
+    },
+    {
+      "base_sha": "20380490fd0bd13c68704080754c1385bff96d69",
+      "case_id": "httpx-3690",
+      "claims": 3,
+      "head_sha": "350221558d4f079fc4ab3673d81a4bc730fbb9c3",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3690,
+      "repository": "encode/httpx",
+      "url": "https://github.com/encode/httpx/pull/3690"
+    },
+    {
+      "base_sha": "68989ae47d9fd10381a3859619a3880014d187f6",
+      "case_id": "httpx-3673",
+      "claims": 3,
+      "head_sha": "a711667febc881914bd117d6e86dfbf0b91c9f47",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3673,
+      "repository": "encode/httpx",
+      "url": "https://github.com/encode/httpx/pull/3673"
+    },
+    {
+      "base_sha": "4acf5c2c37714cc63b5cf71b3e284fca83c90311",
+      "case_id": "httpx-3672",
+      "claims": 3,
+      "head_sha": "a711667febc881914bd117d6e86dfbf0b91c9f47",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3672,
+      "repository": "encode/httpx",
+      "url": "https://github.com/encode/httpx/pull/3672"
+    },
+    {
+      "base_sha": "f9d5e1204978c0c66666fa169edada1bf719f8ba",
+      "case_id": "httpx-3670",
+      "claims": 3,
+      "head_sha": "6ee7a36f3462107f618712c6ba198662b3b2c168",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3670,
+      "repository": "encode/httpx",
+      "url": "https://github.com/encode/httpx/pull/3670"
+    },
+    {
+      "base_sha": "15e9759e656654b44307fbee685e032c7bb4aede",
+      "case_id": "httpx-3654",
+      "claims": 3,
+      "head_sha": "c070473cda466f1f4cbbed2c23dcc8afc8b9ebbe",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3654,
+      "repository": "encode/httpx",
+      "url": "https://github.com/encode/httpx/pull/3654"
+    },
+    {
+      "base_sha": "89102021fcb44f6c3fab6304e5f951692723c908",
+      "case_id": "httpx-3651",
+      "claims": 3,
+      "head_sha": "927b5ac58942eb0f6dfdc3e0b90cac0d3bc9ae8e",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3651,
+      "repository": "encode/httpx",
+      "url": "https://github.com/encode/httpx/pull/3651"
+    },
+    {
+      "base_sha": "6c7af967734bafd011164f2a1653abc87905a62b",
+      "case_id": "httpx-3571",
+      "claims": 2,
+      "head_sha": "f7a257fa28e12a3611725b9d0f7f4766a30ad1e6",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3571,
+      "repository": "encode/httpx",
+      "url": "https://github.com/encode/httpx/pull/3571"
+    },
+    {
+      "base_sha": "8ca313b5cb49b557fe3512cfa14f0741c9c84d69",
+      "case_id": "pydantic-14510",
+      "claims": 2,
+      "head_sha": "da169445cc9402ddf023c17e47ae743ce8225fbc",
+      "license_spdx": "MIT",
+      "pull_request": 14510,
+      "repository": "pydantic/pydantic",
+      "url": "https://github.com/pydantic/pydantic/pull/14510"
+    },
+    {
+      "base_sha": "229d5e1756f939935144f7194b14cad201ab6ebf",
+      "case_id": "pydantic-14505",
+      "claims": 2,
+      "head_sha": "a1823b0b2b31496e0d16a1d10cca4018a023612b",
+      "license_spdx": "MIT",
+      "pull_request": 14505,
+      "repository": "pydantic/pydantic",
+      "url": "https://github.com/pydantic/pydantic/pull/14505"
+    },
+    {
+      "base_sha": "10737eebc71a7d079cbd8f8522315c912e89a029",
+      "case_id": "pydantic-14503",
+      "claims": 2,
+      "head_sha": "5cad90beacbc3b35e3cd23d8f78a220638a6e099",
+      "license_spdx": "MIT",
+      "pull_request": 14503,
+      "repository": "pydantic/pydantic",
+      "url": "https://github.com/pydantic/pydantic/pull/14503"
+    },
+    {
+      "base_sha": "10737eebc71a7d079cbd8f8522315c912e89a029",
+      "case_id": "pydantic-14487",
+      "claims": 2,
+      "head_sha": "348ccb26b52d9e7b5d39aff3f1e4a566c4b51a8c",
+      "license_spdx": "MIT",
+      "pull_request": 14487,
+      "repository": "pydantic/pydantic",
+      "url": "https://github.com/pydantic/pydantic/pull/14487"
+    },
+    {
+      "base_sha": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+      "case_id": "click-3924",
+      "claims": 3,
+      "head_sha": "7a81527cb44fad28614e214b9c1089a6b0757659",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3924,
+      "repository": "pallets/click",
+      "url": "https://github.com/pallets/click/pull/3924"
+    },
+    {
+      "base_sha": "e38188e9e205005d5af5f9e59df51904c984586a",
+      "case_id": "click-3921",
+      "claims": 3,
+      "head_sha": "34e513b402804d0ab489b586ab3d7eb90a261bda",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3921,
+      "repository": "pallets/click",
+      "url": "https://github.com/pallets/click/pull/3921"
+    },
+    {
+      "base_sha": "8abb77a8432e03ed14a95f972b44f905279415a7",
+      "case_id": "click-3920",
+      "claims": 3,
+      "head_sha": "a2b9b2f29580aa253fdbc210718f047a1e98b916",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3920,
+      "repository": "pallets/click",
+      "url": "https://github.com/pallets/click/pull/3920"
+    },
+    {
+      "base_sha": "7512fb54ad93056eccf1577e6aa9c08ac30cf371",
+      "case_id": "click-3919",
+      "claims": 2,
+      "head_sha": "c683b4a504146b97a3ade86214976d5510e54d54",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3919,
+      "repository": "pallets/click",
+      "url": "https://github.com/pallets/click/pull/3919"
+    },
+    {
+      "base_sha": "ac0e297ec2d7d78455a7d18ce306996e668c4a85",
+      "case_id": "click-3910",
+      "claims": 3,
+      "head_sha": "831a687bc823391fa9897536081e0f81b0f7057b",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3910,
+      "repository": "pallets/click",
+      "url": "https://github.com/pallets/click/pull/3910"
+    },
+    {
+      "base_sha": "4fd4206320e521878c1a8b532a6e1abe03622e9f",
+      "case_id": "click-3905",
+      "claims": 3,
+      "head_sha": "df7fe0b97297d07748dc2f88008e2bd136e0cf43",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3905,
+      "repository": "pallets/click",
+      "url": "https://github.com/pallets/click/pull/3905"
+    },
+    {
+      "base_sha": "8abb77a8432e03ed14a95f972b44f905279415a7",
+      "case_id": "click-3902",
+      "claims": 3,
+      "head_sha": "7996a89c5a4ce1c451e2e1c9c5a00eb0c844d4ce",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3902,
+      "repository": "pallets/click",
+      "url": "https://github.com/pallets/click/pull/3902"
+    },
+    {
+      "base_sha": "8c73ff134480f436faa0d041bd19aaf949aac22c",
+      "case_id": "click-3899",
+      "claims": 3,
+      "head_sha": "685dadf1499d785082ab2c0b8e7c226b200b968d",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3899,
+      "repository": "pallets/click",
+      "url": "https://github.com/pallets/click/pull/3899"
+    },
+    {
+      "base_sha": "06b2a678741131fd577ce170e23e5ca0aeba0309",
+      "case_id": "click-3877",
+      "claims": 2,
+      "head_sha": "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3877,
+      "repository": "pallets/click",
+      "url": "https://github.com/pallets/click/pull/3877"
+    },
+    {
+      "base_sha": "6aabf099bfdd4c1e75fe8d0e0d4241372b988ab1",
+      "case_id": "click-3876",
+      "claims": 3,
+      "head_sha": "bb695aaecdef95832d167fc1d508921745aa824e",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3876,
+      "repository": "pallets/click",
+      "url": "https://github.com/pallets/click/pull/3876"
+    },
+    {
+      "base_sha": "3cbaa76b6014be7427d1ab06b4af40f01e7c278e",
+      "case_id": "click-3866",
+      "claims": 3,
+      "head_sha": "b90faad1788bc030bb3320938f07c9189f42d7d0",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3866,
+      "repository": "pallets/click",
+      "url": "https://github.com/pallets/click/pull/3866"
+    },
+    {
+      "base_sha": "6d5bac5c712195cbfa9666ba0ecbf0573cdea356",
+      "case_id": "click-3865",
+      "claims": 2,
+      "head_sha": "f67c2bb6c2f055c1c7a57cd46c3697fc26a7742e",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3865,
+      "repository": "pallets/click",
+      "url": "https://github.com/pallets/click/pull/3865"
+    },
+    {
+      "base_sha": "63d868e1b89063fa1059dafe239e41f924c33805",
+      "case_id": "starlette-3803",
+      "claims": 1,
+      "head_sha": "f0c6a87682d22daa9fce22b40b522fa89fdec583",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3803,
+      "repository": "encode/starlette",
+      "url": "https://github.com/Kludex/starlette/pull/3803"
+    },
+    {
+      "base_sha": "9b403a0c33f0e2eebba099e9e6aa1c1e9535daec",
+      "case_id": "starlette-3783",
+      "claims": 3,
+      "head_sha": "e64576b4af16aa4f6037049547adeb4adeae487a",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3783,
+      "repository": "encode/starlette",
+      "url": "https://github.com/Kludex/starlette/pull/3783"
+    },
+    {
+      "base_sha": "3bc0e6190d13f280bea822bce957c2903043aa30",
+      "case_id": "starlette-3736",
+      "claims": 3,
+      "head_sha": "1403125965c36d0f301e708b6319ba0ad1dfd4f9",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3736,
+      "repository": "encode/starlette",
+      "url": "https://github.com/Kludex/starlette/pull/3736"
+    },
+    {
+      "base_sha": "a85a5c36d7797f8a0816cc8a4de87a28938891e3",
+      "case_id": "starlette-3728",
+      "claims": 1,
+      "head_sha": "f2e3e252e6e9e58e49064f4bef0c3aa7f11cf28a",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3728,
+      "repository": "encode/starlette",
+      "url": "https://github.com/Kludex/starlette/pull/3728"
+    },
+    {
+      "base_sha": "d7731e02c1eb2aaf40870d7cbec6b433330fc411",
+      "case_id": "starlette-3724",
+      "claims": 2,
+      "head_sha": "a7e8ec385e134bb1bfd53b02eb78ccb38b415c8c",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3724,
+      "repository": "encode/starlette",
+      "url": "https://github.com/Kludex/starlette/pull/3724"
+    },
+    {
+      "base_sha": "1a01a023dcaa9bf209aaadd188838c88ab0444c5",
+      "case_id": "starlette-3721",
+      "claims": 3,
+      "head_sha": "aa08ba5c19ff2bd7ccfede7fa36dd1a8452a3987",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3721,
+      "repository": "encode/starlette",
+      "url": "https://github.com/Kludex/starlette/pull/3721"
+    },
+    {
+      "base_sha": "2ec33ec5efecdfbf1732c7c282a3f34e263bef5e",
+      "case_id": "starlette-3720",
+      "claims": 3,
+      "head_sha": "1d2120aec158187d7ca714369d90cc6487b66fb6",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3720,
+      "repository": "encode/starlette",
+      "url": "https://github.com/Kludex/starlette/pull/3720"
+    },
+    {
+      "base_sha": "61123a5c76ebb9d5786758008945c4fbbb380bf6",
+      "case_id": "starlette-3718",
+      "claims": 3,
+      "head_sha": "91f8b769dc8b2edb4c53fbd6b97548c656a8e01d",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3718,
+      "repository": "encode/starlette",
+      "url": "https://github.com/Kludex/starlette/pull/3718"
+    },
+    {
+      "base_sha": "1a3a401c0d33920b7c8b1541fb89784976a41a96",
+      "case_id": "starlette-3716",
+      "claims": 2,
+      "head_sha": "837c1b6a5da578a55134d60e73662d3dcde6690e",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3716,
+      "repository": "encode/starlette",
+      "url": "https://github.com/Kludex/starlette/pull/3716"
+    },
+    {
+      "base_sha": "750dc33efe2a3076fc6a69235b02a331c467bc09",
+      "case_id": "starlette-3676",
+      "claims": 1,
+      "head_sha": "fa8a8701dec696a13c907ba0caacb7ee3abbc1f4",
+      "license_spdx": "BSD-3-Clause",
+      "pull_request": 3676,
+      "repository": "encode/starlette",
+      "url": "https://github.com/Kludex/starlette/pull/3676"
+    },
+    {
+      "base_sha": "23f37aecf66e23d027c0603f9f04b40a400b9f1b",
+      "case_id": "fastapi-16894",
+      "claims": 3,
+      "head_sha": "241bccdc786849dd98c22253551ac99ce29a519c",
+      "license_spdx": "MIT",
+      "pull_request": 16894,
+      "repository": "fastapi/fastapi",
+      "url": "https://github.com/fastapi/fastapi/pull/16894"
+    },
+    {
+      "base_sha": "74357c48806a6888bff0a47ba8e8fe51c2b94179",
+      "case_id": "fastapi-16893",
+      "claims": 1,
+      "head_sha": "04b694a6264fc7e7e4e3ef03ee177321bc36e0c5",
+      "license_spdx": "MIT",
+      "pull_request": 16893,
+      "repository": "fastapi/fastapi",
+      "url": "https://github.com/fastapi/fastapi/pull/16893"
+    },
+    {
+      "base_sha": "0124309edd2a59c8413716739e267c4f4e6e2d14",
+      "case_id": "fastapi-16891",
+      "claims": 3,
+      "head_sha": "e0a6661e662cbf6046acb357f6c3f863f322351e",
+      "license_spdx": "MIT",
+      "pull_request": 16891,
+      "repository": "fastapi/fastapi",
+      "url": "https://github.com/fastapi/fastapi/pull/16891"
+    },
+    {
+      "base_sha": "be67752261ea2150a5fde140a649ef3d6591f403",
+      "case_id": "fastapi-16882",
+      "claims": 1,
+      "head_sha": "0d3002a932776b770b2b9cdaef0646273979e470",
+      "license_spdx": "MIT",
+      "pull_request": 16882,
+      "repository": "fastapi/fastapi",
+      "url": "https://github.com/fastapi/fastapi/pull/16882"
+    },
+    {
+      "base_sha": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+      "case_id": "fastapi-16881",
+      "claims": 3,
+      "head_sha": "48e4ef82618ee84674e8b28e77f8d80ef75c7729",
+      "license_spdx": "MIT",
+      "pull_request": 16881,
+      "repository": "fastapi/fastapi",
+      "url": "https://github.com/fastapi/fastapi/pull/16881"
+    },
+    {
+      "base_sha": "c4e93cbd2e332ae6f02f7aee08e2e5ed58bdeab1",
+      "case_id": "fastapi-16862",
+      "claims": 1,
+      "head_sha": "e246f405898d9d0ffa3b61368a2ebc6baa369064",
+      "license_spdx": "MIT",
+      "pull_request": 16862,
+      "repository": "fastapi/fastapi",
+      "url": "https://github.com/fastapi/fastapi/pull/16862"
+    },
+    {
+      "base_sha": "1db4e39e2df369fa6a008c138d20e2052f93086f",
+      "case_id": "fastapi-16861",
+      "claims": 3,
+      "head_sha": "655dee464e9dd41e164c5f21b12019db5895c498",
+      "license_spdx": "MIT",
+      "pull_request": 16861,
+      "repository": "fastapi/fastapi",
+      "url": "https://github.com/fastapi/fastapi/pull/16861"
+    },
+    {
+      "base_sha": "7ceca93d4bb1435358ac7d247505692097fe4b47",
+      "case_id": "rich-4253",
+      "claims": 3,
+      "head_sha": "364ce24a3be6bb1e525a952c935b2532f06f7c7e",
+      "license_spdx": "MIT",
+      "pull_request": 4253,
+      "repository": "Textualize/rich",
+      "url": "https://github.com/Textualize/rich/pull/4253"
+    },
+    {
+      "base_sha": "4a9a4637c91640fded310bc657af57f4ffd86bdc",
+      "case_id": "rich-4252",
+      "claims": 3,
+      "head_sha": "b502fbdd4009c7375b86b5b4c956978851c67b77",
+      "license_spdx": "MIT",
+      "pull_request": 4252,
+      "repository": "Textualize/rich",
+      "url": "https://github.com/Textualize/rich/pull/4252"
+    },
+    {
+      "base_sha": "9d8f9a372cc5916fd4781fec207ced7ddac2f08f",
+      "case_id": "rich-4251",
+      "claims": 3,
+      "head_sha": "a335ea4b72be63991209c3df48d687a47810a9b2",
+      "license_spdx": "MIT",
+      "pull_request": 4251,
+      "repository": "Textualize/rich",
+      "url": "https://github.com/Textualize/rich/pull/4251"
+    },
+    {
+      "base_sha": "19c67b9a3479841e9133bea94607c89ee931d3fc",
+      "case_id": "rich-4079",
+      "claims": 3,
+      "head_sha": "cf3b5a16f7a76b2e8c4921d3314021bb72a6c5c1",
+      "license_spdx": "MIT",
+      "pull_request": 4079,
+      "repository": "Textualize/rich",
+      "url": "https://github.com/Textualize/rich/pull/4079"
+    },
+    {
+      "base_sha": "58ac15120fe254886c10d6253667733c83604cb4",
+      "case_id": "rich-4077",
+      "claims": 3,
+      "head_sha": "494b795031782c694297d2db78bd04fb8c82f590",
+      "license_spdx": "MIT",
+      "pull_request": 4077,
+      "repository": "Textualize/rich",
+      "url": "https://github.com/Textualize/rich/pull/4077"
+    },
+    {
+      "base_sha": "9cb198944f8184df92217efc8b20d3fffa4b4fa0",
+      "case_id": "rich-4076",
+      "claims": 3,
+      "head_sha": "48293cde887c4f25a7bca022131b56495f370a88",
+      "license_spdx": "MIT",
+      "pull_request": 4076,
+      "repository": "Textualize/rich",
+      "url": "https://github.com/Textualize/rich/pull/4076"
+    },
+    {
+      "base_sha": "fc41075a3206d2a5fd846c6f41c4d2becab814fa",
+      "case_id": "rich-4070",
+      "claims": 3,
+      "head_sha": "6729c6f6c4ee24a13a94d825cb7ce66b52206db2",
+      "license_spdx": "MIT",
+      "pull_request": 4070,
+      "repository": "Textualize/rich",
+      "url": "https://github.com/Textualize/rich/pull/4070"
+    },
+    {
+      "base_sha": "7338cb9dafd0d0e916585f191ae505b3e602bb51",
+      "case_id": "rich-4007",
+      "claims": 2,
+      "head_sha": "f07a3fc5f5f4d5bfc0152cca4b103369934cd8b6",
+      "license_spdx": "MIT",
+      "pull_request": 4007,
+      "repository": "Textualize/rich",
+      "url": "https://github.com/Textualize/rich/pull/4007"
+    },
+    {
+      "base_sha": "27701029082052c6541031b6f139097230253900",
+      "case_id": "rich-4006",
+      "claims": 3,
+      "head_sha": "905b397deb6b5ed59dfd80fa499c90e215f309c8",
+      "license_spdx": "MIT",
+      "pull_request": 4006,
+      "repository": "Textualize/rich",
+      "url": "https://github.com/Textualize/rich/pull/4006"
+    },
+    {
+      "base_sha": "1d402e0c59f8765e420a5a4440eb2fca7465d1ae",
+      "case_id": "rich-3953",
+      "claims": 3,
+      "head_sha": "54ae0cfbb8d43ccc8f56bf57019b9a22c252eefa",
+      "license_spdx": "MIT",
+      "pull_request": 3953,
+      "repository": "Textualize/rich",
+      "url": "https://github.com/Textualize/rich/pull/3953"
+    },
+    {
+      "base_sha": "36fe3f7ca9becca4777861d5e6e625f5a4a37545",
+      "case_id": "rich-3944",
+      "claims": 3,
+      "head_sha": "2e5a5dad304b59d75aa4b4ed6cae031693e3615e",
+      "license_spdx": "MIT",
+      "pull_request": 3944,
+      "repository": "Textualize/rich",
+      "url": "https://github.com/Textualize/rich/pull/3944"
+    },
+    {
+      "base_sha": "c595fa95068dd2c5095d25446b2f0571bc0b3995",
+      "case_id": "rich-3942",
+      "claims": 3,
+      "head_sha": "97b5beacc3d9c1336d4bc6a3d69fec363bfe5d2c",
+      "license_spdx": "MIT",
+      "pull_request": 3942,
+      "repository": "Textualize/rich",
+      "url": "https://github.com/Textualize/rich/pull/3942"
+    },
+    {
+      "base_sha": "6f205ff422bccd5e4c4fc0b64c5f3e7df5181db6",
+      "case_id": "requests-7505",
+      "claims": 3,
+      "head_sha": "8561a353cfa7bb44f90d30f5cbb3e596611f7ff1",
+      "license_spdx": "Apache-2.0",
+      "pull_request": 7505,
+      "repository": "psf/requests",
+      "url": "https://github.com/psf/requests/pull/7505"
+    },
+    {
+      "base_sha": "e50e5945294f79ee9ab4ec69de24d14f9b26a7ae",
+      "case_id": "requests-7497",
+      "claims": 3,
+      "head_sha": "38b7702f0eb1659e73ae2ee86401ddf91530d9d3",
+      "license_spdx": "Apache-2.0",
+      "pull_request": 7497,
+      "repository": "psf/requests",
+      "url": "https://github.com/psf/requests/pull/7497"
+    },
+    {
+      "base_sha": "3be097d450ee4ca8a2f9c1a3a58eb61ed19936b0",
+      "case_id": "requests-7496",
+      "claims": 3,
+      "head_sha": "51599157d669a044272a96d547b4065103e1e5f3",
+      "license_spdx": "Apache-2.0",
+      "pull_request": 7496,
+      "repository": "psf/requests",
+      "url": "https://github.com/psf/requests/pull/7496"
+    },
+    {
+      "base_sha": "d0e9ecbeee66b84463228edf1b777dca7a7659d3",
+      "case_id": "zod-6790",
+      "claims": 3,
+      "head_sha": "fa1302b2e91f6c0af6e73d5e9a40f8fa9d25af83",
+      "license_spdx": "MIT",
+      "pull_request": 6790,
+      "repository": "colinhacks/zod",
+      "url": "https://github.com/colinhacks/zod/pull/6790"
+    },
+    {
+      "base_sha": "2a343ed2a4ffbea73fb83862ee1e317662292481",
+      "case_id": "zod-6772",
+      "claims": 3,
+      "head_sha": "8fe17ca883dbfaba4db944bff46bd82a99cd4d6f",
+      "license_spdx": "MIT",
+      "pull_request": 6772,
+      "repository": "colinhacks/zod",
+      "url": "https://github.com/colinhacks/zod/pull/6772"
+    },
+    {
+      "base_sha": "2a343ed2a4ffbea73fb83862ee1e317662292481",
+      "case_id": "zod-6768",
+      "claims": 3,
+      "head_sha": "04ae04c78c58594f35782c72eb7c567458e9ae03",
+      "license_spdx": "MIT",
+      "pull_request": 6768,
+      "repository": "colinhacks/zod",
+      "url": "https://github.com/colinhacks/zod/pull/6768"
+    },
+    {
+      "base_sha": "5c2b41f2d6f0f5b1fed1bfd66165b74580d60b82",
+      "case_id": "zod-6765",
+      "claims": 2,
+      "head_sha": "07891ad05cdd5da43bfd215ca4296b54276e70ff",
+      "license_spdx": "MIT",
+      "pull_request": 6765,
+      "repository": "colinhacks/zod",
+      "url": "https://github.com/colinhacks/zod/pull/6765"
+    },
+    {
+      "base_sha": "00f532f1c59f534168eb13154f91a09e2721a8d1",
+      "case_id": "zod-6763",
+      "claims": 2,
+      "head_sha": "8ac94b72cd7a72634bbbb2070188fce53e79f57d",
+      "license_spdx": "MIT",
+      "pull_request": 6763,
+      "repository": "colinhacks/zod",
+      "url": "https://github.com/colinhacks/zod/pull/6763"
+    },
+    {
+      "base_sha": "c5ce5f60c1313d685ad20a2d86ef5db25aafd6fb",
+      "case_id": "zod-6760",
+      "claims": 3,
+      "head_sha": "7894e4ebc3cd69df506ee2aabfb562092ea3ef36",
+      "license_spdx": "MIT",
+      "pull_request": 6760,
+      "repository": "colinhacks/zod",
+      "url": "https://github.com/colinhacks/zod/pull/6760"
+    },
+    {
+      "base_sha": "19c40d2072288b4cafec851e9d056a72a88e5973",
+      "case_id": "zod-6755",
+      "claims": 3,
+      "head_sha": "dd3d90b16e2fa7f6e42be1684cf6b642800b6ef4",
+      "license_spdx": "MIT",
+      "pull_request": 6755,
+      "repository": "colinhacks/zod",
+      "url": "https://github.com/colinhacks/zod/pull/6755"
+    },
+    {
+      "base_sha": "2ec830fd27f54d593d7814b0865c4bc190ae8426",
+      "case_id": "zod-6740",
+      "claims": 2,
+      "head_sha": "a08de5ed8462d915fa669e468520f11b86f5526f",
+      "license_spdx": "MIT",
+      "pull_request": 6740,
+      "repository": "colinhacks/zod",
+      "url": "https://github.com/colinhacks/zod/pull/6740"
+    },
+    {
+      "base_sha": "2ec830fd27f54d593d7814b0865c4bc190ae8426",
+      "case_id": "zod-6739",
+      "claims": 2,
+      "head_sha": "99d699b1f4d27ddf3a167f18f7ccc1b7888815f3",
+      "license_spdx": "MIT",
+      "pull_request": 6739,
+      "repository": "colinhacks/zod",
+      "url": "https://github.com/colinhacks/zod/pull/6739"
+    },
+    {
+      "base_sha": "a6b6263a9e1be184acc35ac44d075234dda8c639",
+      "case_id": "zod-6738",
+      "claims": 3,
+      "head_sha": "3221f46c49555a25ce8c8eff35e9c7823e7b36e1",
+      "license_spdx": "MIT",
+      "pull_request": 6738,
+      "repository": "colinhacks/zod",
+      "url": "https://github.com/colinhacks/zod/pull/6738"
+    },
+    {
+      "base_sha": "8651451b82b454847ef9d6d8cc533496853a10d8",
+      "case_id": "zod-6735",
+      "claims": 2,
+      "head_sha": "1d211eb5c787724c73fec20aa669657ad5e4c80b",
+      "license_spdx": "MIT",
+      "pull_request": 6735,
+      "repository": "colinhacks/zod",
+      "url": "https://github.com/colinhacks/zod/pull/6735"
+    },
+    {
+      "base_sha": "8651451b82b454847ef9d6d8cc533496853a10d8",
+      "case_id": "zod-6734",
+      "claims": 2,
+      "head_sha": "38e4e2598bf82de88441080c5e00cfb869877b64",
+      "license_spdx": "MIT",
+      "pull_request": 6734,
+      "repository": "colinhacks/zod",
+      "url": "https://github.com/colinhacks/zod/pull/6734"
+    },
+    {
+      "base_sha": "67a2f96073a21ce0366b673ff0372daf6ee409c3",
+      "case_id": "redux-4969",
+      "claims": 3,
+      "head_sha": "05bb41b55f6fdc5613b79332ba12708462c5bf56",
+      "license_spdx": "MIT",
+      "pull_request": 4969,
+      "repository": "reduxjs/redux",
+      "url": "https://github.com/reduxjs/redux/pull/4969"
+    },
+    {
+      "base_sha": "c4608212deac4611b1fa8a8e45535d310fc910fe",
+      "case_id": "redux-4959",
+      "claims": 2,
+      "head_sha": "883eb6542b1c1142deef577bf1a155b50db8236f",
+      "license_spdx": "MIT",
+      "pull_request": 4959,
+      "repository": "reduxjs/redux",
+      "url": "https://github.com/reduxjs/redux/pull/4959"
+    },
+    {
+      "base_sha": "136c19bbc6a7e732645a433eb9bf4485cf93db4b",
+      "case_id": "redux-4955",
+      "claims": 3,
+      "head_sha": "a547301af53f86aab44ade669a0524cec35d9427",
+      "license_spdx": "MIT",
+      "pull_request": 4955,
+      "repository": "reduxjs/redux",
+      "url": "https://github.com/reduxjs/redux/pull/4955"
+    },
+    {
+      "base_sha": "3ae0f79bdcce35ac2a4895e284ef04b7dc0ebd5e",
+      "case_id": "redux-4950",
+      "claims": 3,
+      "head_sha": "5032fb094c0a84b6dee4586dc9df822af12bba75",
+      "license_spdx": "MIT",
+      "pull_request": 4950,
+      "repository": "reduxjs/redux",
+      "url": "https://github.com/reduxjs/redux/pull/4950"
+    },
+    {
+      "base_sha": "e1b23d91e20562bcd82399dcf948a2a6a62bef8d",
+      "case_id": "redux-4949",
+      "claims": 1,
+      "head_sha": "854401c04705344ea4110367cbff174dcb3d83f3",
+      "license_spdx": "MIT",
+      "pull_request": 4949,
+      "repository": "reduxjs/redux",
+      "url": "https://github.com/reduxjs/redux/pull/4949"
+    },
+    {
+      "base_sha": "e1b23d91e20562bcd82399dcf948a2a6a62bef8d",
+      "case_id": "redux-4948",
+      "claims": 2,
+      "head_sha": "4de9fad62a23d2667b5308fbe834ac150dd2e19e",
+      "license_spdx": "MIT",
+      "pull_request": 4948,
+      "repository": "reduxjs/redux",
+      "url": "https://github.com/reduxjs/redux/pull/4948"
+    },
+    {
+      "base_sha": "a53eb97b85724c0b36bba7ff43884fd3d3ab4b92",
+      "case_id": "redux-4946",
+      "claims": 1,
+      "head_sha": "b84d57295446fc8470c60f99704a3012e4b9039f",
+      "license_spdx": "MIT",
+      "pull_request": 4946,
+      "repository": "reduxjs/redux",
+      "url": "https://github.com/reduxjs/redux/pull/4946"
+    },
+    {
+      "base_sha": "fe503aa02ab36f4bb2fac235e9aef136b63ec569",
+      "case_id": "redux-4942",
+      "claims": 3,
+      "head_sha": "011c6749d814496bcb41bebac0b95e85ace5d72e",
+      "license_spdx": "MIT",
+      "pull_request": 4942,
+      "repository": "reduxjs/redux",
+      "url": "https://github.com/reduxjs/redux/pull/4942"
+    },
+    {
+      "base_sha": "b6f6fbafdf969bb99775cf6fb942b96254089c4d",
+      "case_id": "redux-4929",
+      "claims": 3,
+      "head_sha": "480624b93400516c8be57aed22979825b075fdf5",
+      "license_spdx": "MIT",
+      "pull_request": 4929,
+      "repository": "reduxjs/redux",
+      "url": "https://github.com/reduxjs/redux/pull/4929"
+    },
+    {
+      "base_sha": "42a6589f0ef5ede75a53c6e53482d0bb90ccc559",
+      "case_id": "vitest-12248",
+      "claims": 3,
+      "head_sha": "2904917408f813b0a2c5416b574a92041585e7f6",
+      "license_spdx": "MIT",
+      "pull_request": 12248,
+      "repository": "vitest-dev/vitest",
+      "url": "https://github.com/vitest-dev/vitest/pull/12248"
+    },
+    {
+      "base_sha": "765fa003d066fc437be2c9a49b56a02f12af9e5d",
+      "case_id": "vitest-12240",
+      "claims": 2,
+      "head_sha": "278c33af1ad8326562553853f4ee9d9d62da4b4b",
+      "license_spdx": "MIT",
+      "pull_request": 12240,
+      "repository": "vitest-dev/vitest",
+      "url": "https://github.com/vitest-dev/vitest/pull/12240"
+    },
+    {
+      "base_sha": "a396d57fa97bef131e510273e07ba17f3691e35c",
+      "case_id": "vitest-12238",
+      "claims": 3,
+      "head_sha": "e7ca7fccede36529188a1758fbd8ce3ba96114db",
+      "license_spdx": "MIT",
+      "pull_request": 12238,
+      "repository": "vitest-dev/vitest",
+      "url": "https://github.com/vitest-dev/vitest/pull/12238"
+    },
+    {
+      "base_sha": "1c01d047866344df755e7d0f870e6e7600936d41",
+      "case_id": "vitest-12233",
+      "claims": 3,
+      "head_sha": "7e312f7fcc2bf8b1e4bc4b54a6f3e13919b917fc",
+      "license_spdx": "MIT",
+      "pull_request": 12233,
+      "repository": "vitest-dev/vitest",
+      "url": "https://github.com/vitest-dev/vitest/pull/12233"
+    },
+    {
+      "base_sha": "a176097d0b7119f78aa8d9a3013049e63b097f60",
+      "case_id": "vitest-12231",
+      "claims": 2,
+      "head_sha": "a4e0eb85f2a8d89732b297927928a0462109d8ef",
+      "license_spdx": "MIT",
+      "pull_request": 12231,
+      "repository": "vitest-dev/vitest",
+      "url": "https://github.com/vitest-dev/vitest/pull/12231"
+    },
+    {
+      "base_sha": "78e71d483c5bb5941fce4366189add6b7fab59cb",
+      "case_id": "vitest-12230",
+      "claims": 2,
+      "head_sha": "c6d82d8acb0780bb153665f8d7082ec6d633cdc1",
+      "license_spdx": "MIT",
+      "pull_request": 12230,
+      "repository": "vitest-dev/vitest",
+      "url": "https://github.com/vitest-dev/vitest/pull/12230"
+    },
+    {
+      "base_sha": "a10882ab41de72d7b1b30b8b9dce0475fe13a3d5",
+      "case_id": "vitest-12226",
+      "claims": 3,
+      "head_sha": "ee621a784b203e5bc6945675066fa18ff422e2bf",
+      "license_spdx": "MIT",
+      "pull_request": 12226,
+      "repository": "vitest-dev/vitest",
+      "url": "https://github.com/vitest-dev/vitest/pull/12226"
+    },
+    {
+      "base_sha": "a176097d0b7119f78aa8d9a3013049e63b097f60",
+      "case_id": "vitest-12225",
+      "claims": 3,
+      "head_sha": "bffc26352b28a3e8de3e24734680fd10bb80f8f8",
+      "license_spdx": "MIT",
+      "pull_request": 12225,
+      "repository": "vitest-dev/vitest",
+      "url": "https://github.com/vitest-dev/vitest/pull/12225"
+    },
+    {
+      "base_sha": "8a24b036be858830ab931ddec49e7b3dbc1d1c53",
+      "case_id": "vitest-12221",
+      "claims": 3,
+      "head_sha": "d3ce3ee9982bcae6f5887f09c2659d076432d857",
+      "license_spdx": "MIT",
+      "pull_request": 12221,
+      "repository": "vitest-dev/vitest",
+      "url": "https://github.com/vitest-dev/vitest/pull/12221"
+    },
+    {
+      "base_sha": "c9292aa8a9202b7df6c6ad855429456bddb8f7c9",
+      "case_id": "vitest-12213",
+      "claims": 2,
+      "head_sha": "17ea906a02de4f946e8e91903454a8edb0bf9cd2",
+      "license_spdx": "MIT",
+      "pull_request": 12213,
+      "repository": "vitest-dev/vitest",
+      "url": "https://github.com/vitest-dev/vitest/pull/12213"
+    },
+    {
+      "base_sha": "fa8530230d0b7845c71b148954c171e1fd03cc85",
+      "case_id": "vitest-12211",
+      "claims": 2,
+      "head_sha": "3bbe4690a56fedb4dbb0c75194205b53375cc28a",
+      "license_spdx": "MIT",
+      "pull_request": 12211,
+      "repository": "vitest-dev/vitest",
+      "url": "https://github.com/vitest-dev/vitest/pull/12211"
+    },
+    {
+      "base_sha": "9eedd1fefcca83ae8ff05d7538e1eba9e8773642",
+      "case_id": "vitest-12196",
+      "claims": 3,
+      "head_sha": "c2f9d1ede907cceaf4922f0fae7f350e5ffdb5d6",
+      "license_spdx": "MIT",
+      "pull_request": 12196,
+      "repository": "vitest-dev/vitest",
+      "url": "https://github.com/vitest-dev/vitest/pull/12196"
+    },
+    {
+      "base_sha": "0bda554d448c1b57c17a5c18114432c02465d467",
+      "case_id": "ky-881",
+      "claims": 3,
+      "head_sha": "db318a71b0ba7ff2c52896ac46682f7914c9a82b",
+      "license_spdx": "MIT",
+      "pull_request": 881,
+      "repository": "sindresorhus/ky",
+      "url": "https://github.com/sindresorhus/ky/pull/881"
+    },
+    {
+      "base_sha": "294fe63be57d73bda18194b7e23ab7225c054643",
+      "case_id": "ky-880",
+      "claims": 3,
+      "head_sha": "e22943f7dacf64beec1efb1958604424f07dd4b4",
+      "license_spdx": "MIT",
+      "pull_request": 880,
+      "repository": "sindresorhus/ky",
+      "url": "https://github.com/sindresorhus/ky/pull/880"
+    },
+    {
+      "base_sha": "c426f19597777ba0c060250ba55f166422e8832b",
+      "case_id": "ky-877",
+      "claims": 2,
+      "head_sha": "8a9ae13b6ae2e1cfd9e1a62343ebe8526e7870ec",
+      "license_spdx": "MIT",
+      "pull_request": 877,
+      "repository": "sindresorhus/ky",
+      "url": "https://github.com/sindresorhus/ky/pull/877"
+    },
+    {
+      "base_sha": "06375efbacfc1bdc96f7a4de7560684b765e1274",
+      "case_id": "ky-874",
+      "claims": 3,
+      "head_sha": "6aa73789decd93e3bb418ab91b52a586f350548e",
+      "license_spdx": "MIT",
+      "pull_request": 874,
+      "repository": "sindresorhus/ky",
+      "url": "https://github.com/sindresorhus/ky/pull/874"
+    },
+    {
+      "base_sha": "f37e82cda0df4001d7da7d029f235aa570df111a",
+      "case_id": "ky-873",
+      "claims": 3,
+      "head_sha": "6ba48af6ec2992919cc5ba9841a94c2567bc69b6",
+      "license_spdx": "MIT",
+      "pull_request": 873,
+      "repository": "sindresorhus/ky",
+      "url": "https://github.com/sindresorhus/ky/pull/873"
+    },
+    {
+      "base_sha": "61d6d66d27911001b9b4d57ab93139f9ad61384b",
+      "case_id": "ky-870",
+      "claims": 2,
+      "head_sha": "019ee682d0e499e2da5b16c96e88e5cc24b12d62",
+      "license_spdx": "MIT",
+      "pull_request": 870,
+      "repository": "sindresorhus/ky",
+      "url": "https://github.com/sindresorhus/ky/pull/870"
+    },
+    {
+      "base_sha": "61d6d66d27911001b9b4d57ab93139f9ad61384b",
+      "case_id": "ky-867",
+      "claims": 3,
+      "head_sha": "61b90ed1cab2756b095facc5b3c7ccac9bc5f487",
+      "license_spdx": "MIT",
+      "pull_request": 867,
+      "repository": "sindresorhus/ky",
+      "url": "https://github.com/sindresorhus/ky/pull/867"
+    },
+    {
+      "base_sha": "bbc98fc6970ce52e9a88b8af31c01c15c6f363a3",
+      "case_id": "ky-854",
+      "claims": 2,
+      "head_sha": "1af0fabd89a6b308a21c600087a6c782b99fc81e",
+      "license_spdx": "MIT",
+      "pull_request": 854,
+      "repository": "sindresorhus/ky",
+      "url": "https://github.com/sindresorhus/ky/pull/854"
+    },
+    {
+      "base_sha": "d3750141ce7540fcb68137e3b73536dd0e9cec3d",
+      "case_id": "ky-853",
+      "claims": 3,
+      "head_sha": "0a5473962f3a7b7c969c986725938e383867d55b",
+      "license_spdx": "MIT",
+      "pull_request": 853,
+      "repository": "sindresorhus/ky",
+      "url": "https://github.com/sindresorhus/ky/pull/853"
+    },
+    {
+      "base_sha": "b324279a02150cb8e888d8150d26033997f45816",
+      "case_id": "ky-852",
+      "claims": 2,
+      "head_sha": "ab58af041a67042672d9dd9c40c4b55a2116d3ac",
+      "license_spdx": "MIT",
+      "pull_request": 852,
+      "repository": "sindresorhus/ky",
+      "url": "https://github.com/sindresorhus/ky/pull/852"
+    },
+    {
+      "base_sha": "1d15eb6d33360f751421b5cc64a36151fd4d3c07",
+      "case_id": "ky-849",
+      "claims": 3,
+      "head_sha": "5a9bc3133a4027e5bf6da8a09ad3afd207410fc8",
+      "license_spdx": "MIT",
+      "pull_request": 849,
+      "repository": "sindresorhus/ky",
+      "url": "https://github.com/sindresorhus/ky/pull/849"
+    },
+    {
+      "base_sha": "3713ce8d4bc50db655837bb1dd79550df24219fc",
+      "case_id": "ky-848",
+      "claims": 3,
+      "head_sha": "d96ff8add845cbd1db99249cde1747ac71df9af6",
+      "license_spdx": "MIT",
+      "pull_request": 848,
+      "repository": "sindresorhus/ky",
+      "url": "https://github.com/sindresorhus/ky/pull/848"
+    },
+    {
+      "base_sha": "b91e6e4d7700a31f8c0c95afffee2f307cf4a2cc",
+      "case_id": "axios-11532",
+      "claims": 3,
+      "head_sha": "017ddb07568389da7e28bc145e4305884d380221",
+      "license_spdx": "MIT",
+      "pull_request": 11532,
+      "repository": "axios/axios",
+      "url": "https://github.com/axios/axios/pull/11532"
+    },
+    {
+      "base_sha": "7c281d8f7a054a5a1527a50cbe444e217599274a",
+      "case_id": "axios-11520",
+      "claims": 1,
+      "head_sha": "900420028bfc5ee139f53e090e20d67eee94b37b",
+      "license_spdx": "MIT",
+      "pull_request": 11520,
+      "repository": "axios/axios",
+      "url": "https://github.com/axios/axios/pull/11520"
+    },
+    {
+      "base_sha": "a1383048173f3f790a3ec5d35dccad653b241bd4",
+      "case_id": "axios-11517",
+      "claims": 3,
+      "head_sha": "663f8aa66e3e9b9a346dc553558a2f8985c31965",
+      "license_spdx": "MIT",
+      "pull_request": 11517,
+      "repository": "axios/axios",
+      "url": "https://github.com/axios/axios/pull/11517"
+    },
+    {
+      "base_sha": "644097e2222d092c3cff5690bd6170f12f0f7303",
+      "case_id": "axios-11512",
+      "claims": 1,
+      "head_sha": "82fe1eb3aa452331faa80e5fcfbc005abeb47b91",
+      "license_spdx": "MIT",
+      "pull_request": 11512,
+      "repository": "axios/axios",
+      "url": "https://github.com/axios/axios/pull/11512"
+    },
+    {
+      "base_sha": "c449e87d60b84388bb90c52a18cab0f14b4eb347",
+      "case_id": "axios-11476",
+      "claims": 3,
+      "head_sha": "1f3a1ce1092de8a77f1832b5db3104ee7ecae6eb",
+      "license_spdx": "MIT",
+      "pull_request": 11476,
+      "repository": "axios/axios",
+      "url": "https://github.com/axios/axios/pull/11476"
+    },
+    {
+      "base_sha": "9e0bac894bc1c34d860ccee13affc9f2df13c91c",
+      "case_id": "axios-11474",
+      "claims": 3,
+      "head_sha": "a5b8f6781db90ab399e245b1748959bd96c4ae1d",
+      "license_spdx": "MIT",
+      "pull_request": 11474,
+      "repository": "axios/axios",
+      "url": "https://github.com/axios/axios/pull/11474"
+    },
+    {
+      "base_sha": "9e0bac894bc1c34d860ccee13affc9f2df13c91c",
+      "case_id": "axios-11472",
+      "claims": 3,
+      "head_sha": "237766a699ba87fdac3e3f229a02821e65d74104",
+      "license_spdx": "MIT",
+      "pull_request": 11472,
+      "repository": "axios/axios",
+      "url": "https://github.com/axios/axios/pull/11472"
+    },
+    {
+      "base_sha": "4ee8d46fc463770b8f5da718d5449a5b027b2c08",
+      "case_id": "axios-11453",
+      "claims": 3,
+      "head_sha": "808719932864327110ad4045a634a165ff418426",
+      "license_spdx": "MIT",
+      "pull_request": 11453,
+      "repository": "axios/axios",
+      "url": "https://github.com/axios/axios/pull/11453"
+    }
+  ],
+  "generator": "evaluation.build_corpus",
+  "label_rule": "parent snapshot versus merged diff; no model judge",
+  "repos": [
+    "encode/httpx",
+    "pydantic/pydantic",
+    "pallets/click",
+    "encode/starlette",
+    "fastapi/fastapi",
+    "Textualize/rich",
+    "psf/requests",
+    "colinhacks/zod",
+    "reduxjs/redux",
+    "vitest-dev/vitest",
+    "sindresorhus/ky",
+    "axios/axios"
+  ],
+  "selected_count": 111,
+  "skip_counts": {
+    "unlabelable": 196
+  }
+}

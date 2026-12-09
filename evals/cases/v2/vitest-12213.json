@@ -1,0 +1,57 @@
+{
+  "case_id": "vitest-12213",
+  "case_version": "v2",
+  "fixture_repo": "vitest-12213",
+  "fixture_revision": "c9292aa8a9202b7df6c6ad855429456bddb8f7c9",
+  "change_request": "feat(experimental): remove `average`, accept array alphabets\n\n- `random.many()` and `random.string()` no longer accept `average`. The mean length always comes from the default: the larger of `min + 5` and `2 * min`, at most the middle of `min` and `max`. This is the formula that Hypothesis uses for its lists. Hypothesis removed its `average_size` argument in 4.0, and lets the library choose the distribution ([3.51.0](https://hypothesis.readthedocs.io/en/latest/changes.html#v3-51-0)). Set `min` for larger inputs. No other framework exposes this as an option.\n- `random.string()` accepts an array as the alphabet. Each item is one character, so `👍🏽` or `🇺🇸` stays whole. A string alphabet is still split into code points, and the docs now say so.",
+  "candidate_plan": "Claims about the current snapshot:\n- test/unit/test/shrink.test.ts exists in the current snapshot.\n- `findFailingSeed` is defined in `test/unit/test/shrink.test.ts`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "test/unit/test/shrink.test.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "test/unit/test/shrink.test.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`findFailingSeed` is defined in `test/unit/test/shrink.test.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "test/unit/test/shrink.test.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/vitest-dev/vitest/pull/12213",
+  "base_sha": "c9292aa8a9202b7df6c6ad855429456bddb8f7c9",
+  "head_sha": "17ea906a02de4f946e8e91903454a8edb0bf9cd2",
+  "license_spdx": "MIT",
+  "repository": "vitest-dev/vitest",
+  "pull_request": 12213
+}

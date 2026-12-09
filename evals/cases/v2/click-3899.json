@@ -1,0 +1,68 @@
+{
+  "case_id": "click-3899",
+  "case_version": "v2",
+  "fixture_repo": "click-3899",
+  "fixture_revision": "8c73ff134480f436faa0d041bd19aaf949aac22c",
+  "change_request": "Additional round-trip tests for `unstyle()`\n\nExtends styling/unstyling tests, and add an explicit exception unstyling test.\n\nCloses #2419.",
+  "candidate_plan": "Claims about the current snapshot:\n- tests/test_utils/test_style.py exists in the current snapshot.\n- `test_styling` is defined in `tests/test_utils/test_style.py`.\n- `test_unstyle_exception_message` is defined in `tests/test_utils/test_style.py`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "tests/test_utils/test_style.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_utils/test_style.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`test_styling` is defined in `tests/test_utils/test_style.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_utils/test_style.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "`test_unstyle_exception_message` is defined in `tests/test_utils/test_style.py`.",
+      "accepted_statuses": [
+        "DISPROVED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_utils/test_style.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_absent"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/pallets/click/pull/3899",
+  "base_sha": "8c73ff134480f436faa0d041bd19aaf949aac22c",
+  "head_sha": "685dadf1499d785082ab2c0b8e7c226b200b968d",
+  "license_spdx": "BSD-3-Clause",
+  "repository": "pallets/click",
+  "pull_request": 3899
+}

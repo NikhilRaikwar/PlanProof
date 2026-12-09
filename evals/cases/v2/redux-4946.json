@@ -1,0 +1,46 @@
+{
+  "case_id": "redux-4946",
+  "case_version": "v2",
+  "fixture_repo": "redux-4946",
+  "fixture_revision": "a53eb97b85724c0b36bba7ff43884fd3d3ab4b92",
+  "change_request": "Docs: add a Debugging Redux usage page\n\nSplits the DevTools material out of Troubleshooting into its own page, and expands it with general debugging principles, the three-question approach for Redux, DevTools options, logging, debugger use, React DevTools, and Replay.",
+  "candidate_plan": "Claims about the current snapshot:\n- website/sidebars.js exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "website/sidebars.js exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "website/sidebars.js"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "javascript",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/reduxjs/redux/pull/4946",
+  "base_sha": "a53eb97b85724c0b36bba7ff43884fd3d3ab4b92",
+  "head_sha": "b84d57295446fc8470c60f99704a3012e4b9039f",
+  "license_spdx": "MIT",
+  "repository": "reduxjs/redux",
+  "pull_request": 4946
+}

@@ -1,0 +1,68 @@
+{
+  "case_id": "zod-6768",
+  "case_version": "v2",
+  "fixture_repo": "zod-6768",
+  "fixture_revision": "2a343ed2a4ffbea73fb83862ee1e317662292481",
+  "change_request": "fix(v4): parse a cyclic node again once a node it skipped fails\n\nSince cyclic input arrived in 4.5.0, an invalid node could pass inside a union or `.catch()`:\n\n```ts\nconst N = z.object({ id: z.number(), get next() { return N; } });\nconst x: any = { id: \"nope\" };\nconst y: any = { id: 2, next: x };\nx.next = y;\n\nz.union([z.object({ a: N, b: N }), z.object({ b: N })]).safeParse({ a: x, b: y }).success; // true before, false now\nz.object({ a: N.catch({ id: 0 }), b: N }).safeParse({ a: x, b: y }).success; // true before, false now\n```\n\nParsing `a` reaches x again while x is still in progress, so y's memo entry finishes clean. The union option or `.catch()` then drops x's issues, and `b` reuses y's clean entry. The same happened when a node failed its own check, because an entry is recorded before the object's `.refine()` runs.\n\nAn entry that skips an unfinished visit now records the deepest one it skipped. The entry is reused when that visit is still open, since the reuse sits inside it, or when every skipped visit has finished clean. If one failed, the node is parsed again. A failed entry stays final, which keeps the extra parsing linear. An entry in a cycle whose schema has checks of its own keeps the payload's issue list, so a failure in those checks counts as well.\n\nA cycle that closes through an async visit that suspends is parsed as before. An async parse of a schema with no async parts is covered.\n\n| axis | result |\n| --- | --- |\n| runtime | indicative, at load 10–22. Acyclic recursive tree +2.7%, async tree +0.5%, deep failure −0.5%. Valid cyclic data: doubly linked list +11.6%, parent-pointer tree +11.4%, diamond ladder +20.3% |\n| memory | heap held mid-parse on acyclic input is unchanged (887 → 891 KB over 3,280 nodes), since only entries in a cycle gain a field. Per-schema bytes unchanged |\n| bundle | classic `zod-full` +244 B, `zod/mini` with the memoizer opted in +243 B, `zod-mini-full` unchanged |\n\nFound while reviewing #6738.",
+  "candidate_plan": "Claims about the current snapshot:\n- packages/zod/src/v4/core/memoizer.ts exists in the current snapshot.\n- `blockedOn` is defined in `packages/zod/src/v4/core/memoizer.ts`.\n- `failed` is defined in `packages/zod/src/v4/core/memoizer.ts`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "packages/zod/src/v4/core/memoizer.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/zod/src/v4/core/memoizer.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`blockedOn` is defined in `packages/zod/src/v4/core/memoizer.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/zod/src/v4/core/memoizer.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "`failed` is defined in `packages/zod/src/v4/core/memoizer.ts`.",
+      "accepted_statuses": [
+        "DISPROVED"
+      ],
+      "required_evidence_paths": [
+        "packages/zod/src/v4/core/memoizer.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_absent"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/colinhacks/zod/pull/6768",
+  "base_sha": "2a343ed2a4ffbea73fb83862ee1e317662292481",
+  "head_sha": "04ae04c78c58594f35782c72eb7c567458e9ae03",
+  "license_spdx": "MIT",
+  "repository": "colinhacks/zod",
+  "pull_request": 6768
+}

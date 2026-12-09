@@ -1,0 +1,57 @@
+{
+  "case_id": "zod-6739",
+  "case_version": "v2",
+  "fixture_repo": "zod-6739",
+  "fixture_revision": "2ec830fd27f54d593d7814b0865c4bc190ae8426",
+  "change_request": "fix(v4): copy a path a transform pushes before any receiver prefixes it\n\nReceivers prefix issue paths in place since #6710, so a transform that pushed a raw issue with a path it reuses had that array grow on every parse. The issues a transform adds now get their own path, as a check's already do.\n\n```ts\nconst P = [\"k\"];\nconst s = z.object({ a: z.string().transform((v, ctx) => {\n  ctx.issues.push({ code: \"custom\", path: P, input: v, message: \"x\" });\n  return v;\n}) });\ns.safeParse({ a: \"v\" }); // [\"a\",\"k\"]\ns.safeParse({ a: \"v\" }); // was [\"a\",\"a\",\"k\"], and P kept growing\n```\n\nThis covers `z.preprocess` and codecs too, which run the same way.\n\n| mode | 4.6.7 | `main` | now |\n| --- | --- | --- | --- |\n| sync, `z.compile`, decode | stable | grows | stable |\n| async, `jitless`, `zod/mini` | grows | grows | stable |\n\nA transform that adds no issue pays one length comparison. Codecs pay nothing on that path, since they already branch on a failed transform.\n\nReusing the whole issue object across parses still grows, as it did on 4.6.7, because the copy is written back to that object.\n\n| axis | result |\n| --- | --- |\n| runtime | CPU time, minimum of 20 interleaved rounds at load 350–600, so indicative: `z.string().transform()` parse 16.3 → 16.2 ns; an object with one transform 40.2 → 40.3 ns, with two 72.6 → 70.6 ns |\n| memory | retained bytes per schema unchanged: `z.transform()` 710, `z.string().transform()` 2,059, mini `z.transform()` 643 |\n| bundle | classic `zod-full` +68 B gzipped (26,281 → 26,349); `zod/mini` fixtures with no transform +0 B (`zod-mini-full` 4,622); a mini object with a transform +38 B (4,729 → 4,767) |",
+  "candidate_plan": "Claims about the current snapshot:\n- packages/zod/src/v4/classic/tests/transform.test.ts exists in the current snapshot.\n- `asyncFn` is defined in `packages/zod/src/v4/classic/tests/transform.test.ts`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "packages/zod/src/v4/classic/tests/transform.test.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/zod/src/v4/classic/tests/transform.test.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`asyncFn` is defined in `packages/zod/src/v4/classic/tests/transform.test.ts`.",
+      "accepted_statuses": [
+        "DISPROVED"
+      ],
+      "required_evidence_paths": [
+        "packages/zod/src/v4/classic/tests/transform.test.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_absent"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/colinhacks/zod/pull/6739",
+  "base_sha": "2ec830fd27f54d593d7814b0865c4bc190ae8426",
+  "head_sha": "99d699b1f4d27ddf3a167f18f7ccc1b7888815f3",
+  "license_spdx": "MIT",
+  "repository": "colinhacks/zod",
+  "pull_request": 6739
+}

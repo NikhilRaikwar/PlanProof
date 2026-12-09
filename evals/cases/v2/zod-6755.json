@@ -1,0 +1,68 @@
+{
+  "case_id": "zod-6755",
+  "case_version": "v2",
+  "fixture_repo": "zod-6755",
+  "fixture_revision": "19c40d2072288b4cafec851e9d056a72a88e5973",
+  "change_request": "fix(locales): remove literal \"undefined\" from lt and hy messages\n\nTwo locales printed the literal string `undefined` in error messages.\n\n- Lithuanian `too_big`/`too_small` on `number`, `bigint` and `date` interpolated a unit that doesn't exist for those origins, e.g. `Skaičius turi būti ne didesnis kaip 1 undefined`. The suffix is dropped.\n- Armenian single-value `invalid_value` (every `z.literal()` and one-value enum) read `values[1]` instead of `values[0]`.\n\nCredit to @peralva (Lithuanian, plus a parity-test sweep that renders every locale's size messages for `number`, `bigint` and `date` and fails on any `undefined`) and @Minhal128 (Armenian, with `hy.test.ts`); both commits keep their authorship. @bokelley sent the same Armenian one-liner on colinhacks/zod#6670.\n\nOn `main` the sweep reports exactly six cases, all `lt`, and both new tests fail there. Locales are tree-shaken: `zod-full` and `zod-mini-full` bundles are byte-identical before and after (classic 132286 B / 37373 B gzip, mini 15544 B / 5565 B gzip). The changes only touch the error path, so parse speed and schema memory are unaffected.\n\nCloses #6655\nCloses #6656\nCloses #6670",
+  "candidate_plan": "Claims about the current snapshot:\n- packages/zod/src/v4/core/tests/locales/parity.test.ts exists in the current snapshot.\n- `build` is defined in `packages/zod/src/v4/core/tests/locales/parity.test.ts`.\n- packages/zod/src/v4/locales/hy.ts exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "packages/zod/src/v4/core/tests/locales/parity.test.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/zod/src/v4/core/tests/locales/parity.test.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`build` is defined in `packages/zod/src/v4/core/tests/locales/parity.test.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/zod/src/v4/core/tests/locales/parity.test.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "packages/zod/src/v4/locales/hy.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/zod/src/v4/locales/hy.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/colinhacks/zod/pull/6755",
+  "base_sha": "19c40d2072288b4cafec851e9d056a72a88e5973",
+  "head_sha": "dd3d90b16e2fa7f6e42be1684cf6b642800b6ef4",
+  "license_spdx": "MIT",
+  "repository": "colinhacks/zod",
+  "pull_request": 6755
+}

@@ -1,0 +1,57 @@
+{
+  "case_id": "click-3865",
+  "case_version": "v2",
+  "fixture_repo": "click-3865",
+  "fixture_revision": "6d5bac5c712195cbfa9666ba0ecbf0573cdea356",
+  "change_request": "Fix short help abbreviation\n\nJust a small bug I encountered in my CLIs, where as `vs.` or `e.g.` was prematurely ending the shorten version of a help message produced by `_make_default_short_help`.\n\nAlso use the opportunity to simplify the calculations and depends on Python's `textwrap.shorten`.",
+  "candidate_plan": "Claims about the current snapshot:\n- tests/test_utils/test_make_default_short_help.py exists in the current snapshot.\n- `test_make_default_short_help` is defined in `tests/test_utils/test_make_default_short_help.py`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "tests/test_utils/test_make_default_short_help.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_utils/test_make_default_short_help.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`test_make_default_short_help` is defined in `tests/test_utils/test_make_default_short_help.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_utils/test_make_default_short_help.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/pallets/click/pull/3865",
+  "base_sha": "6d5bac5c712195cbfa9666ba0ecbf0573cdea356",
+  "head_sha": "f67c2bb6c2f055c1c7a57cd46c3697fc26a7742e",
+  "license_spdx": "BSD-3-Clause",
+  "repository": "pallets/click",
+  "pull_request": 3865
+}

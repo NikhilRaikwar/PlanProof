@@ -1,0 +1,68 @@
+{
+  "case_id": "ky-867",
+  "case_version": "v2",
+  "fixture_repo": "ky-867",
+  "fixture_revision": "61d6d66d27911001b9b4d57ab93139f9ad61384b",
+  "change_request": "Fix `extend()` dropping numeric `retry` limit when merging with an object\n\n### Problem\n\n`retry` accepts a number as shorthand for `{limit: number}` (per the docs: *\"If `retry` is a number, it will be used as `limit` and other defaults will remain in place.\"*).\n\nHowever, when a numeric `retry` is set on a parent instance and then extended with an **object**, the numeric limit is silently dropped and falls back to the default (`2`):\n\n```js\nimport ky from 'ky';\n\nconst api = ky.create({retry: 3});\n\n// Intent: keep limit 3, only narrow the retriable methods.\nconst extended = api.extend({retry: {methods: ['get']}});\n\n// Bug: `extended` retries with the default limit of 2, not 3.\n```\n\nThe reverse direction (object on the parent, number on the child) and the all-object case both work correctly — only the *number → object* merge loses data.\n\n### Cause\n\nIn `deepMerge`, `retry` is merged like any other nested object. When the parent value is the numeric shorthand (`3`) and the incoming value is an object, the recursion ends up as `deepMerge(3, {methods: ['get']})`. A non-object source is skipped entirely by `deepMerge`, so the `3` is discarded and only `{methods: ['get']}` survives — the limit is lost.\n\n### Fix\n\nExpand the numeric `retry` shorthand to `{limit: number}` before the deep merge, so extending it with an object preserves the limit. This mirrors the documented shorthand semantics and leaves every other case (object → object, object → number replacement, `replaceOption`) unchanged.\n\n```js\ndeepMerge({retry: 3}, {retry: {methods: ['get']}})\n// before: {retry: {methods: ['get']}}\n// after:  {retry: {limit: 3, methods: ['get']}}\n```\n\n### Test\n\nAdded a test in `test/retry.ts` that sets `retry: 3` on a parent, extends it with `retry: {methods: ['get']}`, and asserts the request is attempted `limit + 1` times. It fails on `main` (3 attempts) and passes with the fix (4 attempts).",
+  "candidate_plan": "Claims about the current snapshot:\n- source/utils/merge.ts exists in the current snapshot.\n- `appendSearchParameters` is defined in `source/utils/merge.ts`.\n- `deepMergeInternal` is defined in `source/utils/merge.ts`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "source/utils/merge.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "source/utils/merge.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`appendSearchParameters` is defined in `source/utils/merge.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "source/utils/merge.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "`deepMergeInternal` is defined in `source/utils/merge.ts`.",
+      "accepted_statuses": [
+        "DISPROVED"
+      ],
+      "required_evidence_paths": [
+        "source/utils/merge.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_absent"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/sindresorhus/ky/pull/867",
+  "base_sha": "61d6d66d27911001b9b4d57ab93139f9ad61384b",
+  "head_sha": "61b90ed1cab2756b095facc5b3c7ccac9bc5f487",
+  "license_spdx": "MIT",
+  "repository": "sindresorhus/ky",
+  "pull_request": 867
+}

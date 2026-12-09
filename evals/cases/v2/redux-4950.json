@@ -1,0 +1,68 @@
+{
+  "case_id": "redux-4950",
+  "case_version": "v2",
+  "fixture_repo": "redux-4950",
+  "fixture_revision": "3ae0f79bdcce35ac2a4895e284ef04b7dc0ebd5e",
+  "change_request": "Convert Redux core docs into a unified docs site for all four libraries\n\nSupersedes #4792 \nFixes #4789 (eventually)\n\nIn #4792 , I experimented with a Git-based approach (using submodules, I think) to pulling in the other repos so we could use Docusaurus's multi-instance config to build a single combined docs site with _all_ the content in one place.  That let me prove that the concept could work in theory, but I only got as far as pulling in React-Redux and adding 1-2 of its pages in a new sidebar.\n\nThis PR is an attempt to actually make this work for real. The current prototype:\n\n- Has a script that clones the other four repos, instead of using submodules\n- Actually pulls in and renders Redux, React-Redux, Redux Toolkit, and Reselect docs in one combined site (!!!!!)\n- Adds a header dropdown to show which library you're on\n\nThis does nothing about consolidating the content, changing the structure, or anything else.  It _does_ show that this actually works fully, with surprisingly few changes to the content and setup.",
+  "candidate_plan": "Claims about the current snapshot:\n- website/docusaurus.config.ts exists in the current snapshot.\n- `libraryEditUrl` is defined in `website/docusaurus.config.ts`.\n- website/plugins/remark-typescript-tools/transpileCodeblocks/plugin.ts exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "website/docusaurus.config.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "website/docusaurus.config.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`libraryEditUrl` is defined in `website/docusaurus.config.ts`.",
+      "accepted_statuses": [
+        "DISPROVED"
+      ],
+      "required_evidence_paths": [
+        "website/docusaurus.config.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_absent"
+    },
+    {
+      "statement_hint": "website/plugins/remark-typescript-tools/transpileCodeblocks/plugin.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "website/plugins/remark-typescript-tools/transpileCodeblocks/plugin.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/reduxjs/redux/pull/4950",
+  "base_sha": "3ae0f79bdcce35ac2a4895e284ef04b7dc0ebd5e",
+  "head_sha": "5032fb094c0a84b6dee4586dc9df822af12bba75",
+  "license_spdx": "MIT",
+  "repository": "reduxjs/redux",
+  "pull_request": 4950
+}

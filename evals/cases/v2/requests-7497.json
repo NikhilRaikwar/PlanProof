@@ -1,0 +1,68 @@
+{
+  "case_id": "requests-7497",
+  "case_version": "v2",
+  "fixture_repo": "requests-7497",
+  "fixture_revision": "e50e5945294f79ee9ab4ec69de24d14f9b26a7ae",
+  "change_request": "Disable commonly ignored Pyright linting rules\n\nI noticed that some Pyright error codes were often ignored, and that most of those were opinionated lints that aren't related to type-checking.\n\nBy globally disabled these rules, we reduce a lot of the `# type: ignore` noise, without hurting type-safety.\n\nFWIW; I also tend to disable most of these rules, even in projects with a maximally strict typing configuration, such as [scipy-stubs](https://github.com/scipy/scipy-stubs) ([pyright config](https://github.com/scipy/scipy-stubs/blob/3f47cfb6af7e01f4c6b09fc785dd0e753146f647/pyproject.toml#L151-L154)).",
+  "candidate_plan": "Claims about the current snapshot:\n- src/requests/__init__.py exists in the current snapshot.\n- `check_compatibility` is defined in `src/requests/__init__.py`.\n- src/requests/auth.py exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "src/requests/__init__.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "src/requests/__init__.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`check_compatibility` is defined in `src/requests/__init__.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "src/requests/__init__.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "src/requests/auth.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "src/requests/auth.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/psf/requests/pull/7497",
+  "base_sha": "e50e5945294f79ee9ab4ec69de24d14f9b26a7ae",
+  "head_sha": "38b7702f0eb1659e73ae2ee86401ddf91530d9d3",
+  "license_spdx": "Apache-2.0",
+  "repository": "psf/requests",
+  "pull_request": 7497
+}

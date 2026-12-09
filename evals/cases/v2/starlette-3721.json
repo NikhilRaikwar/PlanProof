@@ -1,0 +1,68 @@
+{
+  "case_id": "starlette-3721",
+  "case_version": "v2",
+  "fixture_repo": "starlette-3721",
+  "fixture_revision": "1a01a023dcaa9bf209aaadd188838c88ab0444c5",
+  "change_request": "Default omitted `http.response.start` headers in middlewares\n\n`headers` is optional in `http.response.start`, but `SessionMiddleware`, `GZipMiddleware` and `BaseHTTPMiddleware` read it directly and raise `KeyError` when an app leaves it out. They now default it to an empty list, as `CORSMiddleware` already does.\n\nReplaces #3717 and #3696.\n\n## AI Disclaimer\n\nThis PR was developed with the assistance of either Claude or Codex. I've reviewed and verified the changes.\n\n<!-- This is an auto-generated description by cubic. -->\n<a href=\"https://cubic.dev/pr/Kludex/starlette/pull/3721?utm_source=github\" target=\"_blank\" rel=\"noopener noreferrer\" data-no-image-dialog=\"true\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://www.cubic.dev/buttons/review-in-cubic-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://www.cubic.dev/buttons/review-in-cubic-light.svg\"><img alt=\"View guided diff\" src=\"https://www.cubic.dev/buttons/review-in-cubic-light.svg\"></picture></a>\n<!-- End of auto-generated description by cubic. -->",
+  "candidate_plan": "Claims about the current snapshot:\n- starlette/middleware/base.py exists in the current snapshot.\n- `BaseHTTPMiddleware` is defined in `starlette/middleware/base.py`.\n- starlette/middleware/gzip.py exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "starlette/middleware/base.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "starlette/middleware/base.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`BaseHTTPMiddleware` is defined in `starlette/middleware/base.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "starlette/middleware/base.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "starlette/middleware/gzip.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "starlette/middleware/gzip.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/Kludex/starlette/pull/3721",
+  "base_sha": "1a01a023dcaa9bf209aaadd188838c88ab0444c5",
+  "head_sha": "aa08ba5c19ff2bd7ccfede7fa36dd1a8452a3987",
+  "license_spdx": "BSD-3-Clause",
+  "repository": "encode/starlette",
+  "pull_request": 3721
+}

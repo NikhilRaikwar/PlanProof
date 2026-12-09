@@ -1,0 +1,68 @@
+{
+  "case_id": "ky-881",
+  "case_version": "v2",
+  "fixture_repo": "ky-881",
+  "fixture_revision": "0bda554d448c1b57c17a5c18114432c02465d467",
+  "change_request": "Fix progress callbacks for empty request and response bodies\n\nFixes #878",
+  "candidate_plan": "Claims about the current snapshot:\n- source/types/options.ts exists in the current snapshot.\n- `NormalizedOptions` is defined in `source/types/options.ts`.\n- source/utils/body.ts exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "source/types/options.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "source/types/options.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`NormalizedOptions` is defined in `source/types/options.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "source/types/options.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "source/utils/body.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "source/utils/body.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/sindresorhus/ky/pull/881",
+  "base_sha": "0bda554d448c1b57c17a5c18114432c02465d467",
+  "head_sha": "db318a71b0ba7ff2c52896ac46682f7914c9a82b",
+  "license_spdx": "MIT",
+  "repository": "sindresorhus/ky",
+  "pull_request": 881
+}

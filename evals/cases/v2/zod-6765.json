@@ -1,0 +1,57 @@
+{
+  "case_id": "zod-6765",
+  "case_version": "v2",
+  "fixture_repo": "zod-6765",
+  "fixture_revision": "5c2b41f2d6f0f5b1fed1bfd66165b74580d60b82",
+  "change_request": "fix(v4): unwind the memoizer's stack when a parse throws\n\nA throw from inside a parse skipped every pop of the memoizer's stack of unfinished entries. That covers a transform that throws, and an async check reached synchronously. The entries stayed reachable for the life of the process, along with everything they had built.\n\n`~standard.validate` tries a synchronous parse first and swallows that throw, so validating against an async recursive schema leaked on every call. 2,000 calls on a small tree retained 2.8 MB.\n\nWhen a check caught the throw, the outer parse carried on with the leftovers stacked above its own entry. It popped one of them as its own and left its real entry looking unfinished, so a later reference took that entry for a back-edge and skipped its issues:\n\n```ts\nconst Boom = z.object({ s: z.string().transform((s) => JSON.parse(s)), get kids() { return z.array(Boom); } });\nconst Node = z.object({\n  id: z.number(),\n  probe: z.any().refine(() => {\n    try {\n      Boom.parse({ s: \"{\", kids: [] });\n    } catch {}\n    return true;\n  }),\n  get kids() {\n    return z.array(Node);\n  },\n});\n\nconst shared = { id: \"nope\", probe: 1, kids: [] };\nz.object({ a: Node.catch({ id: 0, probe: 1, kids: [] }), b: Node }).safeParse({ a: shared, b: shared }).success;\n// true before, false now\n```\n\nEach visit now cuts the stack back to its own depth when its parse throws.\n\n| axis | result |\n| --- | --- |\n| runtime | within noise at load 35–45: −0.6% to +3.3% across a recursive tree, an async tree, a cyclic list and a deep failure |\n| memory | the leak is gone. 3,000 throwing parses of a recursive schema retained 20 MB before and 0.5 MB after. Schema construction is untouched |\n| bundle | classic `zod-full` +21 B, `zod/mini` with the memoizer opted in +20 B, `zod-mini-full` unchanged |",
+  "candidate_plan": "Claims about the current snapshot:\n- packages/zod/src/v4/core/memoizer.ts exists in the current snapshot.\n- `blockedOn` is defined in `packages/zod/src/v4/core/memoizer.ts`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "packages/zod/src/v4/core/memoizer.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/zod/src/v4/core/memoizer.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`blockedOn` is defined in `packages/zod/src/v4/core/memoizer.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/zod/src/v4/core/memoizer.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/colinhacks/zod/pull/6765",
+  "base_sha": "5c2b41f2d6f0f5b1fed1bfd66165b74580d60b82",
+  "head_sha": "07891ad05cdd5da43bfd215ca4296b54276e70ff",
+  "license_spdx": "MIT",
+  "repository": "colinhacks/zod",
+  "pull_request": 6765
+}

@@ -1,0 +1,68 @@
+{
+  "case_id": "click-3905",
+  "case_version": "v2",
+  "fixture_repo": "click-3905",
+  "fixture_revision": "4fd4206320e521878c1a8b532a6e1abe03622e9f",
+  "change_request": "Remove issue and PR references outside the changelog\n\nThis PR removes all references to PRs and issues in the documentation, docstrings and code comments, to conform with our general guideliens at: https://github.com/pallets/website/blob/main/content/contributing/docs.md#docstrings-and-code-comments\n\nI use the oportunity to reflow and rewrap the modified paragraphs to follow our linter rules. Also fix some formatting and typos along the way.\n\nAlso, since we disabled discussions on GitHub, I removed these links and pointed to Discord.\n\nMost changes are removal of references, but in some cases I hard-coded some decisions and explanations from the issues they were linking to if they were missing from the context.\n\nThis is a follow up to https://github.com/pallets/click/pull/3902#discussion_r4454063671",
+  "candidate_plan": "Claims about the current snapshot:\n- tests/test_abort_interrupt.py exists in the current snapshot.\n- `test_interrupt_while_reporting_abort` is defined in `tests/test_abort_interrupt.py`.\n- tests/test_defaults.py exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "tests/test_abort_interrupt.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_abort_interrupt.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`test_interrupt_while_reporting_abort` is defined in `tests/test_abort_interrupt.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_abort_interrupt.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "tests/test_defaults.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_defaults.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/pallets/click/pull/3905",
+  "base_sha": "4fd4206320e521878c1a8b532a6e1abe03622e9f",
+  "head_sha": "df7fe0b97297d07748dc2f88008e2bd136e0cf43",
+  "license_spdx": "BSD-3-Clause",
+  "repository": "pallets/click",
+  "pull_request": 3905
+}

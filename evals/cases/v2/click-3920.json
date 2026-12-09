@@ -1,0 +1,68 @@
+{
+  "case_id": "click-3920",
+  "case_version": "v2",
+  "fixture_repo": "click-3920",
+  "fixture_revision": "8abb77a8432e03ed14a95f972b44f905279415a7",
+  "change_request": "Drop support for Python 3.10\n\nThis drop Python 3.10 and raise the minimum Python to 3.11, as discussed in https://github.com/pallets/click/issues/3154#issuecomment-6656020009 , now that Python 3.10 is no longer maintained.\n\nThis has the advantage of simplifying some typing imports.",
+  "candidate_plan": "Claims about the current snapshot:\n- tests/typing/typing_aliased_group.py exists in the current snapshot.\n- `push` is defined in `tests/typing/typing_aliased_group.py`.\n- tests/typing/typing_confirmation_option.py exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "tests/typing/typing_aliased_group.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/typing/typing_aliased_group.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`push` is defined in `tests/typing/typing_aliased_group.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/typing/typing_aliased_group.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "tests/typing/typing_confirmation_option.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/typing/typing_confirmation_option.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/pallets/click/pull/3920",
+  "base_sha": "8abb77a8432e03ed14a95f972b44f905279415a7",
+  "head_sha": "a2b9b2f29580aa253fdbc210718f047a1e98b916",
+  "license_spdx": "BSD-3-Clause",
+  "repository": "pallets/click",
+  "pull_request": 3920
+}

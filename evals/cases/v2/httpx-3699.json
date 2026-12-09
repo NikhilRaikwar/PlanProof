@@ -1,0 +1,68 @@
+{
+  "case_id": "httpx-3699",
+  "case_version": "v2",
+  "fixture_repo": "httpx-3699",
+  "fixture_revision": "ca097c96f97d8d2a5da09b8ca736c7e78a2467f6",
+  "change_request": "Expose `FunctionAuth` in `__all__`\n\n# Summary\n\nJust adding `FunctionAuth` to `httpx._auth`'s `__all__` so it can be imported as `httpx.FunctionAuth`.\n\n(Note this just seems to be an omission in https://github.com/encode/httpx/pull/3106)\n\n# Checklist\n\n- [x] I understand that this PR may be closed in case there was no previous discussion. (This doesn't apply to typos!)\n- [ ] ~I've added a test for each change that was introduced, and I tried as much as possible to make a single atomic change.~\n  - `tests/test_exported_members.py:test_exported_members` covers this\n- [ ] ~I've updated the documentation accordingly.~\n  - Also didn't seem worth documenting 🤷‍♂️",
+  "candidate_plan": "Claims about the current snapshot:\n- httpx/__init__.py exists in the current snapshot.\n- httpx/_auth.py exists in the current snapshot.\n- `Auth` is defined in `httpx/_auth.py`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "httpx/__init__.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "httpx/__init__.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "httpx/_auth.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "httpx/_auth.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`Auth` is defined in `httpx/_auth.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "httpx/_auth.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/encode/httpx/pull/3699",
+  "base_sha": "ca097c96f97d8d2a5da09b8ca736c7e78a2467f6",
+  "head_sha": "4b9f63e507c4ea75fa59f6bbdfb103e2f014a6f9",
+  "license_spdx": "BSD-3-Clause",
+  "repository": "encode/httpx",
+  "pull_request": 3699
+}

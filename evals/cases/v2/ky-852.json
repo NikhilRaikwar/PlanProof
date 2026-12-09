@@ -1,0 +1,57 @@
+{
+  "case_id": "ky-852",
+  "case_version": "v2",
+  "fixture_repo": "ky-852",
+  "fixture_revision": "b324279a02150cb8e888d8150d26033997f45816",
+  "change_request": "docs: correct typos and improve technical grammar in documentation\n\n## Description\n**This pull request improves the technical clarity and professional presentation of the Ky documentation (`readme.md`) and type definitions (`source/types/options.ts`).**\n\n### Key Changes:\n- **Grammar Refinement**: Updated the description of JSON handling to more formally state \"stringified using `JSON.stringify()`\" instead of unofficial shorthand.\n- **Formatting Consistency**: \n    - Standardized HTTP methods to uppercase (e.g., `GET`, `POST`, `PUT`) in technical descriptions.\n    - Standardized \"Ky instances\" by removing stray hyphens for consistency with the rest of the documentation.\n- **Technical Accuracy**: Corrected the casing of `window.fetch` and added missing sentence-ending punctuation.\n\n# THANK YOU!",
+  "candidate_plan": "Claims about the current snapshot:\n- source/types/options.ts exists in the current snapshot.\n- `NormalizedOptions` is defined in `source/types/options.ts`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "source/types/options.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "source/types/options.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`NormalizedOptions` is defined in `source/types/options.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "source/types/options.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/sindresorhus/ky/pull/852",
+  "base_sha": "b324279a02150cb8e888d8150d26033997f45816",
+  "head_sha": "ab58af041a67042672d9dd9c40c4b55a2116d3ac",
+  "license_spdx": "MIT",
+  "repository": "sindresorhus/ky",
+  "pull_request": 852
+}

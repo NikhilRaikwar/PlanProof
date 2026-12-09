@@ -1,0 +1,68 @@
+{
+  "case_id": "httpx-3654",
+  "case_version": "v2",
+  "fixture_repo": "httpx-3654",
+  "fixture_revision": "15e9759e656654b44307fbee685e032c7bb4aede",
+  "change_request": "Upgrade Python type checker mypy\n\n<!-- Thanks for contributing to HTTPX! 💚\nGiven this is a project maintained by volunteers, please read this template to not waste your time, or ours! 😁 -->\n\n# Summary\n\n<!-- Write a small summary about what is happening here. -->\n\nUnblocks #3653 which is currently failing on the command `mypy httpx tests`.\n* #3653 \n* https://github.com/python/mypy/tags\n\n# Checklist\n\n- [x] I understand that this PR may be closed in case there was no previous discussion. (This doesn't apply to typos!)\n- [ ] I've added a test for each change that was introduced, and I tried as much as possible to make a single atomic change.\n- [ ] I've updated the documentation accordingly.",
+  "candidate_plan": "Claims about the current snapshot:\n- tests/client/test_properties.py exists in the current snapshot.\n- `test_client_base_url` is defined in `tests/client/test_properties.py`.\n- tests/client/test_queryparams.py exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "tests/client/test_properties.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/client/test_properties.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`test_client_base_url` is defined in `tests/client/test_properties.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/client/test_properties.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "tests/client/test_queryparams.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/client/test_queryparams.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/encode/httpx/pull/3654",
+  "base_sha": "15e9759e656654b44307fbee685e032c7bb4aede",
+  "head_sha": "c070473cda466f1f4cbbed2c23dcc8afc8b9ebbe",
+  "license_spdx": "BSD-3-Clause",
+  "repository": "encode/httpx",
+  "pull_request": 3654
+}

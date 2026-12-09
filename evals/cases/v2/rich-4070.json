@@ -1,0 +1,68 @@
+{
+  "case_id": "rich-4070",
+  "case_version": "v2",
+  "fixture_repo": "rich-4070",
+  "fixture_revision": "fc41075a3206d2a5fd846c6f41c4d2becab814fa",
+  "change_request": "perf: reduce Console and RichHandler import time by deferring unused imports\n\n## E2E Results\n\n| Import | master | This PR | Speedup |\n|---|---|---|---|\n| `from rich.console import Console` | 78.1ms | 52.2ms | **1.50x faster** |\n| `from rich.logging import RichHandler` | 99.4ms | 56.9ms | **1.75x faster** |\n| `import rich` | 18.2ms | 18.3ms | (already lean) |\n\n## Summary\n\nDefer module-level imports that are only needed in specific code paths, move annotation-only imports to `TYPE_CHECKING`, and remove dead code:\n\n| File | Change | Savings |\n|---|---|---|\n| `logging.py` | Defer `Traceback` to `emit()` (only when `rich_tracebacks=True`) | ~20ms |\n| `logging.py` | `from __future__ import annotations` + `TYPE_CHECKING` for `Console`, `ConsoleRenderable`, `Highlighter`, `FormatTimeCallable` | ~6ms |\n| `logging.py` | Replace `pathlib.Path` → `os.path.basename` (also a minor runtime win) | ~4-5ms |\n| `console.py` | Eliminate `import inspect`; replace `isclass` → `isinstance(x, type)`, `currentframe` → `sys._getframe` | ~10ms |\n| `console.py` | Defer `pretty` to `Console.print()` | ~3-5ms |\n| `console.py` | Defer `scope` to `Console.log()` (only when `log_locals=True`) | ~3-5ms |\n| `console.py` | Defer `getpass` to `Console.input()` (only when `password=[REDACTED] | ~2ms |\n| `console.py` | Defer `html.escape` and `zlib` to export methods | ~2.3ms |\n| `console.py` | Remove dead `_svg_hash` function (unused since 113997ac, fixes latent NameError) | cleanup |\n| `segment.py` | Remove dead `logging` import (`getLogger` assigned but never used) | ~2-3ms |\n| `theme.py` | Defer `configparser` to `Theme.from_file()` | ~1.5ms |\n| `syntax.py` | Move `Console`, `ConsoleOptions`, `JustifyMethod`, `RenderResult` to `TYPE_CHECKING` | eliminates console.py from syntax import chain |\n| `protocol.py` | Replace `from inspect import isclass` → `isinstance(x, type)` | prepares for dataclasses removal |\n| `repr.py` | Defer `import inspect` to `auto_rich_repr()` | prepares for dataclasses removal |\n\nAll deferred imports are still available at runtime — they're loaded when the code path that needs them is actually hit. The `TYPE_CHECKING` imports are annotation-only and never needed at runtime (files use `from __future__ import annotations`).\n\n## Benchmarks\n\nEnvironment: Standard_D2s_v5 (non-burstable), CPython 3.13.13, hyperfine --min-runs 30\n\n### Per-module breakdown (this PR)\n\n| Module | Time |\n|---|---|\n| `import rich` | 18.2ms |\n| `Console` | 52.5ms |\n| `RichHandler` | 56.4ms |\n| `Syntax` | 64.7ms |\n| `Traceback` | 92.5ms |\n| `Markdown` | 103.0ms |\n\n## Motivation\n\npip vendors Rich, and `Console`/`RichHandler` are imported on every `pip` invocation. These savings directly improve startup time for pip and every other tool that imports Rich.\n\n## Testing\n\n- `pytest tests/` — 952 passed, 25 skipped\n- `mypy -p rich --no-incremental` — no issues\n- `black --check` — passes\n\n## Disclosure\n\nThis PR was developed with AI assistance (codeflash-agent). Benchmarked in a controlled environment (dedicated non-burstable Azure VM). All tests verified across multiple Python implementations.",
+  "candidate_plan": "Claims about the current snapshot:\n- rich/_emoji_replace.py exists in the current snapshot.\n- rich/emoji.py exists in the current snapshot.\n- `Emoji` is defined in `rich/emoji.py`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "rich/_emoji_replace.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "rich/_emoji_replace.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "rich/emoji.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "rich/emoji.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`Emoji` is defined in `rich/emoji.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "rich/emoji.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/Textualize/rich/pull/4070",
+  "base_sha": "fc41075a3206d2a5fd846c6f41c4d2becab814fa",
+  "head_sha": "6729c6f6c4ee24a13a94d825cb7ce66b52206db2",
+  "license_spdx": "MIT",
+  "repository": "Textualize/rich",
+  "pull_request": 4070
+}

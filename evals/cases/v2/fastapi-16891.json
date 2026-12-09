@@ -1,0 +1,68 @@
+{
+  "case_id": "fastapi-16891",
+  "case_version": "v2",
+  "fixture_repo": "fastapi-16891",
+  "fixture_revision": "0124309edd2a59c8413716739e267c4f4e6e2d14",
+  "change_request": "✨ Add lifespan dependencies\n\n✨ Add lifespan dependencies\n\n## AI Disclaimer\n\nMade with the help of AI, using Codex with `gpt-6.2-astra`, manually reviewed.",
+  "candidate_plan": "Claims about the current snapshot:\n- docs_src/sql_databases/tutorial001.py exists in the current snapshot.\n- `create_db_and_tables` is defined in `docs_src/sql_databases/tutorial001.py`.\n- docs_src/sql_databases/tutorial001_non_an.py exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "docs_src/sql_databases/tutorial001.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "docs_src/sql_databases/tutorial001.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`create_db_and_tables` is defined in `docs_src/sql_databases/tutorial001.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "docs_src/sql_databases/tutorial001.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "docs_src/sql_databases/tutorial001_non_an.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "docs_src/sql_databases/tutorial001_non_an.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/fastapi/fastapi/pull/16891",
+  "base_sha": "0124309edd2a59c8413716739e267c4f4e6e2d14",
+  "head_sha": "e0a6661e662cbf6046acb357f6c3f863f322351e",
+  "license_spdx": "MIT",
+  "repository": "fastapi/fastapi",
+  "pull_request": 16891
+}

@@ -1,0 +1,68 @@
+{
+  "case_id": "starlette-3783",
+  "case_version": "v2",
+  "fixture_repo": "starlette-3783",
+  "fixture_revision": "9b403a0c33f0e2eebba099e9e6aa1c1e9535daec",
+  "change_request": "Support casts without `__name__` in `Config` error message\n\nA `Config` cast that fails with `TypeError` or `ValueError` is reported as a `ValueError` naming the cast. Callables without `__name__`, like `functools.partial` or callable instances, raised `AttributeError` instead. This falls back to the type name.\n\nSupersedes #3749.\n\n## AI Disclaimer\n\nThis PR was developed with the assistance of either Claude or Codex. I've reviewed and verified the changes.\n\n<!-- This is an auto-generated description by cubic. -->\n<a href=\"https://cubic.dev/pr/Kludex/starlette/pull/3783?utm_source=github\" target=\"_blank\" rel=\"noopener noreferrer\" data-no-image-dialog=\"true\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://www.cubic.dev/buttons/review-in-cubic-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://www.cubic.dev/buttons/review-in-cubic-light.svg\"><img alt=\"View guided diff\" src=\"https://www.cubic.dev/buttons/review-in-cubic-light.svg\"></picture></a>\n<!-- End of auto-generated description by cubic. -->",
+  "candidate_plan": "Claims about the current snapshot:\n- starlette/config.py exists in the current snapshot.\n- `Environ` is defined in `starlette/config.py`.\n- tests/test_config.py exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "starlette/config.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "starlette/config.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`Environ` is defined in `starlette/config.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "starlette/config.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "tests/test_config.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_config.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/Kludex/starlette/pull/3783",
+  "base_sha": "9b403a0c33f0e2eebba099e9e6aa1c1e9535daec",
+  "head_sha": "e64576b4af16aa4f6037049547adeb4adeae487a",
+  "license_spdx": "BSD-3-Clause",
+  "repository": "encode/starlette",
+  "pull_request": 3783
+}

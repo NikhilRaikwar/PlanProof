@@ -1,0 +1,68 @@
+{
+  "case_id": "ky-880",
+  "case_version": "v2",
+  "fixture_repo": "ky-880",
+  "fixture_revision": "294fe63be57d73bda18194b7e23ab7225c054643",
+  "change_request": "Fix `signal` replacement when extending instances\n\nFixes https://github.com/sindresorhus/ky/issues/879",
+  "candidate_plan": "Claims about the current snapshot:\n- source/types/ky.ts exists in the current snapshot.\n- `KyInstance` is defined in `source/types/ky.ts`.\n- source/utils/merge.ts exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "source/types/ky.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "source/types/ky.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`KyInstance` is defined in `source/types/ky.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "source/types/ky.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "source/utils/merge.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "source/utils/merge.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/sindresorhus/ky/pull/880",
+  "base_sha": "294fe63be57d73bda18194b7e23ab7225c054643",
+  "head_sha": "e22943f7dacf64beec1efb1958604424f07dd4b4",
+  "license_spdx": "MIT",
+  "repository": "sindresorhus/ky",
+  "pull_request": 880
+}

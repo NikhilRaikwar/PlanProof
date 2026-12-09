@@ -1,0 +1,46 @@
+{
+  "case_id": "starlette-3803",
+  "case_version": "v2",
+  "fixture_repo": "starlette-3803",
+  "fixture_revision": "63d868e1b89063fa1059dafe239e41f924c33805",
+  "change_request": "Move release notes to GitHub Releases and derive the version from the tag\n\nThe same change as [Kludex/uvicorn#3261](https://github.com/Kludex/uvicorn/pull/3261). A release is now a single step: create the GitHub release. There is no release PR, since the version comes from the tag and the release notes live only in [GitHub Releases](https://github.com/Kludex/starlette/releases).\n\n## Release notes\n\n- `docs/release-notes.md` moves to `CHANGELOG.md`. It is kept for history up to 1.10.0 and is no longer updated. Its two links to the lifespan docs page are now absolute.\n- `starlette.dev/release-notes` redirects to the releases page through `docs/_redirects`. The `Release Notes` nav entry and the `Changelog` project URL point there directly.\n- `scripts/sync-version` is removed, since there is no changelog version left to compare with `__version__`.\n- The Releasing section in `docs/contributing.md` describes the new flow and the shape of the notes, which follows [1.10.0](https://github.com/Kludex/starlette/releases/tag/1.10.0).\n\n## Sponsorship header\n\n- `sponsors.yml` now puts a \"This project needs your help! Let's make this project sustainable together\" line, with the second sentence linked to the [2027 sponsorship fund post](https://marcelotryle.com/blog/sponsorship-fund-2027/), at the top of every published release.\n- The header no longer depends on the sponsor list. Before, an empty or unreachable list left the release untouched; the list is empty today.\n- The header and the credits are checked separately, so rerunning the workflow after a failed fetch adds the credits without repeating the header.\n\n## Version\n\n- `uv-dynamic-versioning` reads the version from the Git tag. Tags stay unprefixed, like `1.11.0`.\n- `starlette.__version__` is imported from `starlette/_version.py`, which Hatchling writes at build time.\n- `publish.yml` fetches the full history, since a shallow checkout does not fetch the tags.\n- `build-constraint-dependencies` pins `hatchling`, `uv-dynamic-versioning` and their dependencies, since uv does not lock build dependencies.\n\n## Checked\n\n- A clone tagged `1.11.0` builds as `1.11.0`, and a commit after `1.10.0` builds as `1.10.1.dev11+63d868e1`.\n- `scripts/check`, `scripts/build`, `scripts/test` and `scripts/coverage` pass, with coverage at 100%.\n- On the Cloudflare docs preview, `/release-notes` and `/release-notes/` return a 301 to the releases page.\n\n## Notes\n\n- Building from a GitHub source tarball gives `0.0.0`. Downstream packagers who build that way need to build from the sdist, or set `UV_DYNAMIC_VERSIONING_BYPASS` to the version.\n- The GitHub Pages copy of the docs does not honour `_redirects`, so `/release-notes/` returns a 404 there.\n- A fresh checkout needs `scripts/install` before `import starlette` works, because `starlette/_version.py` is generated.\n\nSession: `pi --session 01a20ccc-942b-72f1-90ed-ac23bd733985`\n\n\n<!-- This is an auto-generated description by cubic. -->\n<a href=\"https://cubic.dev/pr/Kludex/starlette/pull/3803?utm_source=github\" target=\"_blank\" rel=\"noopener noreferrer\" data-no-image-dialog=\"true\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://www.cubic.dev/buttons/review-in-cubic-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://www.cubic.dev/buttons/review-in-cubic-light.svg\"><img alt=\"View guided diff\" src=\"https://www.cubic.dev/buttons/review-in-cubic-light.svg\"></picture></a>\n<!-- End of auto-generated description by cubic. -->",
+  "candidate_plan": "Claims about the current snapshot:\n- starlette/__init__.py exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "starlette/__init__.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "starlette/__init__.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/Kludex/starlette/pull/3803",
+  "base_sha": "63d868e1b89063fa1059dafe239e41f924c33805",
+  "head_sha": "f0c6a87682d22daa9fce22b40b522fa89fdec583",
+  "license_spdx": "BSD-3-Clause",
+  "repository": "encode/starlette",
+  "pull_request": 3803
+}

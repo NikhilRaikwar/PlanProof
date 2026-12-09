@@ -1,0 +1,57 @@
+{
+  "case_id": "vitest-12211",
+  "case_version": "v2",
+  "fixture_repo": "vitest-12211",
+  "fixture_revision": "fa8530230d0b7845c71b148954c171e1fd03cc85",
+  "change_request": "docs: stabilize snapshot matchers and aria snapshots\n\n- follow-up to https://github.com/vitest-dev/vitest/pull/9973, https://github.com/vitest-dev/vitest/pull/10042, https://github.com/vitest-dev/vitest/pull/9668\n\nSome snapshot-related APIs were added as experimental in patch releases, and the label was never removed even though the APIs have since settled.\n\nThis PR removes the experimental labels from the docs and JSDoc of:\n\n- `Snapshots.toMatchSnapshot`, `Snapshots.toMatchInlineSnapshot`, `Snapshots.toMatchFileSnapshot` (since 4.1.3)\n- `toMatchAriaSnapshot`, `toMatchAriaInlineSnapshot` (since 4.1.4)\n- `browser.traceView.ariaSnapshot` (since 5.1.0)\n\nSome related APIs stay experimental because they are internal or advanced:\n\n- `DomainSnapshotAdapter`, `Snapshots.toMatchDomainSnapshot`, `Snapshots.toMatchDomainInlineSnapshot`\n- `utils.aria` from `vitest/browser` (exposes the raw `ivya/aria` API)",
+  "candidate_plan": "Claims about the current snapshot:\n- packages/vitest/src/integrations/snapshot/chai.ts exists in the current snapshot.\n- `SnapshotPlugin` is defined in `packages/vitest/src/integrations/snapshot/chai.ts`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "packages/vitest/src/integrations/snapshot/chai.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/vitest/src/integrations/snapshot/chai.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`SnapshotPlugin` is defined in `packages/vitest/src/integrations/snapshot/chai.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/vitest/src/integrations/snapshot/chai.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/vitest-dev/vitest/pull/12211",
+  "base_sha": "fa8530230d0b7845c71b148954c171e1fd03cc85",
+  "head_sha": "3bbe4690a56fedb4dbb0c75194205b53375cc28a",
+  "license_spdx": "MIT",
+  "repository": "vitest-dev/vitest",
+  "pull_request": 12211
+}

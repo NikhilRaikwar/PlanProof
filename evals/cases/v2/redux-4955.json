@@ -1,0 +1,68 @@
+{
+  "case_id": "redux-4955",
+  "case_version": "v2",
+  "fixture_repo": "redux-4955",
+  "fixture_revision": "136c19bbc6a7e732645a433eb9bf4485cf93db4b",
+  "change_request": "Post-combined docs cleanup\n\n- Removed a very dead course ad callout from the homepage\n- Rewrote the error page setup to be in a docs MD file to get the sidebar\n- Added an anchor link for an old FAQ entry title",
+  "candidate_plan": "Claims about the current snapshot:\n- website/sidebars.js exists in the current snapshot.\n- website/src/components/ErrorCodesPage.tsx exists in the current snapshot.\n- `ErrorCodesPage` is defined in `website/src/components/ErrorCodesPage.tsx`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "website/sidebars.js exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "website/sidebars.js"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "website/src/components/ErrorCodesPage.tsx exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "website/src/components/ErrorCodesPage.tsx"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`ErrorCodesPage` is defined in `website/src/components/ErrorCodesPage.tsx`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "website/src/components/ErrorCodesPage.tsx"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/reduxjs/redux/pull/4955",
+  "base_sha": "136c19bbc6a7e732645a433eb9bf4485cf93db4b",
+  "head_sha": "a547301af53f86aab44ade669a0524cec35d9427",
+  "license_spdx": "MIT",
+  "repository": "reduxjs/redux",
+  "pull_request": 4955
+}

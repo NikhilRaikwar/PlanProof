@@ -1,0 +1,57 @@
+{
+  "case_id": "starlette-3716",
+  "case_version": "v2",
+  "fixture_repo": "starlette-3716",
+  "fixture_revision": "1a3a401c0d33920b7c8b1541fb89784976a41a96",
+  "change_request": "Check NaN and infinity before sign in `FloatConvertor.to_string`\n\nNaN fails `value >= 0.0`, so it was reported as a negative float. Checking NaN and infinity first gives the right message.\n\nCloses #3683\n\n## AI Disclaimer\n\nThis PR was developed with the assistance of either Claude or Codex. I've reviewed and verified the changes.\n\n<!-- This is an auto-generated description by cubic. -->\n<a href=\"https://cubic.dev/pr/Kludex/starlette/pull/3716?utm_source=github\" target=\"_blank\" rel=\"noopener noreferrer\" data-no-image-dialog=\"true\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://www.cubic.dev/buttons/review-in-cubic-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://www.cubic.dev/buttons/review-in-cubic-light.svg\"><img alt=\"View guided diff\" src=\"https://www.cubic.dev/buttons/review-in-cubic-light.svg\"></picture></a>\n<!-- End of auto-generated description by cubic. -->",
+  "candidate_plan": "Claims about the current snapshot:\n- starlette/convertors.py exists in the current snapshot.\n- `register_url_convertor` is defined in `starlette/convertors.py`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "starlette/convertors.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "starlette/convertors.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`register_url_convertor` is defined in `starlette/convertors.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "starlette/convertors.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/Kludex/starlette/pull/3716",
+  "base_sha": "1a3a401c0d33920b7c8b1541fb89784976a41a96",
+  "head_sha": "837c1b6a5da578a55134d60e73662d3dcde6690e",
+  "license_spdx": "BSD-3-Clause",
+  "repository": "encode/starlette",
+  "pull_request": 3716
+}

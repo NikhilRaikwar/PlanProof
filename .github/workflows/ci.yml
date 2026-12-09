@@ -36,7 +36,7 @@ jobs:
           version: "latest"
           enable-cache: true
       - run: uv sync --frozen --all-groups
-      - run: uv run ruff check app tests
+      - run: uv run ruff check app evaluation tests
       - run: uv run pytest -q
 
   agent-quality:
@@ -54,3 +54,19 @@ jobs:
       # Deterministic evaluator and adversarial/workflow safety smoke only.
       # Paid providers, Atlas, Memorystore, and deployment remain opt-in suites.
       - run: uv run pytest tests/test_evaluation_harness.py tests/test_production_boundaries.py tests/test_workflow_failures.py -q
+
+  eval-replay:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          version: "latest"
+          enable-cache: true
+      - run: uv sync --frozen --all-groups
+      # Re-executes the frozen v2 cases through the verification graph.
+      # Replay mode does not call a model. A drop in the gated metrics fails the job.
+      - run: uv run python -m evaluation.executor --case-directory ../../evals/cases/v2 --snapshot-root ../../evals/snapshots/v2 --mode replay --seed 0 --baseline ../../evals/reports/v2-baseline.json --thresholds ../../evals/thresholds/v2.json --output ../../evals/reports/eval-report.json

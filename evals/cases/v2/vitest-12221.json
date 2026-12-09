@@ -1,0 +1,68 @@
+{
+  "case_id": "vitest-12221",
+  "case_version": "v2",
+  "fixture_repo": "vitest-12221",
+  "fixture_revision": "8a24b036be858830ab931ddec49e7b3dbc1d1c53",
+  "change_request": "fix: restore `noExternal` for global setup imports (fix #10028)\n\nIn a pnpm workspace, a global setup file can get the wrong version of a dependency: the copy an installed package loaded first, not the workspace package it depends on.\n\n```ts\n// global-setup.ts\nawait import('consumer') // installed package that imports my-lib v1\nawait import('./a.ts')   // imports my-lib linked from the workspace: v2\nawait import('./b.ts')   // imports my-lib linked from the workspace: gets v1\n```\n\nWith this PR, `./b.ts` gets v2 as well, as in 4.0.\n\nIt happens when Vitest transforms the installed package, for example because it ships ESM without `\"type\": \"module\"`.\n\nSince 4.1.0, the `__vitest__` environment, which runs global setup files and custom environments, skips the whole `configEnvironment` hook and misses `resolve.noExternal = true`.\n\nVite then decides once per bare specifier to leave `my-lib` unresolved, and the module runner reuses the copy it already loaded for that bare URL.\n\nThis PR skips only `optimizeDeps` for that environment, as 4.0 did.\n\nFixes #10028",
+  "candidate_plan": "Claims about the current snapshot:\n- packages/vitest/src/node/plugins/runnerTransform.ts exists in the current snapshot.\n- `ModuleRunnerTransform` is defined in `packages/vitest/src/node/plugins/runnerTransform.ts`.\n- test/e2e/test/global-setup.test.ts exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "packages/vitest/src/node/plugins/runnerTransform.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/vitest/src/node/plugins/runnerTransform.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`ModuleRunnerTransform` is defined in `packages/vitest/src/node/plugins/runnerTransform.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/vitest/src/node/plugins/runnerTransform.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "test/e2e/test/global-setup.test.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "test/e2e/test/global-setup.test.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/vitest-dev/vitest/pull/12221",
+  "base_sha": "8a24b036be858830ab931ddec49e7b3dbc1d1c53",
+  "head_sha": "d3ce3ee9982bcae6f5887f09c2659d076432d857",
+  "license_spdx": "MIT",
+  "repository": "vitest-dev/vitest",
+  "pull_request": 12221
+}

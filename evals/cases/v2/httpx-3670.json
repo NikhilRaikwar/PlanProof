@@ -1,0 +1,68 @@
+{
+  "case_id": "httpx-3670",
+  "case_version": "v2",
+  "fixture_repo": "httpx-3670",
+  "fixture_revision": "f9d5e1204978c0c66666fa169edada1bf719f8ba",
+  "change_request": "Update FileStream API\n\nFix up server `File` responses...\n\n```python\nimport httpx\n\ndef app(request):\n    return httpx.Response(200, content=httpx.File(\"index.html\"))\n\nhttpx.run(app)\n```",
+  "candidate_plan": "Claims about the current snapshot:\n- src/ahttpx/_content.py exists in the current snapshot.\n- `Content` is defined in `src/ahttpx/_content.py`.\n- src/ahttpx/_streams.py exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "src/ahttpx/_content.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "src/ahttpx/_content.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`Content` is defined in `src/ahttpx/_content.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "src/ahttpx/_content.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "src/ahttpx/_streams.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "src/ahttpx/_streams.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/encode/httpx/pull/3670",
+  "base_sha": "f9d5e1204978c0c66666fa169edada1bf719f8ba",
+  "head_sha": "6ee7a36f3462107f618712c6ba198662b3b2c168",
+  "license_spdx": "BSD-3-Clause",
+  "repository": "encode/httpx",
+  "pull_request": 3670
+}

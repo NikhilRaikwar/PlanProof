@@ -1,0 +1,57 @@
+{
+  "case_id": "redux-4959",
+  "case_version": "v2",
+  "fixture_repo": "redux-4959",
+  "fixture_revision": "c4608212deac4611b1fa8a8e45535d310fc910fe",
+  "change_request": "Fix TS7 errors and update TS matrix\n\nThis PR:\n\n- Fixes the one outstanding issue under TS7\n- Updates the TS matrix to cover 5.x, 6.0, 7.0, and \"next\"",
+  "candidate_plan": "Claims about the current snapshot:\n- test/typescript/store.test-d.ts exists in the current snapshot.\n- `arrayReducer` is defined in `test/typescript/store.test-d.ts`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "test/typescript/store.test-d.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "test/typescript/store.test-d.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`arrayReducer` is defined in `test/typescript/store.test-d.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "test/typescript/store.test-d.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/reduxjs/redux/pull/4959",
+  "base_sha": "c4608212deac4611b1fa8a8e45535d310fc910fe",
+  "head_sha": "883eb6542b1c1142deef577bf1a155b50db8236f",
+  "license_spdx": "MIT",
+  "repository": "reduxjs/redux",
+  "pull_request": 4959
+}

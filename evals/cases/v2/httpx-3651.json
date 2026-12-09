@@ -1,0 +1,68 @@
+{
+  "case_id": "httpx-3651",
+  "case_version": "v2",
+  "fixture_repo": "httpx-3651",
+  "fixture_revision": "89102021fcb44f6c3fab6304e5f951692723c908",
+  "change_request": "Upgrade Python formatter ruff\n\n<!-- Thanks for contributing to HTTPX! 💚\nGiven this is a project maintained by volunteers, please read this template to not waste your time, or ours! 😁 -->\n\n# Summary\n\n<!-- Write a small summary about what is happening here. -->\n\nUnblocks #3648 which is currently failing on the command [`ruff format`](https://docs.astral.sh/ruff/formatter).\n* #3648 \n* https://github.com/astral-sh/ruff/releases\n\n# Checklist\n\n- [x] I understand that this PR may be closed in case there was no previous discussion. (This doesn't apply to typos!)\n- [ ] I've added a test for each change that was introduced, and I tried as much as possible to make a single atomic change.\n- [ ] I've updated the documentation accordingly.",
+  "candidate_plan": "Claims about the current snapshot:\n- httpx/_exceptions.py exists in the current snapshot.\n- `request_context` is defined in `httpx/_exceptions.py`.\n- tests/test_content.py exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "httpx/_exceptions.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "httpx/_exceptions.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`request_context` is defined in `httpx/_exceptions.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "httpx/_exceptions.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "tests/test_content.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_content.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/encode/httpx/pull/3651",
+  "base_sha": "89102021fcb44f6c3fab6304e5f951692723c908",
+  "head_sha": "927b5ac58942eb0f6dfdc3e0b90cac0d3bc9ae8e",
+  "license_spdx": "BSD-3-Clause",
+  "repository": "encode/httpx",
+  "pull_request": 3651
+}

@@ -1,0 +1,68 @@
+{
+  "case_id": "rich-4076",
+  "case_version": "v2",
+  "fixture_repo": "rich-4076",
+  "fixture_revision": "9cb198944f8184df92217efc8b20d3fffa4b4fa0",
+  "change_request": "preserve newlines\n\nFixes https://github.com/Textualize/rich/issues/3577",
+  "candidate_plan": "Claims about the current snapshot:\n- rich/ansi.py exists in the current snapshot.\n- `AnsiDecoder` is defined in `rich/ansi.py`.\n- tests/test_ansi.py exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "rich/ansi.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "rich/ansi.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`AnsiDecoder` is defined in `rich/ansi.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "rich/ansi.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "tests/test_ansi.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_ansi.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/Textualize/rich/pull/4076",
+  "base_sha": "9cb198944f8184df92217efc8b20d3fffa4b4fa0",
+  "head_sha": "48293cde887c4f25a7bca022131b56495f370a88",
+  "license_spdx": "MIT",
+  "repository": "Textualize/rich",
+  "pull_request": 4076
+}

@@ -1,0 +1,57 @@
+{
+  "case_id": "zod-6740",
+  "case_version": "v2",
+  "fixture_repo": "zod-6740",
+  "fixture_revision": "2ec830fd27f54d593d7814b0865c4bc190ae8426",
+  "change_request": "fix(v4): re-run a z.lazy getter that threw instead of answering undefined\n\n`defineLazy` stored its `EVALUATING` marker before calling the getter and never cleared it if the getter threw, so every later read took the circular branch and answered `undefined`. `z.compile` runs its recursion check at the call site, so a `z.lazy` pointing at a later `const` throws a `ReferenceError` there. The compile falls back as intended, but the lazy stayed poisoned and every parse of the source schema threw `Cannot read properties of undefined (reading '_zod')`.\n\n```ts\nconst Parent = z.object({ child: z.lazy(() => Child) });\nz.compile(Parent);\nconst Child = z.object({ name: z.string() });\nParent.parse({ child: { name: \"a\" } }); // threw a TypeError, now parses\n```\n\nThe getter now runs again on the next read, so one that keeps throwing throws its own error every time instead of the first read throwing and the rest answering `undefined`. `compile()` still returns the source schema when the target isn't declared yet, and compiling once it exists gets the fast path. Deferring compile work to first parse is #6689.\n\nA getter that returns `undefined` during the compile is a separate path and doesn't change here. It raises nothing, so the fix doesn't touch it, and the schema stays on the runtime parser.\n\n| axis | before | after |\n| --- | --- | --- |\n| bundle, classic (`zod-full`, gzip) | 26233 B | 26246 B |\n| bundle, classic (`zod-string`, gzip) | 21997 B | 22011 B |\n| bundle, mini (`zod-mini-full`, `-object`, `-string`) | 4624, 4626, 3394 B | unchanged |\n| bundle, mini with `z.lazy` | 3390 B | 3399 B |\n| memory, `z.lazy(() => str)` | 1337 B | 1336 B |\n| memory, `realworld.ts` at 200 resources | 15.52 MB | 15.52 MB |\n| construction, `z.lazy` (median) | 4833 ns | 3030 ns |\n| construction plus first read (median) | 5097 ns | 7100 ns |\n| parse, `z.lazy` (median) | 5.9 ns | 5.9 ns |\n| parse, object of two lazies (median) | 240 ns | 212 ns |\n\nRuntime numbers are noise: load average was about 520 during the interleaved rounds, and the plain `z.object` parse control moved 667% on identical code. The `try` sits inside the first-read branch, so a read of a resolved lazy runs the same two comparisons as before, and the sync path allocates nothing new. `dict-mode.ts` output is identical on both revisions.\n\nReported by @whygee-dev.\n\nCloses #6688",
+  "candidate_plan": "Claims about the current snapshot:\n- packages/zod/src/v4/classic/tests/lazy.test.ts exists in the current snapshot.\n- `Category` is defined in `packages/zod/src/v4/classic/tests/lazy.test.ts`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "packages/zod/src/v4/classic/tests/lazy.test.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/zod/src/v4/classic/tests/lazy.test.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`Category` is defined in `packages/zod/src/v4/classic/tests/lazy.test.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/zod/src/v4/classic/tests/lazy.test.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/colinhacks/zod/pull/6740",
+  "base_sha": "2ec830fd27f54d593d7814b0865c4bc190ae8426",
+  "head_sha": "a08de5ed8462d915fa669e468520f11b86f5526f",
+  "license_spdx": "MIT",
+  "repository": "colinhacks/zod",
+  "pull_request": 6740
+}

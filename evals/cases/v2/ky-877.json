@@ -1,0 +1,57 @@
+{
+  "case_id": "ky-877",
+  "case_version": "v2",
+  "fixture_repo": "ky-877",
+  "fixture_revision": "c426f19597777ba0c060250ba55f166422e8832b",
+  "change_request": "Allow parseJson to handle empty bodies\n\nCloses https://github.com/sindresorhus/ky/issues/876\n\nThis PR aims to give users the ability to handle empty bodies gracefully.\n\nPreviously, the `parseJson` option would be ignored if the body were empty. Now it is called, allowing it to replace an empty body with any desired value.\n\nSince there were negative tests for this specific scenario, strictly speaking this is semver major. However, it is intended to be an opt-in feature that enables 1.x-like behavior, without having an opinionated default of doing so as we did in Ky 1.x. The default is still to match `fetch` and throw if the user tries to use `.json()` to parse an empty body, for example.",
+  "candidate_plan": "Claims about the current snapshot:\n- source/types/ResponsePromise.ts exists in the current snapshot.\n- `ResponsePromise` is defined in `source/types/ResponsePromise.ts`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "source/types/ResponsePromise.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "source/types/ResponsePromise.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`ResponsePromise` is defined in `source/types/ResponsePromise.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "source/types/ResponsePromise.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/sindresorhus/ky/pull/877",
+  "base_sha": "c426f19597777ba0c060250ba55f166422e8832b",
+  "head_sha": "8a9ae13b6ae2e1cfd9e1a62343ebe8526e7870ec",
+  "license_spdx": "MIT",
+  "repository": "sindresorhus/ky",
+  "pull_request": 877
+}

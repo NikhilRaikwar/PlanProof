@@ -1,0 +1,68 @@
+{
+  "case_id": "rich-4253",
+  "case_version": "v2",
+  "fixture_repo": "rich-4253",
+  "fixture_revision": "7ceca93d4bb1435358ac7d247505692097fe4b47",
+  "change_request": "modern typing\n\nModernize typing",
+  "candidate_plan": "Claims about the current snapshot:\n- examples/attrs.py exists in the current snapshot.\n- `Point3D` is defined in `examples/attrs.py`.\n- examples/exception.py exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "examples/attrs.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "examples/attrs.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`Point3D` is defined in `examples/attrs.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "examples/attrs.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "examples/exception.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "examples/exception.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/Textualize/rich/pull/4253",
+  "base_sha": "7ceca93d4bb1435358ac7d247505692097fe4b47",
+  "head_sha": "364ce24a3be6bb1e525a952c935b2532f06f7c7e",
+  "license_spdx": "MIT",
+  "repository": "Textualize/rich",
+  "pull_request": 4253
+}

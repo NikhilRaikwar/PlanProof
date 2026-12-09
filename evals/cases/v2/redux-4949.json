@@ -1,0 +1,46 @@
+{
+  "case_id": "redux-4949",
+  "case_version": "v2",
+  "fixture_repo": "redux-4949",
+  "fixture_revision": "e1b23d91e20562bcd82399dcf948a2a6a62bef8d",
+  "change_request": "Fix pagefind search returning no results under rspack\n\nSearch on redux.js.org has returned no results since the Docusaurus 3.10 / rspack (`future.v4.fasterByDefault`) upgrade.\n\n**Cause:** `@getcanary/web`'s `canary-provider-pagefind` does `await import(/* webpackIgnore: true */ this.options?.path ?? \"/pagefind/pagefind.js\")`. Rspack does not honor the `webpackIgnore` comment and bundles the expression as a context module (that's the \"Critical dependency: the request of a dependency is an expression\" build warning). At runtime the import throws `MODULE_NOT_FOUND`; the provider catches it, logs at info level, and never registers a search backend. The pagefind index itself is fine.\n\n**Fix:** the provider skips its own import when `window.pagefind` already exists. This adds a `headTags` module script that does the real browser `import('/pagefind/pagefind.js')` and assigns `window.pagefind`.\n\nVerified on a local production build: `useSelector`, `createStore`, etc. return results and the modal filters work. Dev-mode search still requires a prior `pnpm build` so `build/pagefind` exists (pre-existing theme behavior).\n\nThe same fix is needed on the RTK, React-Redux, and Reselect sites, which use the same theme.",
+  "candidate_plan": "Claims about the current snapshot:\n- website/docusaurus.config.ts exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "website/docusaurus.config.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "website/docusaurus.config.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/reduxjs/redux/pull/4949",
+  "base_sha": "e1b23d91e20562bcd82399dcf948a2a6a62bef8d",
+  "head_sha": "854401c04705344ea4110367cbff174dcb3d83f3",
+  "license_spdx": "MIT",
+  "repository": "reduxjs/redux",
+  "pull_request": 4949
+}

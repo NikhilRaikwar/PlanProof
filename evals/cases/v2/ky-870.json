@@ -1,0 +1,57 @@
+{
+  "case_id": "ky-870",
+  "case_version": "v2",
+  "fixture_repo": "ky-870",
+  "fixture_revision": "61d6d66d27911001b9b4d57ab93139f9ad61384b",
+  "change_request": "docs: correct inaccurate Retry-After term (\"timeout\" → \"delay\")\n\nThe retry documentation describes the `Retry-After` header value as a \"date, timeout, or timestamp\". \"timeout\" isn't one of the accepted forms.\n\nPer the [HTTP spec](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Retry-After) the value is either a delay in seconds or an HTTP date, and ky additionally treats a large number as a Unix timestamp (`source/core/Ky.ts`). So the accurate set is delay / date / timestamp.\n\nThis replaces the inaccurate \"timeout\" with \"delay\" in the readme and the matching JSDoc in `source/types/options.ts`. Docs-only, no behavior change.",
+  "candidate_plan": "Claims about the current snapshot:\n- source/types/options.ts exists in the current snapshot.\n- `NormalizedOptions` is defined in `source/types/options.ts`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "source/types/options.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "source/types/options.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`NormalizedOptions` is defined in `source/types/options.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "source/types/options.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/sindresorhus/ky/pull/870",
+  "base_sha": "61d6d66d27911001b9b4d57ab93139f9ad61384b",
+  "head_sha": "019ee682d0e499e2da5b16c96e88e5cc24b12d62",
+  "license_spdx": "MIT",
+  "repository": "sindresorhus/ky",
+  "pull_request": 870
+}

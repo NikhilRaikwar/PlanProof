@@ -1,0 +1,57 @@
+{
+  "case_id": "redux-4948",
+  "case_version": "v2",
+  "fixture_repo": "redux-4948",
+  "fixture_revision": "e1b23d91e20562bcd82399dcf948a2a6a62bef8d",
+  "change_request": "docs: add LiveExample StackBlitz embed component, convert Essentials Part tutorial embeds to StackBlitz\n\nFirst step of replacing the CodeSandbox embeds with StackBlitz (see the examples-and-embeds plan).\n\n## What's here\n\n- `website/src/components/LiveExample.tsx`: renders a title/link row (Open in StackBlitz, View source on GitHub) plus a click-to-load StackBlitz iframe (`embed=1&ctl=1&corp=1`, `allow=\"cross-origin-isolated\"`, theme follows the site color mode). If `window.crossOriginIsolated` is false after mount it renders the links plus a short note instead of a broken iframe. Wrapped in `BrowserOnly`.\n- `netlify.toml`: `Cross-Origin-Embedder-Policy: credentialless` + `Cross-Origin-Opener-Policy: same-origin` for `/tutorials/essentials/part-3-data-flow`. Scoped per converted page rather than `/tutorials/essentials/*`, because Part 7 still has an Egghead iframe that those headers would block.\n- Essentials Part 3: both embeds now use `LiveExample` against the `sb-ts-checkpoint-0-setup` / `sb-ts-checkpoint-1-postAdded` tags of the rebuilt example app (pnpm, Vite 8, React 19, RTK 2.12, msw/native). Prose updated for `pnpm dev`, and `React.FormEvent` -> `React.SubmitEvent` to match `@types/react` 19.\n\n## Verification\n\n- `pnpm build` in `website/` passes (existing broken-anchor warnings only).\n- Local `docusaurus serve` renders the fallback row with correct links (no isolation headers locally, as expected).\n- The iframe itself can only be checked on the Netlify deploy preview, in Chrome: expect `crossOriginIsolated === true` on the page, click \"Run this project\", app boots. Firefox should show the fallback.\n\n## Depends on\n\nThe `sb-ts-checkpoint-*` tags being pushed to `reduxjs/redux-essentials-example-app`.\n\nDraft until the deploy preview boots. Remaining Essentials pages and the tag rename come in follow-ups.",
+  "candidate_plan": "Claims about the current snapshot:\n- website/src/components/LiveExample.tsx exists in the current snapshot.\n- website/src/components/VideoEmbed.tsx exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "website/src/components/LiveExample.tsx exists in the current snapshot.",
+      "accepted_statuses": [
+        "DISPROVED"
+      ],
+      "required_evidence_paths": [
+        "website/src/components/LiveExample.tsx"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "website/src/components/VideoEmbed.tsx exists in the current snapshot.",
+      "accepted_statuses": [
+        "DISPROVED"
+      ],
+      "required_evidence_paths": [
+        "website/src/components/VideoEmbed.tsx"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/reduxjs/redux/pull/4948",
+  "base_sha": "e1b23d91e20562bcd82399dcf948a2a6a62bef8d",
+  "head_sha": "4de9fad62a23d2667b5308fbe834ac150dd2e19e",
+  "license_spdx": "MIT",
+  "repository": "reduxjs/redux",
+  "pull_request": 4948
+}

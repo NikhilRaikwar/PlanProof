@@ -1,0 +1,57 @@
+{
+  "case_id": "httpx-3571",
+  "case_version": "v2",
+  "fixture_repo": "httpx-3571",
+  "fixture_revision": "6c7af967734bafd011164f2a1653abc87905a62b",
+  "change_request": "Display proxy protocol scheme on error\n\n<!-- Thanks for contributing to HTTPX! 💚\nGiven this is a project maintained by volunteers, please read this template to not waste your time, or ours! 😁 -->\n\n# Summary\nThis small PR evaluates `proxy.url.scheme` in the error message.\n\n# Checklist\n\n- [x] I understand that this PR may be closed in case there was no previous discussion. (This doesn't apply to typos!)\n- [ ] I've added a test for each change that was introduced, and I tried as much as possible to make a single atomic change.\n- [ ] I've updated the documentation accordingly.",
+  "candidate_plan": "Claims about the current snapshot:\n- httpx/_transports/default.py exists in the current snapshot.\n- `map_httpcore_exceptions` is defined in `httpx/_transports/default.py`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "httpx/_transports/default.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "httpx/_transports/default.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`map_httpcore_exceptions` is defined in `httpx/_transports/default.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "httpx/_transports/default.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/encode/httpx/pull/3571",
+  "base_sha": "6c7af967734bafd011164f2a1653abc87905a62b",
+  "head_sha": "f7a257fa28e12a3611725b9d0f7f4766a30ad1e6",
+  "license_spdx": "BSD-3-Clause",
+  "repository": "encode/httpx",
+  "pull_request": 3571
+}

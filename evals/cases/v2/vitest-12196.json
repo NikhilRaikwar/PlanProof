@@ -1,0 +1,68 @@
+{
+  "case_id": "vitest-12196",
+  "case_version": "v2",
+  "fixture_repo": "vitest-12196",
+  "fixture_revision": "9eedd1fefcca83ae8ff05d7538e1eba9e8773642",
+  "change_request": "feat(experimental): add `string`, `subset` and `unique` to `random`\n\nNew methods and options of `context.random`:\n\n- `string(length, alphabet?)` returns a string of printable ASCII characters, or of the characters of `alphabet`. With `{ min, max, average }` in place of a number, the length is random, and the search for a smaller input can remove any character.\n- `subset(items)` returns a random count of the items in their original order.\n- `many()` has a `unique` option, so that the array has each item only 1 time.\n- `float()` has the defaults `0` and `1`. It replaces `next()`, which is removed.\n\n```ts\nrandom.string(12)\nrandom.string({ min: 1, max: 20 }, 'abcdefghijklmnopqrstuvwxyz')\nrandom.subset(['node-1', 'node-2', 'node-3'])\nrandom.many('ports', () => random.int(1024, 65535), { min: 3, unique: true })\nrandom.float()\n```\n\nThe Random API page also has a shorter introduction.",
+  "candidate_plan": "Claims about the current snapshot:\n- packages/vitest/src/integrations/mock/random.ts exists in the current snapshot.\n- `callReal` is defined in `packages/vitest/src/integrations/mock/random.ts`.\n- packages/vitest/src/public/index.ts exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "packages/vitest/src/integrations/mock/random.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/vitest/src/integrations/mock/random.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`callReal` is defined in `packages/vitest/src/integrations/mock/random.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/vitest/src/integrations/mock/random.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "packages/vitest/src/public/index.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/vitest/src/public/index.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/vitest-dev/vitest/pull/12196",
+  "base_sha": "9eedd1fefcca83ae8ff05d7538e1eba9e8773642",
+  "head_sha": "c2f9d1ede907cceaf4922f0fae7f350e5ffdb5d6",
+  "license_spdx": "MIT",
+  "repository": "vitest-dev/vitest",
+  "pull_request": 12196
+}
