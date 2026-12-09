@@ -243,6 +243,13 @@ def _case_from_pull(repo: str, license_id: str, pull: dict, snapshot_root: Path)
         destination = snapshot_dir / path
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(text, encoding="utf-8")
+    if not stored:
+        # Git does not store an empty directory. The marker is not source, so the
+        # claimed paths stay absent from the snapshot.
+        (snapshot_dir / ".gitkeep").write_text(
+            "Parent snapshot retained no source files. Added paths are absent.\n",
+            encoding="utf-8",
+        )
     expectations = []
     plan_lines = []
     for line, sentence, gold, kind in claims:
