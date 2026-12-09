@@ -1,0 +1,68 @@
+{
+  "case_id": "rich-4251",
+  "case_version": "v2",
+  "fixture_repo": "rich-4251",
+  "fixture_revision": "9d8f9a372cc5916fd4781fec207ced7ddac2f08f",
+  "change_request": "Bump Python, switch to uv\n\n<!--\nPlease note that Rich isn't accepting any new features at this point.\n\nIf a feature can be implemented without modifying the core library, then\nthey should be released as a third-party module. I can accept updates to the\ncore library that make it easier to extend (think hooks).\n\nBugfixes are always welcome of course.\n\nSometimes it is not clear what is a feature and what is a bug fix.\nIf there is any doubt, please open a discussion first.\n\n-->\n\n<!--\n*Are you contributing typo fixes?*\n\nIf your PR solely consists of typos, at least one must be in the docs to warrant an addition to CONTRIBUTORS.md\n-->\n\n## Type of changes\n\n- [ ] Bug fix\n- [ ] New feature\n- [ ] Documentation / docstrings\n- [ ] Tests\n- [ ] Other\n\n## AI?\n\n- [ ] AI was used to generate this PR\n\nAI generated PRs may be accepted, but only if @willmcgugan has responded on an issue or discussion.\n\n## Checklist\n\n- [ ] I've run the latest [black](https://github.com/psf/black) with default args on new code.\n- [ ] I've updated CHANGELOG.md and CONTRIBUTORS.md where appropriate (see note about typos above).\n- [ ] I've added tests for new code.\n- [ ] I accept that @willmcgugan may be pedantic in the code review.\n\n## Description\n\nPlease describe your changes here.\n\n**Important:** Link to an issue or discussion regarding these changes.",
+  "candidate_plan": "Claims about the current snapshot:\n- rich/_unicode_data/__init__.py exists in the current snapshot.\n- `load` is defined in `rich/_unicode_data/__init__.py`.\n- rich/live_render.py exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "rich/_unicode_data/__init__.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "rich/_unicode_data/__init__.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`load` is defined in `rich/_unicode_data/__init__.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "rich/_unicode_data/__init__.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "rich/live_render.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "rich/live_render.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/Textualize/rich/pull/4251",
+  "base_sha": "9d8f9a372cc5916fd4781fec207ced7ddac2f08f",
+  "head_sha": "a335ea4b72be63991209c3df48d687a47810a9b2",
+  "license_spdx": "MIT",
+  "repository": "Textualize/rich",
+  "pull_request": 4251
+}

@@ -1,0 +1,68 @@
+{
+  "case_id": "axios-11476",
+  "case_version": "v2",
+  "fixture_repo": "axios-11476",
+  "fixture_revision": "c449e87d60b84388bb90c52a18cab0f14b4eb347",
+  "change_request": "fix(core): keep requests on the base path when baseURL is only slashes (v0.x)\n\n### Summary\n\n`combineURLs()` strips trailing slashes from the base and leading `/` from the relative URL. When `baseURL` is only slashes, the result was not always a path on the current origin:\n\n- A base of `'/'` or `'//'` becomes `''`, and only leading `/` is stripped from the relative URL. Relative URLs starting with `\\`, a tab or a newline therefore produced results like `/\\host/path` or `/\\t/host/path`. URL parsers drop tabs and newlines and treat `\\` as `/` in http(s) URLs, so browsers resolve those to `//host/path`, a different host. This also applies with `allowAbsoluteUrls: false`, since the relative URL is still passed through `combineURLs()`.\n- A base of `'///'` kept one slash, so any relative URL became protocol-relative (`'///' + 'host/path'` gave `//host/path`).\n\n### Changes\n\n- `lib/helpers/combineURLs.js`: when the base is only slashes and a relative URL is given, the result is always a root path: leading `/`, `\\`, tab, LF and CR are dropped from the relative URL before joining. Bases that contain a path or an origin are joined exactly as before, and an empty relative URL still returns `baseURL` unchanged.\n- `test/specs/helpers/combineURLs.spec.js`: for bases `'/'`, `'//'` and `'///'` and relative URLs starting with `\\`, `/\\`, `\\/`, tab, LF and CRLF, the combined URL resolves to the current page host. Also checks the exact output for slash-only bases and that bases with a path are unchanged.\n- `test/specs/core/buildFullPath.spec.js`: the same check through `buildFullPath('/', url, false)`.\n- `test/specs/__helpers.js`: new `resolveHost` helper that resolves a URL through an anchor element, so the specs also run in IE11 where the `URL` constructor is unavailable.\n\n### Related issue\n\nN/A\n\n### Testing\n\n- Karma specs in headless Chrome 158: 380 of 380 passing. The three new slash-only cases fail on unmodified `v0.x` and pass here.\n- `mocha --exit --timeout 30000 'test/unit/**/*.js'` on Node 24.21.0: 492 passing. The changed helper also runs on Node 12.22.12.\n- `eslint lib/**/*.js`: clean.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\n<!-- This is an auto-generated description by cubic. -->\n---\n## Summary by cubic\n## Description\n\nFixes `combineURLs()` so a `baseURL` made only of slashes (`/`, `//`, `///`) keeps requests on the current origin. Previously `'/'` and `'//'` bases became an empty string, so relative URLs starting with `\\`, a tab, or a newline produced results like `/\\host/path`, which URL parsers resolve to a different host. A `'///'` base turned any relative URL into a protocol-relative one. Now slash-only bases always produce a root path, with leading slashes, backslashes, tabs, and newlines dropped from the relative URL. Bases with a path or origin join exactly as before. This also corrects requests made with `allowAbsoluteUrls: false`, since relative URLs still pass through `combineURLs()`.\n\n## Docs\n\nNo documentation updates needed — this is a bug fix with no surface-level behavior change.\n\n## Testing\n\nTests were added in `test/specs/helpers/combineURLs.spec.js` and `test/specs/core/buildFullPath.spec.js` covering slash-only bases with backslash, tab, LF, and CRLF-prefixed relative URLs, plus checks that path-bearing bases are unchanged. A new `resolveHost` spec helper parses URLs through an anchor element so the specs also run in IE11, where the `URL` constructor is unavailable. The three new slash-only cases fail on unmodified `v0.x` and pass with this change; the full Karma suite (380 passing) and unit suite (492 passing) remain green.\n\n## Semantic version impact\n\nPatch version change — this is a bug fix that alters output for a narrow edge case without changing any public API.\n\n<sup>Written for commit 1f3a1ce1092de8a77f1832b5db3104ee7ecae6eb. Summary will update on new commits.</sup>\n\n<a href=\"https://cubic.dev/pr/axios/axios/pull/11476?utm_source=github\" target=\"_blank\" rel=\"noopener noreferrer\" data-n",
+  "candidate_plan": "Claims about the current snapshot:\n- lib/helpers/combineURLs.js exists in the current snapshot.\n- test/specs/__helpers.js exists in the current snapshot.\n- `attemptGettingAjaxRequest` is defined in `test/specs/__helpers.js`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "lib/helpers/combineURLs.js exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "lib/helpers/combineURLs.js"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "test/specs/__helpers.js exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "test/specs/__helpers.js"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`attemptGettingAjaxRequest` is defined in `test/specs/__helpers.js`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "test/specs/__helpers.js"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "javascript",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/axios/axios/pull/11476",
+  "base_sha": "c449e87d60b84388bb90c52a18cab0f14b4eb347",
+  "head_sha": "1f3a1ce1092de8a77f1832b5db3104ee7ecae6eb",
+  "license_spdx": "MIT",
+  "repository": "axios/axios",
+  "pull_request": 11476
+}

@@ -1,0 +1,57 @@
+{
+  "case_id": "zod-6763",
+  "case_version": "v2",
+  "fixture_repo": "zod-6763",
+  "fixture_revision": "00f532f1c59f534168eb13154f91a09e2721a8d1",
+  "change_request": "fix(v4): stop shared nodes from doubling the issue count per level\n\nWhen a failing node is reachable by more than one path, the memoizer replays its issues at every repeat visit. Through n levels of shared references that doubles at each level, so one bad leaf under 18 levels of diamonds produced 262,144 issues, and around 20 to 40 levels the parse runs out of memory.\n\nA visit that recorded more than 100 issues now keeps one for its repeat visits, the first aborting issue if there is one so a parent still skips its own checks. Shared nodes with 100 issues or fewer still report at every path, as before. The 18-level case now produces 139 issues, and the count grows by one per level past the limit.\n\nValid input never reaches the changed code. `zod/mini` with the memoizer grows by 50 B gzipped, and failing parses of recursive schemas measured within noise.",
+  "candidate_plan": "Claims about the current snapshot:\n- packages/zod/src/v4/core/memoizer.ts exists in the current snapshot.\n- `blockedOn` is defined in `packages/zod/src/v4/core/memoizer.ts`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "packages/zod/src/v4/core/memoizer.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/zod/src/v4/core/memoizer.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`blockedOn` is defined in `packages/zod/src/v4/core/memoizer.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/zod/src/v4/core/memoizer.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/colinhacks/zod/pull/6763",
+  "base_sha": "00f532f1c59f534168eb13154f91a09e2721a8d1",
+  "head_sha": "8ac94b72cd7a72634bbbb2070188fce53e79f57d",
+  "license_spdx": "MIT",
+  "repository": "colinhacks/zod",
+  "pull_request": 6763
+}

@@ -1,5 +1,14 @@
 # Deploy PlanProof for free
 
+Local stack, one command after copying the env file:
+
+```bash
+make setup
+make up
+```
+
+That builds the API and the web UI. The UI is at `http://localhost:3000` and the API is at `http://localhost:8000`. Leave model keys empty to run the bundled payments demo. The hosted path below is separate, and it is not described as already live.
+
 This is the path that replaces the offline Google Cloud deployment. You sign in and click. No service in this path has to stay on a credit card to exist, and the site people open does not sleep.
 
 ## Why the old deployment is offline
@@ -21,7 +30,7 @@ The September 2026 production topology (Cloud Run in `asia-south1`, Cloud Tasks,
 | Website | [Vercel Hobby](https://vercel.com) | Next.js 16, no sleep, no credit card on the Hobby plan | Not for commercial use. 100 GB bandwidth / month on Hobby. |
 | API | [Render Free web service](https://render.com/docs/free) | Runs the existing Docker image as a normal process, so an inline verification can finish after the HTTP response. No paid plan is required for the Free instance. | Spins down after 15 minutes without a request. Wakes in about a minute. 750 instance hours per workspace per month. |
 | Database | [MongoDB Atlas M0](https://www.mongodb.com/cloud/atlas/register) | The API is written for MongoDB. M0 is free and does not need a credit card. | 512 MB storage, shared CPU. Enough for a demo, not a product with many users. |
-| Model | Gemini free, then Groq free, then an OpenRouter `:free` model | All three have a no-credit-card free tier. The first configured key is tried first. | Quotas change. When every key is missing or every call fails, only the bundled payments demo still runs. |
+| Model | OpenRouter, then AIMLAPI, then Gemini, Groq, OpenAI, or Anthropic | The API speaks the OpenAI chat API for every provider except Anthropic, which uses the Messages API. `PLANPROOF_PROVIDER_CHAIN` sets the order. | Quotas change. When every key is missing or every call fails, only the bundled payments demo still runs. |
 
 A GitHub Actions ping to keep Render awake is **not** included. Render's free tier is defined as spinning down after 15 idle minutes, and they do not offer a supported keep-awake switch on that instance. One always-on instance would also use almost the entire 750-hour monthly grant. The page recruiters open is the Vercel site, which stays up. The first API call after a nap shows a clear "waking up" error and works on the next try.
 

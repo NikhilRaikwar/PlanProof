@@ -1,0 +1,68 @@
+{
+  "case_id": "httpx-3673",
+  "case_version": "v2",
+  "fixture_repo": "httpx-3673",
+  "fixture_revision": "68989ae47d9fd10381a3859619a3880014d187f6",
+  "change_request": "Connection resets\n\n* `HTTPParser.complete` -> `.reset`.\n* Add `HTTPParser.is_keepalive` API.\n* Clean exits on `KeyboardInterupt`.",
+  "candidate_plan": "Claims about the current snapshot:\n- src/ahttpx/_parsers.py exists in the current snapshot.\n- `bounded_hex` is defined in `src/ahttpx/_parsers.py`.\n- src/ahttpx/_pool.py exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "src/ahttpx/_parsers.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "src/ahttpx/_parsers.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`bounded_hex` is defined in `src/ahttpx/_parsers.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "src/ahttpx/_parsers.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "src/ahttpx/_pool.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "src/ahttpx/_pool.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/encode/httpx/pull/3673",
+  "base_sha": "68989ae47d9fd10381a3859619a3880014d187f6",
+  "head_sha": "a711667febc881914bd117d6e86dfbf0b91c9f47",
+  "license_spdx": "BSD-3-Clause",
+  "repository": "encode/httpx",
+  "pull_request": 3673
+}

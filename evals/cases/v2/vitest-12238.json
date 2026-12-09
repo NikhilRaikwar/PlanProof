@@ -1,0 +1,68 @@
+{
+  "case_id": "vitest-12238",
+  "case_version": "v2",
+  "fixture_repo": "vitest-12238",
+  "fixture_revision": "a396d57fa97bef131e510273e07ba17f3691e35c",
+  "change_request": "feat(experimental): add `string` and `subset`\n\nThe parts of #12195 that do not depend on the stack:\n\n- `random.string(length, alphabet?)` with a fixed length and a string or array alphabet, and `random.subset(items)`\n- `random.float()` without arguments returns a float in `[0, 1)`, and `random.next()` is removed\n- a fixture named `random` prints a warning, because Vitest 6 will not allow it\n\nA random length for `string`, `unique` for `many`, and shrinking stay in #12195.",
+  "candidate_plan": "Claims about the current snapshot:\n- packages/vitest/src/integrations/mock/random.ts exists in the current snapshot.\n- `callReal` is defined in `packages/vitest/src/integrations/mock/random.ts`.\n- test/e2e/test/config/seed.test.ts exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "packages/vitest/src/integrations/mock/random.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/vitest/src/integrations/mock/random.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`callReal` is defined in `packages/vitest/src/integrations/mock/random.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/vitest/src/integrations/mock/random.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "test/e2e/test/config/seed.test.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "test/e2e/test/config/seed.test.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/vitest-dev/vitest/pull/12238",
+  "base_sha": "a396d57fa97bef131e510273e07ba17f3691e35c",
+  "head_sha": "e7ca7fccede36529188a1758fbd8ce3ba96114db",
+  "license_spdx": "MIT",
+  "repository": "vitest-dev/vitest",
+  "pull_request": 12238
+}

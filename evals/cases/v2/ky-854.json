@@ -1,0 +1,57 @@
+{
+  "case_id": "ky-854",
+  "case_version": "v2",
+  "fixture_repo": "ky-854",
+  "fixture_revision": "bbc98fc6970ce52e9a88b8af31c01c15c6f363a3",
+  "change_request": "Make `json()` throw on empty responses\n\nThis makes the default `.json()` contract simpler and more predictable.\n\nReturning `undefined` for empty `200` / `204` responses was type-corrrect, but it pushed a rare edge case into every normal JSON call site by widening `.json<T>()` to `Promise<T | undefined>`. That made the common path worse for everyone just to accommodate a response shape that is usually either a server bug or a different API contract.\n\nThis change restores a cleaner boundary:\n- plain `.json()` means “parse JSON”\n- empty responses are treated as not-JSON and throw\n- the return type goes back to `Promise<T>`\n\nThat is better because it gives us strict runtime behavior, simple types, and no global `| undefined` pollution.",
+  "candidate_plan": "Claims about the current snapshot:\n- source/types/ResponsePromise.ts exists in the current snapshot.\n- `ResponsePromise` is defined in `source/types/ResponsePromise.ts`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "source/types/ResponsePromise.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "source/types/ResponsePromise.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`ResponsePromise` is defined in `source/types/ResponsePromise.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "source/types/ResponsePromise.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/sindresorhus/ky/pull/854",
+  "base_sha": "bbc98fc6970ce52e9a88b8af31c01c15c6f363a3",
+  "head_sha": "1af0fabd89a6b308a21c600087a6c782b99fc81e",
+  "license_spdx": "MIT",
+  "repository": "sindresorhus/ky",
+  "pull_request": 854
+}

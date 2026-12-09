@@ -1,0 +1,68 @@
+{
+  "case_id": "redux-4969",
+  "case_version": "v2",
+  "fixture_repo": "redux-4969",
+  "fixture_revision": "67a2f96073a21ce0366b673ff0372daf6ee409c3",
+  "change_request": "Only warn on RTK code block type errors when the published package is used\n\nThis PR:\n\n- Adds a `typeErrors: 'error' | 'warn'` option to the `transpileCodeblocks` remark plugin. It defaults to `'error'`, and `DOCS_TYPECHECK=warn` still forces warnings.\n- Sets `typeErrors` for the RTK docs based on where the RTK types come from. It stays `'error'` when an RTK preview build has linked its own `packages/toolkit/dist`. It becomes `'warn'` when the build falls back to the published `@reduxjs/toolkit` from `node_modules`.\n- Removes `DOCS_TYPECHECK = \"warn\"` from `netlify.toml`, so code-block type errors fail the build again for the core Redux docs.\n- Bumps the website's `@reduxjs/toolkit` dependency from `^2.12.0` to `^2.15.0`.\n\nRTK master docs can use APIs that aren't released yet, so checking them against the published package can fail for reasons unrelated to the PR being built. This showed up in a React-Redux PR preview, which clones this repo and builds the combined site without building RTK: the `startReason` example in `createApi.mdx` failed against RTK 2.12. The repo-wide `DOCS_TYPECHECK=warn` setting worked around that here, but it also turned core docs errors into warnings, and other repos' builds didn't set it. RTK's own previews still check against their freshly built package and fail on errors.",
+  "candidate_plan": "Claims about the current snapshot:\n- website/docusaurus.config.ts exists in the current snapshot.\n- `libraryEditUrl` is defined in `website/docusaurus.config.ts`.\n- website/plugins/remark-typescript-tools/transpileCodeblocks/plugin.ts exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "website/docusaurus.config.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "website/docusaurus.config.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`libraryEditUrl` is defined in `website/docusaurus.config.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "website/docusaurus.config.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "website/plugins/remark-typescript-tools/transpileCodeblocks/plugin.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "website/plugins/remark-typescript-tools/transpileCodeblocks/plugin.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/reduxjs/redux/pull/4969",
+  "base_sha": "67a2f96073a21ce0366b673ff0372daf6ee409c3",
+  "head_sha": "05bb41b55f6fdc5613b79332ba12708462c5bf56",
+  "license_spdx": "MIT",
+  "repository": "reduxjs/redux",
+  "pull_request": 4969
+}

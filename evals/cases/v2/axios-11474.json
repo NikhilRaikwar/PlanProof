@@ -1,0 +1,68 @@
+{
+  "case_id": "axios-11474",
+  "case_version": "v2",
+  "fixture_repo": "axios-11474",
+  "fixture_revision": "9e0bac894bc1c34d860ccee13affc9f2df13c91c",
+  "change_request": "fix(core): read interceptor options from the options object only (v0.x)\n\n### Summary\n\n`InterceptorManager.use(fulfilled, rejected, options)` read `options.synchronous` and `options.runWhen` with plain property access. When an interceptor is registered with an options object that does not set those keys (for example `{}` or `{ synchronous: true }`), the reads fall through to `Object.prototype`:\n\n- An inherited `synchronous = true` makes an asynchronous request interceptor run on the synchronous path, so the request is dispatched with a pending promise instead of a config and fails.\n- An inherited `runWhen` function that returns `false` skips the interceptor, so headers or checks it adds are silently left out.\n\n### Changes\n\n- `lib/core/InterceptorManager.js`: `synchronous` and `runWhen` are only taken from the options object when they are its own properties; otherwise the existing defaults (`false` and `null`) apply. Registering interceptors without options, or with explicit values, behaves exactly as before.\n- `test/unit/core/prototypePollution.js`: tests that inherited `synchronous` / `runWhen` values are not picked up at registration, that an asynchronous interceptor still runs and a `{ synchronous: true }` interceptor is not skipped with those values present, and that explicit `synchronous` and `runWhen` options keep working.\n\n### Related issue\n\nN/A\n\n### Testing\n\n- `mocha --exit --timeout 30000 'test/unit/**/*.js'` on Node 24.21.0: 496 passing. On Node 12.22.12: 461 passing.\n- The three new pollution tests fail on unmodified `v0.x` and pass here.\n- Karma specs in headless Chromium 156: 376 of 376 passing (covers the existing `interceptors.spec.js` cases with explicit options).\n- `eslint lib/**/*.js`: clean.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\n<!-- This is an auto-generated description by cubic. -->\n---\n## Summary by cubic\n## Description\n\nFixes a prototype pollution gap in `InterceptorManager.use()` where `options.synchronous` and `options.runWhen` were read through the prototype chain. An options object like `{}` or `{ synchronous: true }` that omitted a key could inherit it from `Object.prototype`: an inherited `synchronous = true` made an async request interceptor run on the synchronous path and fail dispatch, while an inherited `runWhen` returning `false` silently skipped interceptors.\n\n- Summary of changes: both options are now only read when they are own properties of the options object, falling back to the existing defaults (`false` and `null`) otherwise.\n- Reasoning: no API change; interceptors registered without options or with explicit values behave exactly as before.\n- Additional context: this is the v0.x backport of the fix. A new commit also stabilizes the trailing-dot linear-time scaling check in `test/unit/helpers/shouldBypassProxy.js` so it is not flaky on shared CI runners.\n\n## Docs\n\nNo documentation changes required - the public API is unchanged.\n\n## Testing\n\nAdded four tests in `test/unit/core/prototypePollution.js` covering inherited values not being picked up, async interceptors still running, interceptors not being skipped, and explicit `synchronous`/`runWhen` options still working. Reworked the `shouldBypassProxy.js` scaling test to time small and large inputs alternately, keep the best of 7 runs for each, and raise the growth bound to 40x; the old quadratic `/\\.+$/` still measures ~95x and fails. The full suite passes on Node 24, Node 12, and headless Chromium.\n\n## Semantic version impact\n\nPatch release - fully backward compatible, only affects behavior when `Object.prototype` is polluted.\n\n<sup>Written for commit a5b8f6781db90ab399e245b1748959bd96c4ae1d. Summary will update on new commits.</sup>\n\n<a href=\"https://cubic.dev/pr/axios/axios/pull/11474?utm_source=github\" target=\"_blank\" rel=\"noopener noreferrer\" data-no-image-dialog=\"true\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://www.cubic.dev/buttons/review-in-cubic-dark.svg\"><source media=\"(prefe",
+  "candidate_plan": "Claims about the current snapshot:\n- lib/core/InterceptorManager.js exists in the current snapshot.\n- `InterceptorManager` is defined in `lib/core/InterceptorManager.js`.\n- test/unit/helpers/shouldBypassProxy.js exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "lib/core/InterceptorManager.js exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "lib/core/InterceptorManager.js"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`InterceptorManager` is defined in `lib/core/InterceptorManager.js`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "lib/core/InterceptorManager.js"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "test/unit/helpers/shouldBypassProxy.js exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "test/unit/helpers/shouldBypassProxy.js"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "javascript",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/axios/axios/pull/11474",
+  "base_sha": "9e0bac894bc1c34d860ccee13affc9f2df13c91c",
+  "head_sha": "a5b8f6781db90ab399e245b1748959bd96c4ae1d",
+  "license_spdx": "MIT",
+  "repository": "axios/axios",
+  "pull_request": 11474
+}

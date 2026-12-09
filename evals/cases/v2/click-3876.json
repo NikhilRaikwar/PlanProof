@@ -1,0 +1,68 @@
+{
+  "case_id": "click-3876",
+  "case_version": "v2",
+  "fixture_repo": "click-3876",
+  "fixture_revision": "6aabf099bfdd4c1e75fe8d0e0d4241372b988ab1",
+  "change_request": "Merge stable into main\n\n<!--\nBefore opening a PR, open a ticket describing the issue or feature the\nPR will address. An issue is not required for fixing typos in\ndocumentation, or other simple non-code changes.\n\nReplace this comment with a description of the change. Describe how it\naddresses the linked ticket.\n-->\n\n<!--\nLink to relevant issues or previous PRs, one per line. Use \"fixes\" to\nautomatically close an issue.\n\nfixes #<issue number>\n-->\n\n<!--\nEnsure each step in CONTRIBUTING.rst is complete, especially the following:\n\n- Add tests that demonstrate the correct behavior of the change. Tests\n  should fail without the change.\n- Add or update relevant docs, in the docs folder and in code.\n- Add an entry in CHANGES.rst summarizing the change and linking to the issue.\n- Add `.. versionchanged::` entries in any relevant code docs.\n-->",
+  "candidate_plan": "Claims about the current snapshot:\n- tests/test_info_dict.py exists in the current snapshot.\n- `test_argument_to_info_dict_nargs` is defined in `tests/test_info_dict.py`.\n- `test_param_to_info_dict_deprecated_help` is defined in `tests/test_info_dict.py`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "tests/test_info_dict.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_info_dict.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`test_argument_to_info_dict_nargs` is defined in `tests/test_info_dict.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_info_dict.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "`test_param_to_info_dict_deprecated_help` is defined in `tests/test_info_dict.py`.",
+      "accepted_statuses": [
+        "DISPROVED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_info_dict.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_absent"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/pallets/click/pull/3876",
+  "base_sha": "6aabf099bfdd4c1e75fe8d0e0d4241372b988ab1",
+  "head_sha": "bb695aaecdef95832d167fc1d508921745aa824e",
+  "license_spdx": "BSD-3-Clause",
+  "repository": "pallets/click",
+  "pull_request": 3876
+}

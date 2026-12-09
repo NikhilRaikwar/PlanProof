@@ -1,0 +1,68 @@
+{
+  "case_id": "vitest-12225",
+  "case_version": "v2",
+  "fixture_repo": "vitest-12225",
+  "fixture_revision": "a176097d0b7119f78aa8d9a3013049e63b097f60",
+  "change_request": "chore(deps): update dependency jsdom to v31\n\nThis PR contains the following updates:\n\n| Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) |\n|---|---|---|---|\n| [jsdom](https://redirect.github.com/jsdom/jsdom) | [`^30.1.3` → `^31.0.1`](https://renovatebot.com/diffs/npm/jsdom/30.1.3/31.0.1) | ![age](https://developer.mend.io/api/mc/badges/age/npm/jsdom/31.0.1?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/jsdom/30.1.3/31.0.1?slim=true) |\n\n---\n\n### Release Notes\n\n<details>\n<summary>jsdom/jsdom (jsdom)</summary>\n\n### [`v31.0.1`](https://redirect.github.com/jsdom/jsdom/releases/tag/v31.0.1)\n\n[Compare Source](https://redirect.github.com/jsdom/jsdom/compare/v31.0.0...v31.0.1)\n\n- Improved performance of computed style reads, selector matching, CSS variable substitution, CSS shorthand updates, and focus handling on pages with many style rules. ([@&#8203;scttcper](https://redirect.github.com/scttcper))\n- Improved performance when building detached DOM trees and reading `node.isConnected`. ([@&#8203;scttcper](https://redirect.github.com/scttcper))\n- Fixed `element.tabIndex` handling of invalid and out-of-range `tabindex=\"\"` values to use the element's default instead of returning zero or wrapping. Values with trailing non-digits now use their leading integer, so `tabindex=\"1e2\"` yields `1` instead of `100`. ([@&#8203;rome-xi](https://redirect.github.com/rome-xi))\n- Fixed CSS `ident()` results containing spaces or leading digits losing their required escaping during serialization and variable substitution. ([@&#8203;scttcper](https://redirect.github.com/scttcper))\n- Fixed 'max-lines' values combining an integer and `auto` to serialize with the integer first, such as `3 auto`.\n\n### [`v31.0.0`](https://redirect.github.com/jsdom/jsdom/releases/tag/v31.0.0)\n\n[Compare Source](https://redirect.github.com/jsdom/jsdom/compare/v30.1.3...v31.0.0)\n\n#### Breaking changes\n\n- Changed the optional canvas and image decoding backend from `canvas` to `@napi-rs/canvas`. Install `@napi-rs/canvas` v1.0.13 or later in the v1.x series alongside jsdom; installing `canvas` alone no longer enables this support. The new backend provides prebuilt Skia binaries on supported platforms, and rendering and encoded image bytes can differ. Projects using native canvas objects or custom font registration should follow the [canvas migration guidance](https://redirect.github.com/jsdom/jsdom/blob/v31.0.0/README.md#canvas-support). Added WebP serialization through `canvas.toDataURL()` and `canvas.toBlob()`. Fixed image loading to wait for decoding before firing `load`, discard obsolete source requests, avoid refetching when dimensions change, and prevent failed images from drawing stale contents. Fixed canvas context and serialization behavior, including unsupported context types, read-only `ctx.canvas`, image-drawing exceptions, MIME type and quality normalization, and asynchronous `null` results from `canvas.toBlob()` for empty canvases or encoding failures. ([@&#8203;Brooooooklyn](https://redirect.github.com/Brooooooklyn))\n- Changed CSS parsing, selector matching, and computed styles to use a new integrated implementation, with substantially expanded support and faster selector queries and repeated style reads. This includes cascade layers, nesting, `@scope`, custom-property substitution and registration through `@property` and `CSS.registerProperty()`, typed `attr()`, conditional `if()`, shadow-tree styling with `:host`, `::slotted()`, and `::part()`, pseudo-element computed styles, and constructable stylesheets with `document.adoptedStyleSheets` and `shadowRoot.adoptedStyleSheets`. Fixed numerous cascade, shorthand, serialization, and default-style issues; computed declarations now stay live across DOM and stylesheet changes. CSS serialization and computed values can differ from previous releases.\n- Changed HTML and XML parsing to pause at blocking scrip",
+  "candidate_plan": "Claims about the current snapshot:\n- test/e2e/fixtures/css/test/default-css.spec.ts exists in the current snapshot.\n- test/e2e/fixtures/css/test/non-scope-module.spec.ts exists in the current snapshot.\n- test/e2e/fixtures/css/test/process-css.spec.ts exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "test/e2e/fixtures/css/test/default-css.spec.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "test/e2e/fixtures/css/test/default-css.spec.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "test/e2e/fixtures/css/test/non-scope-module.spec.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "test/e2e/fixtures/css/test/non-scope-module.spec.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "test/e2e/fixtures/css/test/process-css.spec.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "test/e2e/fixtures/css/test/process-css.spec.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/vitest-dev/vitest/pull/12225",
+  "base_sha": "a176097d0b7119f78aa8d9a3013049e63b097f60",
+  "head_sha": "bffc26352b28a3e8de3e24734680fd10bb80f8f8",
+  "license_spdx": "MIT",
+  "repository": "vitest-dev/vitest",
+  "pull_request": 12225
+}

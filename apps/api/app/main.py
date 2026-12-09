@@ -23,7 +23,7 @@ from app.api import (
 )
 from app.core.config import Settings, get_settings
 from app.db.mongo import MongoManager
-from app.observability import configure_observability
+from app.observability import configure_logging, configure_observability
 
 logger = logging.getLogger("planproof")
 
@@ -56,6 +56,7 @@ class InMemoryRateLimiter:
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     runtime_settings = settings or get_settings()
+    configure_logging(runtime_settings)
     mongo = MongoManager(runtime_settings)
     rate_limiter = InMemoryRateLimiter()
 

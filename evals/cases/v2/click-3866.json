@@ -1,0 +1,68 @@
+{
+  "case_id": "click-3866",
+  "case_version": "v2",
+  "fixture_repo": "click-3866",
+  "fixture_revision": "3cbaa76b6014be7427d1ab06b4af40f01e7c278e",
+  "change_request": "Deprecate parameter names that are: not a Python identifier, or a Python Keyword, or not lower-cased\n\nThis PR prepares the ground for #3827, which is going to refuse parameter names that are not valid Python identifiers.\n\nThis add `DeprecationWarning` that detect when `Parameter`, `Argument` or `Option` gets a `name` that will be not allowed in the future 9.0.0 release:\n- a parameter that is not a Python identifier (check against `str.identifier`)\n- a parameter that is a Python keyword (check against `keyword.iskeyword`)\n- an option name that is nor lower-cased\n\nThis PR also copy the majority of tests that were originally proposed in #3827, so the behavior of the `name` is locked down and frozen. This will prevent tweaking or introducing regressions during the full 8.x cycle.\n\nThis PR also inaugurate the 8.6.0 release on `main`.\n\n### Historical details\n\nOf course, I fucked-up the same way I fucked-up 2 months ago with https://github.com/pallets/click/pull/3701 , when juggling between `main` and `stable` branches made me push to `stable`. 😫\n\nSo:\n- I pushed by mistake https://github.com/pallets/click/commit/e2bddbc801dabc4efc3c3c1e32b53b3f938d3efc\n- I reverted my mistake on `stable` with https://github.com/pallets/click/commit/d036881798e34289a49b18a5c550c7cf687e5a7a\n- And this PR is what it should have been all along\n\nAnyway, this was resolved by resyncing both branches with https://github.com/pallets/click/pull/3876 .",
+  "candidate_plan": "Claims about the current snapshot:\n- tests/test_deprecations.py exists in the current snapshot.\n- `test_attr_deprecated` is defined in `tests/test_deprecations.py`.\n- `test_unusable_name_deprecated` is defined in `tests/test_deprecations.py`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "tests/test_deprecations.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_deprecations.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`test_attr_deprecated` is defined in `tests/test_deprecations.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_deprecations.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "`test_unusable_name_deprecated` is defined in `tests/test_deprecations.py`.",
+      "accepted_statuses": [
+        "DISPROVED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_deprecations.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_absent"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/pallets/click/pull/3866",
+  "base_sha": "3cbaa76b6014be7427d1ab06b4af40f01e7c278e",
+  "head_sha": "b90faad1788bc030bb3320938f07c9189f42d7d0",
+  "license_spdx": "BSD-3-Clause",
+  "repository": "pallets/click",
+  "pull_request": 3866
+}

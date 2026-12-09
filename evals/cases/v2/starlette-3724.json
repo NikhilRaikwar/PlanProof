@@ -1,0 +1,57 @@
+{
+  "case_id": "starlette-3724",
+  "case_version": "v2",
+  "fixture_repo": "starlette-3724",
+  "fixture_revision": "d7731e02c1eb2aaf40870d7cbec6b433330fc411",
+  "change_request": "Build URL-encoded form fields in parser callbacks\n\n`FormParser` queued every parser callback as a `(FormMessage, bytes)` tuple and replayed the queue after each chunk to build fields. The callbacks now append to the current field and add it to the form directly, so the queue and the `on_end` callback are gone. `FormMessage` is no longer used and is marked with `@deprecated`.\n\nField slices are no longer held in a queue until the chunk is processed. Locally, with `tracemalloc`, peak memory for 1000 small fields drops from 402 KiB to 154 KiB and parsing is about 20% faster. Large single fields are unchanged, since their peak comes from decoding the value.\n\nIt also lets [#3599](https://github.com/Kludex/starlette/pull/3599) finalize the parser after the stream ends without holding every message until then, which is the memory regression CodSpeed reported there.\n\n## AI Disclaimer\n\nThis PR was developed with the assistance of either Claude or Codex. I've reviewed and verified the changes.\n\n\n<!-- This is an auto-generated description by cubic. -->\n<a href=\"https://cubic.dev/pr/Kludex/starlette/pull/3724?utm_source=github\" target=\"_blank\" rel=\"noopener noreferrer\" data-no-image-dialog=\"true\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://www.cubic.dev/buttons/review-in-cubic-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://www.cubic.dev/buttons/review-in-cubic-light.svg\"><img alt=\"View guided diff\" src=\"https://www.cubic.dev/buttons/review-in-cubic-light.svg\"></picture></a>\n<!-- End of auto-generated description by cubic. -->",
+  "candidate_plan": "Claims about the current snapshot:\n- starlette/formparsers.py exists in the current snapshot.\n- `FormMessage` is defined in `starlette/formparsers.py`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "starlette/formparsers.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "starlette/formparsers.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`FormMessage` is defined in `starlette/formparsers.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "starlette/formparsers.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/Kludex/starlette/pull/3724",
+  "base_sha": "d7731e02c1eb2aaf40870d7cbec6b433330fc411",
+  "head_sha": "a7e8ec385e134bb1bfd53b02eb78ccb38b415c8c",
+  "license_spdx": "BSD-3-Clause",
+  "repository": "encode/starlette",
+  "pull_request": 3724
+}

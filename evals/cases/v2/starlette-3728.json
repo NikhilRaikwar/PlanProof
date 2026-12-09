@@ -1,0 +1,46 @@
+{
+  "case_id": "starlette-3728",
+  "case_version": "v2",
+  "fixture_repo": "starlette-3728",
+  "fixture_revision": "a85a5c36d7797f8a0816cc8a4de87a28938891e3",
+  "change_request": "Version 1.10.0\n\nBump the version to 1.10.0 and add its release notes.\n\n## AI Disclaimer\n\nThis PR was developed with the assistance of either Claude or Codex. I've reviewed and verified the changes.",
+  "candidate_plan": "Claims about the current snapshot:\n- starlette/__init__.py exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "starlette/__init__.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "starlette/__init__.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/Kludex/starlette/pull/3728",
+  "base_sha": "a85a5c36d7797f8a0816cc8a4de87a28938891e3",
+  "head_sha": "f2e3e252e6e9e58e49064f4bef0c3aa7f11cf28a",
+  "license_spdx": "BSD-3-Clause",
+  "repository": "encode/starlette",
+  "pull_request": 3728
+}

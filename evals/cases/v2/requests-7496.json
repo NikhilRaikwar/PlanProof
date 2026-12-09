@@ -1,0 +1,68 @@
+{
+  "case_id": "requests-7496",
+  "case_version": "v2",
+  "fixture_repo": "requests-7496",
+  "fixture_revision": "3be097d450ee4ca8a2f9c1a3a58eb61ed19936b0",
+  "change_request": "Improve static typing of 3rd party imports\n\nThis adds `chardet`, `cryptography`, and `PyOpenSSL` to the `typecheck` dependency group. This way, Pyright is able to resolve these imports, removing the need for a bunch of `# type: ignore` comments. \n\nI verified that mypy (2.1.0) doesn't report any new errors.\n\nAnd in case anyone is wondering: I didn't use any AI for this (I'm pretty sure I'm a human).",
+  "candidate_plan": "Claims about the current snapshot:\n- src/requests/__init__.py exists in the current snapshot.\n- `check_compatibility` is defined in `src/requests/__init__.py`.\n- src/requests/compat.py exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "src/requests/__init__.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "src/requests/__init__.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`check_compatibility` is defined in `src/requests/__init__.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "src/requests/__init__.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "src/requests/compat.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "src/requests/compat.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/psf/requests/pull/7496",
+  "base_sha": "3be097d450ee4ca8a2f9c1a3a58eb61ed19936b0",
+  "head_sha": "51599157d669a044272a96d547b4065103e1e5f3",
+  "license_spdx": "Apache-2.0",
+  "repository": "psf/requests",
+  "pull_request": 7496
+}

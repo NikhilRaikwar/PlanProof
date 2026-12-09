@@ -1,0 +1,68 @@
+{
+  "case_id": "starlette-3718",
+  "case_version": "v2",
+  "fixture_repo": "starlette-3718",
+  "fixture_revision": "61123a5c76ebb9d5786758008945c4fbbb380bf6",
+  "change_request": "Strip `root_path` from `PATH_INFO` only at a segment boundary in `WSGIMiddleware`\n\n`build_environ` stripped `root_path` with a plain `startswith`, so `/application` under `/app` became `/lication`. It now only strips at a path segment boundary, and keeps stripping a `root_path` that ends with `/`.\n\nCloses #3689\n\n## AI Disclaimer\n\nThis PR was developed with the assistance of either Claude or Codex. I've reviewed and verified the changes.",
+  "candidate_plan": "Claims about the current snapshot:\n- starlette/middleware/wsgi.py exists in the current snapshot.\n- `build_environ` is defined in `starlette/middleware/wsgi.py`.\n- tests/middleware/test_wsgi.py exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "starlette/middleware/wsgi.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "starlette/middleware/wsgi.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`build_environ` is defined in `starlette/middleware/wsgi.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "starlette/middleware/wsgi.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "tests/middleware/test_wsgi.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/middleware/test_wsgi.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/Kludex/starlette/pull/3718",
+  "base_sha": "61123a5c76ebb9d5786758008945c4fbbb380bf6",
+  "head_sha": "91f8b769dc8b2edb4c53fbd6b97548c656a8e01d",
+  "license_spdx": "BSD-3-Clause",
+  "repository": "encode/starlette",
+  "pull_request": 3718
+}

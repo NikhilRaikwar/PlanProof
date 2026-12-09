@@ -23,6 +23,10 @@ class Settings(BaseSettings):
     planproof_execution_mode: str = Field(default="cloud_tasks", pattern="^(inline|cloud_tasks)$")
     planproof_demo_mode: bool = False
     planproof_model_cache: bool = True
+    planproof_log_format: str = Field(default="text", pattern="^(text|json)$")
+    # Empty keeps the historical order and appends OpenAI and Anthropic when those keys exist.
+    # Example swap: PLANPROOF_PROVIDER_CHAIN=anthropic,openai
+    planproof_provider_chain: str = ""
     planproof_model_timeout_seconds: float = Field(default=20, ge=2, le=60)
     planproof_api_url: AnyHttpUrl = "http://localhost:8000"
     planproof_web_origins: str = "http://localhost:3000"
@@ -91,6 +95,12 @@ class Settings(BaseSettings):
     aimlapi_api_key: SecretStr | None = None
     aimlapi_base_url: AnyHttpUrl = "https://api.aimlapi.com/v1"
     aimlapi_fallback_model: str = Field(default="gpt-4o-mini")
+    openai_api_key: SecretStr | None = None
+    openai_base_url: AnyHttpUrl = "https://api.openai.com/v1"
+    openai_model: str = "gpt-4o-mini"
+    anthropic_api_key: SecretStr | None = None
+    anthropic_base_url: AnyHttpUrl = "https://api.anthropic.com"
+    anthropic_model: str = "claude-sonnet-4-5"
 
     otel_exporter_otlp_endpoint: AnyHttpUrl | None = None
     otel_service_name: str = "planproof-api"
@@ -201,6 +211,10 @@ class Settings(BaseSettings):
             names.append("openrouter")
         if self.aimlapi_api_key:
             names.append("aimlapi")
+        if self.openai_api_key:
+            names.append("openai")
+        if self.anthropic_api_key:
+            names.append("anthropic")
         return names
 
 

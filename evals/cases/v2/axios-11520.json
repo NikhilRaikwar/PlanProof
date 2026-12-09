@@ -1,0 +1,46 @@
+{
+  "case_id": "axios-11520",
+  "case_version": "v2",
+  "fixture_repo": "axios-11520",
+  "fixture_revision": "7c281d8f7a054a5a1527a50cbe444e217599274a",
+  "change_request": "chore(release): prepare release 1.22.0\n\nThis PR prepares the release 1.22.0.\n\n<!-- This is an auto-generated description by cubic. -->\n---\n## Summary by cubic\n## Description\n\nPrepares the 1.22.0 release by bumping the version from `1.21.1` to `1.22.0` across `lib/env/data.js`, `package.json`, and `package-lock.json`. No functional code changes are introduced.\n\n## Docs\n\nNo documentation changes needed for this version bump.\n\n## Testing\n\nNo tests were added or modified. Since only version strings changed, no additional tests are required.\n\n## Semantic version impact\n\nThe package version increments from `1.21.1` to `1.22.0`, marking a minor release. This PR itself only updates the version metadata; the minor bump reflects changes already merged in prior PRs for this release.\n\n<sup>Written for commit 900420028bfc5ee139f53e090e20d67eee94b37b. Summary will update on new commits.</sup>\n\n<a href=\"https://cubic.dev/pr/axios/axios/pull/11520?utm_source=github\" target=\"_blank\" rel=\"noopener noreferrer\" data-no-image-dialog=\"true\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://www.cubic.dev/buttons/review-in-cubic-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://www.cubic.dev/buttons/review-in-cubic-light.svg\"><img alt=\"View guided diff\" src=\"https://www.cubic.dev/buttons/review-in-cubic-light.svg\"></picture></a> <a href=\"https://www.cubic.dev/action/auto-fix/pr/axios/axios/11520?returnTo=https%3A%2F%2Fgithub.com%2Faxios%2Faxios%2Fpull%2F11520&source=description\" target=\"_blank\" rel=\"noopener noreferrer\" data-no-image-dialog=\"true\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://www.cubic.dev/buttons/turn-on-auto-fix-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://www.cubic.dev/buttons/turn-on-auto-fix-light.svg\"><img alt=\"Turn on auto-fix\" src=\"https://www.cubic.dev/buttons/turn-on-auto-fix-light.svg\"></picture></a>\n\n<!-- End of auto-generated description by cubic. -->",
+  "candidate_plan": "Claims about the current snapshot:\n- lib/env/data.js exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "lib/env/data.js exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "lib/env/data.js"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "javascript",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/axios/axios/pull/11520",
+  "base_sha": "7c281d8f7a054a5a1527a50cbe444e217599274a",
+  "head_sha": "900420028bfc5ee139f53e090e20d67eee94b37b",
+  "license_spdx": "MIT",
+  "repository": "axios/axios",
+  "pull_request": 11520
+}

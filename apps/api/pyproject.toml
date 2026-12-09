@@ -20,6 +20,9 @@ dependencies = [
   "opentelemetry-sdk>=1.30,<2.0",
   "opentelemetry-exporter-otlp-proto-http>=1.30,<2.0",
   "opentelemetry-instrumentation-fastapi>=0.51b0,<1.0",
+  "tree-sitter>=0.24,<0.26",
+  "tree-sitter-javascript>=0.23,<0.26",
+  "tree-sitter-typescript>=0.23,<0.26",
 ]
 
 [dependency-groups]

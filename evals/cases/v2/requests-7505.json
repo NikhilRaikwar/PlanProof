@@ -1,0 +1,68 @@
+{
+  "case_id": "requests-7505",
+  "case_version": "v2",
+  "fixture_repo": "requests-7505",
+  "fixture_revision": "6f205ff422bccd5e4c4fc0b64c5f3e7df5181db6",
+  "change_request": "Add hasattr checks for remaining protocol isinstance checks\n\nThis PR is a successor to #7502. The proxied-read case appears in the standard library which points to it being a pretty well established pattern. A quick search shows there are two other places this was missed in.\n\nRather than put `or hasattr(data, \"read\")` everywhere we use want to use `SupportsRead`, this combines it into a single check that scopes typing correctly for proxy objects. That should hopefully avoid missing it for future checks as well.",
+  "candidate_plan": "Claims about the current snapshot:\n- src/requests/_types.py exists in the current snapshot.\n- `is_prepared` is defined in `src/requests/_types.py`.\n- `has_read` is defined in `src/requests/_types.py`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "src/requests/_types.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "src/requests/_types.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`is_prepared` is defined in `src/requests/_types.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "src/requests/_types.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "`has_read` is defined in `src/requests/_types.py`.",
+      "accepted_statuses": [
+        "DISPROVED"
+      ],
+      "required_evidence_paths": [
+        "src/requests/_types.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_absent"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/psf/requests/pull/7505",
+  "base_sha": "6f205ff422bccd5e4c4fc0b64c5f3e7df5181db6",
+  "head_sha": "8561a353cfa7bb44f90d30f5cbb3e596611f7ff1",
+  "license_spdx": "Apache-2.0",
+  "repository": "psf/requests",
+  "pull_request": 7505
+}

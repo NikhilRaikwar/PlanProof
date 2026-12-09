@@ -1,0 +1,68 @@
+{
+  "case_id": "rich-4077",
+  "case_version": "v2",
+  "fixture_repo": "rich-4077",
+  "fixture_revision": "58ac15120fe254886c10d6253667733c83604cb4",
+  "change_request": "proxy isatty\n\nFixes https://github.com/Textualize/rich/issues/4041",
+  "candidate_plan": "Claims about the current snapshot:\n- rich/file_proxy.py exists in the current snapshot.\n- `FileProxy` is defined in `rich/file_proxy.py`.\n- `isatty` is defined in `rich/file_proxy.py`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "rich/file_proxy.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "rich/file_proxy.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`FileProxy` is defined in `rich/file_proxy.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "rich/file_proxy.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "`isatty` is defined in `rich/file_proxy.py`.",
+      "accepted_statuses": [
+        "DISPROVED"
+      ],
+      "required_evidence_paths": [
+        "rich/file_proxy.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_absent"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/Textualize/rich/pull/4077",
+  "base_sha": "58ac15120fe254886c10d6253667733c83604cb4",
+  "head_sha": "494b795031782c694297d2db78bd04fb8c82f590",
+  "license_spdx": "MIT",
+  "repository": "Textualize/rich",
+  "pull_request": 4077
+}

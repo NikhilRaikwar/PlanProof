@@ -1,0 +1,57 @@
+{
+  "case_id": "rich-4007",
+  "case_version": "v2",
+  "fixture_repo": "rich-4007",
+  "fixture_revision": "7338cb9dafd0d0e916585f191ae505b3e602bb51",
+  "change_request": "Add regression tests for VS16 after zero-width chars in split_graphemes\n\n## Type of changes\n\n- [ ] Bug fix\n- [ ] New feature\n- [ ] Documentation / docstrings\n- [x] Tests\n- [ ] Other\n\n## AI?\n\n- [x] AI was used to generate this PR\n\nAI generated PRs may be accepted, but only if @willmcgugan has responded on an issue or discussion.\n\n## Checklist\n\n- [ ] I've run the latest [black](https://github.com/psf/black) with default args on new code.\n- [ ] I've updated CHANGELOG.md and CONTRIBUTORS.md where appropriate (see note about typos above).\n- [x] I've added tests for new code.\n- [ ] I accept that @willmcgugan may be pedantic in the code review.\n\n## Description\n\nAddresses missing regression coverage for #4006's infinite loop fix in `split_graphemes`. When VS16 (`\\ufe0f`) follows a zero-width character that never sets `last_measured_character` (e.g. escape `\\x1b` or ZWJ `\\u200d`), the old code would skip the `elif last_measured_character:` branch entirely, leaving `index` unadvanced and causing an infinite loop. The fix (merging the `else` branch) was already in place; this PR adds the tests to lock it in.\n\n**New parametrized cases in `test_split_graphemes`:**\n\n- `\"\\x1b\\ufe0f\"` — VS16 after escape → `[(0, 2, 0)]`, width `0`\n- `\"\\u200d\\ufe0f\"` — VS16 after ZWJ → `[(0, 2, 0)]`, width `0`\n\nPart of #4006.\n\n<!-- START COPILOT CODING AGENT TIPS -->\n---\n\n✨ Let Copilot coding agent [set things up for you](https://github.com/Textualize/rich/issues/new?title=✨+Set+up+Copilot+instructions&body=Configure%20instructions%20for%20this%20repository%20as%20documented%20in%20%5BBest%20practices%20for%20Copilot%20coding%20agent%20in%20your%20repository%5D%28https://gh.io/copilot-coding-agent-tips%29%2E%0A%0A%3COnboard%20this%20repo%3E&assignees=copilot) — coding agent works faster and does higher quality work when set up for your repo.",
+  "candidate_plan": "Claims about the current snapshot:\n- tests/test_cells.py exists in the current snapshot.\n- `test_cell_len_long_string` is defined in `tests/test_cells.py`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "tests/test_cells.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_cells.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`test_cell_len_long_string` is defined in `tests/test_cells.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_cells.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/Textualize/rich/pull/4007",
+  "base_sha": "7338cb9dafd0d0e916585f191ae505b3e602bb51",
+  "head_sha": "f07a3fc5f5f4d5bfc0152cca4b103369934cd8b6",
+  "license_spdx": "MIT",
+  "repository": "Textualize/rich",
+  "pull_request": 4007
+}

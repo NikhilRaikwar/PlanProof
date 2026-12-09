@@ -1,0 +1,46 @@
+{
+  "case_id": "fastapi-16862",
+  "case_version": "v2",
+  "fixture_repo": "fastapi-16862",
+  "fixture_revision": "c4e93cbd2e332ae6f02f7aee08e2e5ed58bdeab1",
+  "change_request": "🔖 Release version 0.165.1\n\n🔖 Release version 0.165.1\n\n## AI Disclaimer\n\nMade with the help of AI, using Codex with `gpt-6.2-astra`, manually reviewed.",
+  "candidate_plan": "Claims about the current snapshot:\n- fastapi/__init__.py exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "fastapi/__init__.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "fastapi/__init__.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/fastapi/fastapi/pull/16862",
+  "base_sha": "c4e93cbd2e332ae6f02f7aee08e2e5ed58bdeab1",
+  "head_sha": "e246f405898d9d0ffa3b61368a2ebc6baa369064",
+  "license_spdx": "MIT",
+  "repository": "fastapi/fastapi",
+  "pull_request": 16862
+}

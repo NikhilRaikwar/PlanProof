@@ -1,0 +1,68 @@
+{
+  "case_id": "axios-11517",
+  "case_version": "v2",
+  "fixture_repo": "axios-11517",
+  "fixture_revision": "a1383048173f3f790a3ec5d35dccad653b241bd4",
+  "change_request": "fix: port recent v0.x fixes to v1.x\n\n## Summary\n\nPorts five fixes recently merged to v0.x over to v1.x. Each one is its own commit with its tests ported to vitest.\n\n## Linked issue\n\nPorts of #11474, #11476, #11472, #11475 and #11473 from v0.x.\n\n## Changes\n\n- `fix(core): read interceptor options from the options object only` (#11474)\n- `fix(core): keep requests on the base path when baseURL is only slashes` (#11476)\n- `fix(http): ignore inherited proxy environment variables` (#11472). The proxy lookup moves from `proxy-from-env` 2.1.0 into `lib/helpers/proxyFromEnv.js` (MIT notice kept) with the same precedence as v1.x today, so `proxy-from-env` is dropped from `dependencies` and from the rollup external special case.\n- `fix(http): connect to the normalized socket path that was allow-listed` (#11475)\n- `fix(http): pass explicit redirect options to follow-redirects` (#11473)\n- `fix: follow up on review of the v0.x ports`: interceptor options set on a class or template object are read again (v1.x's `hasOwnInPrototypeChain` rather than an own-property check), a custom `transport` gets the same explicit redirect options on the first request, each proxy variable is read once, and new tests cover the redirect `query` option and the default port in `no_proxy`. `SECURITY.md` and `THREATMODEL.md` no longer list `proxy-from-env`.\n\n## Validation\n\n- `npm ci --ignore-scripts`\n- `npm run lint`: passed\n- `npm run build`: passed\n- `npm run test:vitest:unit`: 1858 passed, 1 skipped (after the follow-up commit)\n- `npm run test:vitest:browser:headless` on Chromium and WebKit: passed before the follow-up commit, which changes no browser-specific code. Firefox does not launch on my machine (Playwright profile error), so it relies on CI.\n- Before the follow-up commit, packed tarball (`npm pack`) installed into the module and smoke suites: ESM smoke and ESM module passed; CJS smoke passed on Node 26, 18 and 16; CJS module passed on Node 18 and 16 (its mocha does not start on Node 26, unrelated).\n- Node 12 and 14 have no darwin-arm64 builds, so those rely on CI.\n\n## Compatibility and documentation\n\nPatch. No public API or type changes. Entries added to `PRE_RELEASE_CHANGELOG.md`, and the `allowedSocketPaths` docs wording and the docs-site update for the `proxy-from-env` removal are recorded in `PRE_RELEASE_DOCS.md`.\n\n#### Checklist\n\n- [x] Scope, target branch, and linked issue/rationale checked\n- [x] `PRE_RELEASE_CHANGELOG.md` entry added or updated (or AGENTS.md's automated release-preparation exception explained)\n- [x] Regression tests and relevant negative/platform cases covered (or N/A with reason)\n- [x] Applicable local checks completed, with actual commands and results recorded above\n- [x] Deferred release docs and ESM/CJS types/tests updated where needed (or N/A with reason)\n- [x] Semver impact stated and intentional breaking changes explained\n- [x] Final diff reviewed for security, unrelated changes, generated artifacts, and test/debug leftovers\n- [ ] Latest GitHub Actions status recorded separately from review/security bot results",
+  "candidate_plan": "Claims about the current snapshot:\n- lib/core/InterceptorManager.js exists in the current snapshot.\n- `countHandlers` is defined in `lib/core/InterceptorManager.js`.\n- lib/helpers/combineURLs.js exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "lib/core/InterceptorManager.js exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "lib/core/InterceptorManager.js"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`countHandlers` is defined in `lib/core/InterceptorManager.js`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "lib/core/InterceptorManager.js"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "lib/helpers/combineURLs.js exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "lib/helpers/combineURLs.js"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "javascript",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/axios/axios/pull/11517",
+  "base_sha": "a1383048173f3f790a3ec5d35dccad653b241bd4",
+  "head_sha": "663f8aa66e3e9b9a346dc553558a2f8985c31965",
+  "license_spdx": "MIT",
+  "repository": "axios/axios",
+  "pull_request": 11517
+}

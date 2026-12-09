@@ -1,0 +1,46 @@
+{
+  "case_id": "starlette-3676",
+  "case_version": "v2",
+  "fixture_repo": "starlette-3676",
+  "fixture_revision": "750dc33efe2a3076fc6a69235b02a331c467bc09",
+  "change_request": "Version 1.9.0\n\nPrepare Starlette 1.9.0 with a version bump and release notes. This is a minor release because `TestClient` now streams response bodies ([#3491](https://github.com/Kludex/starlette/pull/3491)), which changes when `client.stream()` returns and cancels the application when an unfinished response is closed.\n\nValidated with `scripts/test -q` (100% coverage, including lint and typing), `scripts/build` (`twine check` passed), and `git diff --check`. Every PR in `1.8.0..main` is either listed or is docs-only ([#3654](https://github.com/Kludex/starlette/pull/3654), [#3674](https://github.com/Kludex/starlette/pull/3674)).\n\n## AI Disclaimer\n\nThis PR was developed with the assistance of either Claude or Codex. I've reviewed and verified the changes.",
+  "candidate_plan": "Claims about the current snapshot:\n- starlette/__init__.py exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "starlette/__init__.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "starlette/__init__.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/Kludex/starlette/pull/3676",
+  "base_sha": "750dc33efe2a3076fc6a69235b02a331c467bc09",
+  "head_sha": "fa8a8701dec696a13c907ba0caacb7ee3abbc1f4",
+  "license_spdx": "BSD-3-Clause",
+  "repository": "encode/starlette",
+  "pull_request": 3676
+}

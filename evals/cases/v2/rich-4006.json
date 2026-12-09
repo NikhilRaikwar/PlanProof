@@ -1,0 +1,68 @@
+{
+  "case_id": "rich-4006",
+  "case_version": "v2",
+  "fixture_repo": "rich-4006",
+  "fixture_revision": "27701029082052c6541031b6f139097230253900",
+  "change_request": "fix for infinite loop in split_graphemes\n\nFix for https://github.com/Textualize/rich/issues/3958",
+  "candidate_plan": "Claims about the current snapshot:\n- rich/cells.py exists in the current snapshot.\n- `cached_cell_len` is defined in `rich/cells.py`.\n- tests/test_cells.py exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "rich/cells.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "rich/cells.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`cached_cell_len` is defined in `rich/cells.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "rich/cells.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "tests/test_cells.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_cells.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/Textualize/rich/pull/4006",
+  "base_sha": "27701029082052c6541031b6f139097230253900",
+  "head_sha": "905b397deb6b5ed59dfd80fa499c90e215f309c8",
+  "license_spdx": "MIT",
+  "repository": "Textualize/rich",
+  "pull_request": 4006
+}

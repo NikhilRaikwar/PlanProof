@@ -1,0 +1,68 @@
+{
+  "case_id": "zod-6738",
+  "case_version": "v2",
+  "fixture_repo": "zod-6738",
+  "fixture_revision": "a6b6263a9e1be184acc35ac44d075234dda8c639",
+  "change_request": "fix(v4): wait on a node a concurrent async visit still holds\n\nAn async visit treated any memo entry still in flight as a back-edge. That only holds for an ancestor. A concurrent sibling took the same exit and returned no issues, so when the branch holding the entry discarded its own, nothing reported them:\n\n```ts\nconst Node = z.object({\n  id: z.number(),\n  slow: z.string().refine(async () => true),\n  kids: z.array(z.lazy(() => Node)),\n});\nconst U = z.union([z.object({ child: Node }), z.object({ child: Node, extra: z.number().optional() })]);\n\nawait U.safeParseAsync({ child: { id: \"nope\", slow: \"x\", kids: [] } });\n// success: true since 4.5.0, now fails\n```\n\nA `.catch()` on a shared node and `safeEncodeAsync` had the same hole.\n\nA visit now waits on an entry another branch holds, then replays its issues and runs its own checks, as a sync parse does. An async context carries a chain of its visits, so a real ancestor is still recognized after an await. Visits that would wait on each other fall back to a back-edge instead of deadlocking. Sync parses behave as before. The test shape comes from @playlikeboy's fork, whose version told ancestors apart using the open stack, which hangs on a cycle reached after an await.\n\nTwo limits remain:\n\n- **Cyclic input can still pass a union or `.catch()`.** Main does the same, sync and async: a node that closes its cycle through an unfinished ancestor caches a clean result, and another reference reuses it. JSON input can't be cyclic, so this is a separate bug.\n- **Many distinct shared nodes in flight stay quadratic.** With n visits waiting on a node that holds n references to different in-flight nodes, each reference walks everything waiting above it. JSON input can't share references, so this takes an object graph.\n\n| axis | result |\n| --- | --- |\n| runtime | CPU minimums at load 330–430, so indicative only. Sync `z.object().parse` and sync recursive parses within noise (0 to +3%). Async recursive +8–11% with nothing async and +4–5% with an async leaf, since each visit spreads its context. Async with a shared node +13% minimum, +36% median. `Array(20000).fill(shared)` 3 → 31 ms, since each reference now returns a promise. The quadratic shape above 86 ms → 7.1 s at n=8000 |\n| memory | per-schema bytes unchanged within 1 B, `dict-mode.ts` identical. Heap +1.7% during an async parse with 6,560 visits pending, and nothing retained after it |\n| bundle | classic `zod-full` +201 B gzipped (26,260 → 26,461), a classic recursive fixture +204 B (22,119 → 22,323). `zod-mini-full` unchanged (4,632). `zod/mini` with the memoizer opted in +212 B (5,671 → 5,883, +3.7%) |\n\nCloses #6683",
+  "candidate_plan": "Claims about the current snapshot:\n- packages/zod/src/v4/core/memoizer.ts exists in the current snapshot.\n- `bucketFor` is defined in `packages/zod/src/v4/core/memoizer.ts`.\n- `blockedOn` is defined in `packages/zod/src/v4/core/memoizer.ts`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "packages/zod/src/v4/core/memoizer.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/zod/src/v4/core/memoizer.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`bucketFor` is defined in `packages/zod/src/v4/core/memoizer.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/zod/src/v4/core/memoizer.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "`blockedOn` is defined in `packages/zod/src/v4/core/memoizer.ts`.",
+      "accepted_statuses": [
+        "DISPROVED"
+      ],
+      "required_evidence_paths": [
+        "packages/zod/src/v4/core/memoizer.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_absent"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/colinhacks/zod/pull/6738",
+  "base_sha": "a6b6263a9e1be184acc35ac44d075234dda8c639",
+  "head_sha": "3221f46c49555a25ce8c8eff35e9c7823e7b36e1",
+  "license_spdx": "MIT",
+  "repository": "colinhacks/zod",
+  "pull_request": 6738
+}

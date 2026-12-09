@@ -1,0 +1,46 @@
+{
+  "case_id": "httpx-3871",
+  "case_version": "v2",
+  "fixture_repo": "httpx-3871",
+  "fixture_revision": "7cff5f79bc78649bbcd3fd9aa7a74c86e0f63016",
+  "change_request": "Release 0.29\n\nAfter discussion with @cgl. Let's release a 0.29 version, get this done.",
+  "candidate_plan": "Claims about the current snapshot:\n- httpx/__version__.py exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "httpx/__version__.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "httpx/__version__.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/encode/httpx/pull/3871",
+  "base_sha": "7cff5f79bc78649bbcd3fd9aa7a74c86e0f63016",
+  "head_sha": "3b05b151e434eb45b351027c78cfaf40c80f397c",
+  "license_spdx": "BSD-3-Clause",
+  "repository": "encode/httpx",
+  "pull_request": 3871
+}

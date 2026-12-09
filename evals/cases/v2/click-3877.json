@@ -1,0 +1,57 @@
+{
+  "case_id": "click-3877",
+  "case_version": "v2",
+  "fixture_repo": "click-3877",
+  "fixture_revision": "06b2a678741131fd577ce170e23e5ca0aeba0309",
+  "change_request": "Add `Parameter.spec` and deprecate `human_readable_name`\n\nThis a follow up of https://github.com/pallets/click/pull/3821 , where I introduced a new `Option.get_help_spec` utility.\n\nWhile discussing this change, [I realized we had 3 aspects](https://github.com/pallets/click/pull/3821#issuecomment-5510226827) of a parameter for 3 different audiences:\n- `decls`: what the developer provide to its argument or option\n- `spec`: what the user see in `--help` and what it provide to the CLI\n- `name`: what is used internally in Click to identify that argument or option\n\nAnd I just realize now that I can harmonize this vocabulary in the whole Click codebase with a small effort. This PR is that effort.\n\nFor illustration, here is the value of each property as taken from the documentation:\n\n| | `@click.argument('recipe')` | `@click.option('-g', '--gluten-free/--no-gluten-free')` |\n|---|---|---|\n| `decls` | `('recipe',)` | `('-g', '--gluten-free/--no-gluten-free')` |\n| `spec` | `RECIPE` | `--gluten-free` |\n| `name` | `recipe` | `gluten_free` |\n| `opts` | `['recipe']` | `['-g', '--gluten-free']` |\n| `secondary_opts` | `[]` | `['--no-gluten-free']` |\n\nThe effects this PR has:\n- Rename `Parameter.human_readable_name` to `Parameter.spec` and deprecate the former\n- Make `get_help_spec` more generic by moving it from `Option` to `Parameter`\n- Document `opts` and `opts `\n\nAnd as such targets 8.6.0.\n\nI still did not pushed my luck too much by proposing a rename of the `.name` property into `.id` or `.uid` as in [my original comment](https://github.com/pallets/click/pull/3821#issuecomment-5510226827) to keep this proposal reasonable. 😇",
+  "candidate_plan": "Claims about the current snapshot:\n- tests/test_deprecations.py exists in the current snapshot.\n- `test_attr_deprecated` is defined in `tests/test_deprecations.py`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "tests/test_deprecations.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_deprecations.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`test_attr_deprecated` is defined in `tests/test_deprecations.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_deprecations.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/pallets/click/pull/3877",
+  "base_sha": "06b2a678741131fd577ce170e23e5ca0aeba0309",
+  "head_sha": "9f0bcdf0d868edfc71435cd0aac2dcc08cf94828",
+  "license_spdx": "BSD-3-Clause",
+  "repository": "pallets/click",
+  "pull_request": 3877
+}

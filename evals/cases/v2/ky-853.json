@@ -1,0 +1,68 @@
+{
+  "case_id": "ky-853",
+  "case_version": "v2",
+  "fixture_repo": "ky-853",
+  "fixture_revision": "d3750141ce7540fcb68137e3b73536dd0e9cec3d",
+  "change_request": "Fix minor typos and improve backtick consistency\n\n# Fix minor typos and improve documentation consistency\n\n## Description\n**This PR addresses several minor typos and consistency issues in the `ky` documentation and source code comments to ensure a high-quality, professional appearance and better readability:**\n\n- **Standardized Terminology:** Corrected \"Ky-instances\" to \"Ky instances\" in the `readme.md` and type definitions for better style consistency.\n- **Improved Syntax Highlighting:** Added missing backticks to key code symbols like `response` and `undefined` in `readme.md` code block comments.\n- **Professional JSDoc Formatting:** Added missing backticks to internal error class names (`KyError`, `HTTPError`, `NetworkError`, `TimeoutError`, and `ForceRetryError`) in `source/utils/type-guards.ts` and `source/core/Ky.ts` comments.\n\n## Type of Change\n- [x] Documentation update (non-breaking change; fixes typos and formatting)\n\n## Checklist\n- [x] My changes follow the code style of this project.\n- [x] I have performed a self-review of my own changes.\n- [x] My changes generate no new warnings.\n\n# Thank You!",
+  "candidate_plan": "Claims about the current snapshot:\n- source/types/options.ts exists in the current snapshot.\n- `NormalizedOptions` is defined in `source/types/options.ts`.\n- source/utils/type-guards.ts exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "source/types/options.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "source/types/options.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`NormalizedOptions` is defined in `source/types/options.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "source/types/options.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "source/utils/type-guards.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "source/utils/type-guards.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/sindresorhus/ky/pull/853",
+  "base_sha": "d3750141ce7540fcb68137e3b73536dd0e9cec3d",
+  "head_sha": "0a5473962f3a7b7c969c986725938e383867d55b",
+  "license_spdx": "MIT",
+  "repository": "sindresorhus/ky",
+  "pull_request": 853
+}

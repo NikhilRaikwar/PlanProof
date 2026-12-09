@@ -1,0 +1,57 @@
+{
+  "case_id": "zod-6735",
+  "case_version": "v2",
+  "fixture_repo": "zod-6735",
+  "fixture_revision": "8651451b82b454847ef9d6d8cc533496853a10d8",
+  "change_request": "fix(v4): report a capped union option on encode\n\nEncode checks a size bound in its check-free first pass since #6698. A failure there marked the option aborted, and the union fallback from #6662 skips aborted options. So on encode, a capped array, set or map reported `invalid_union` where 4.6.7 reported `too_big`. This hasn't shipped.\n\n```ts\nz.safeEncode(z.union([z.array(z.string()).max(1), z.string()]), [\"a\", \"b\"]);\n// 4.6.7: too_big\n// main:  invalid_union\n// now:   too_big\n```\n\nNothing else reads that flag on a failed first pass. The abort check gets the same answer from the issues, and no check runs on that result, so the flag is gone. What's accepted doesn't change. Two capped options still give `invalid_union`, as they do on parse, and so does a type failure beside the cap.\n\n| axis | result |\n| --- | --- |\n| runtime | only reached when an encode's first pass fails. Interleaved minimums, load 42–77, so indicative only: capped union encode 2,175 → 1,113 ns since it no longer builds `invalid_union`, encode with a type failure 1,124 → 1,069 ns, `z.object().parse` 39.5 → 39.6 ns |\n| memory | per-schema bytes unchanged; nothing is added to an instance |\n| bundle | classic `zod-full` −4 B gzipped (26,261 → 26,257); `zod-mini-full` −7 B (4,639 → 4,632) |\n\nRefs #6659",
+  "candidate_plan": "Claims about the current snapshot:\n- packages/zod/src/v4/classic/tests/union.test.ts exists in the current snapshot.\n- `encode` is defined in `packages/zod/src/v4/classic/tests/union.test.ts`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "packages/zod/src/v4/classic/tests/union.test.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/zod/src/v4/classic/tests/union.test.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`encode` is defined in `packages/zod/src/v4/classic/tests/union.test.ts`.",
+      "accepted_statuses": [
+        "DISPROVED"
+      ],
+      "required_evidence_paths": [
+        "packages/zod/src/v4/classic/tests/union.test.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_absent"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/colinhacks/zod/pull/6735",
+  "base_sha": "8651451b82b454847ef9d6d8cc533496853a10d8",
+  "head_sha": "1d211eb5c787724c73fec20aa669657ad5e4c80b",
+  "license_spdx": "MIT",
+  "repository": "colinhacks/zod",
+  "pull_request": 6735
+}

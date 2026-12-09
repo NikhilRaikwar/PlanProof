@@ -1,0 +1,68 @@
+{
+  "case_id": "ky-874",
+  "case_version": "v2",
+  "fixture_repo": "ky-874",
+  "fixture_revision": "06375efbacfc1bdc96f7a4de7560684b765e1274",
+  "change_request": "Improve `Retry-After` handling",
+  "candidate_plan": "Claims about the current snapshot:\n- source/errors/HTTPError.ts exists in the current snapshot.\n- `HTTPError` is defined in `source/errors/HTTPError.ts`.\n- source/types/hooks.ts exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "source/errors/HTTPError.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "source/errors/HTTPError.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`HTTPError` is defined in `source/errors/HTTPError.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "source/errors/HTTPError.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "source/types/hooks.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "source/types/hooks.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/sindresorhus/ky/pull/874",
+  "base_sha": "06375efbacfc1bdc96f7a4de7560684b765e1274",
+  "head_sha": "6aa73789decd93e3bb418ab91b52a586f350548e",
+  "license_spdx": "MIT",
+  "repository": "sindresorhus/ky",
+  "pull_request": 874
+}

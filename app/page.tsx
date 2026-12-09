@@ -984,7 +984,7 @@ function CtaSection({ connected }: { connected: boolean }) {
 
             <div className="footer-status-pill">
               <span className="footer-status-dot" />
-              <span>Live production deployment</span>
+              <span>Run locally with Docker</span>
             </div>
           </div>
         </div>

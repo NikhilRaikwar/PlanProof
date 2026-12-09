@@ -1,0 +1,68 @@
+{
+  "case_id": "vitest-12233",
+  "case_version": "v2",
+  "fixture_repo": "vitest-12233",
+  "fixture_revision": "1c01d047866344df755e7d0f870e6e7600936d41",
+  "change_request": "perf(pool): prewarm test file imports while the worker starts\n\nStacks on https://github.com/vitest-dev/vitest/pull/12231. Let's merge that one first so changelog shows correct `fix:` for it.\n\nWhen the pool starts a new worker, the server sits idle until the worker boots and starts requesting modules. We already know what it will request: the test file and everything it imports. So the server now starts transforming those modules right away. When the worker requests a module, it gets the finished result, or waits on the transform that's already running.\n\nSee before-after, how main thread used to be idle during worker boot up. In after-picture it's doing work while workers boot.\n\n<img height=\"400\" alt=\"image\" src=\"https://github.com/user-attachments/assets/304e432b-f8d2-4598-b3d6-df8dce0b4a05\" />\n\nResults from `vitest-dev/benchmarks` (M4 Pro, 3 runs per cell):\n\n| App | forks (warm) | threads (warm) | forks (cold) |\n| --- | ---: | ---: | ---: |\n| barrel-hell | −43% | −20% | −41% |\n| setup-mocks | −35% | −17% | −33% |\n| micro-utils | −23% | −18% | −22% |\n| node-backend | −19% | −17% | −17% |\n| node-library | −14% | −14% | −13% |\n| enterprise-monolith | −12% | −3% | −15% |\n| enterprise-monolith-xl | −8% | ~0 | −11% |\n| design-system (jsdom) | −8% | −3% | −7% |\n| react-spa (jsdom) | −5% | −3% | −2% |\n| vue-spa (jsdom) | −4% | −3% | −6% |\n| cpu-bound | −4% | −3% | −4% |\n| late-graphs | ~0 | ~0 | ~0 |\n| deps-heavy | ~0 (noisy) | ~0 | ~0 |",
+  "candidate_plan": "Claims about the current snapshot:\n- packages/vitest/src/node/pools/pool.ts exists in the current snapshot.\n- `cancelTask` is defined in `packages/vitest/src/node/pools/pool.ts`.\n- packages/vitest/src/node/pools/poolRunner.ts exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "packages/vitest/src/node/pools/pool.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/vitest/src/node/pools/pool.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`cancelTask` is defined in `packages/vitest/src/node/pools/pool.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/vitest/src/node/pools/pool.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "packages/vitest/src/node/pools/poolRunner.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/vitest/src/node/pools/poolRunner.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/vitest-dev/vitest/pull/12233",
+  "base_sha": "1c01d047866344df755e7d0f870e6e7600936d41",
+  "head_sha": "7e312f7fcc2bf8b1e4bc4b54a6f3e13919b917fc",
+  "license_spdx": "MIT",
+  "repository": "vitest-dev/vitest",
+  "pull_request": 12233
+}

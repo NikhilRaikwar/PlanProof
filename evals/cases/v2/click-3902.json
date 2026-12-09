@@ -1,0 +1,68 @@
+{
+  "case_id": "click-3902",
+  "case_version": "v2",
+  "fixture_repo": "click-3902",
+  "fixture_revision": "8abb77a8432e03ed14a95f972b44f905279415a7",
+  "change_request": "Help pages no longer break a line within a hyphenated word\n\nAlso fixes `write_usage` breaking a line inside an argument. Closes #3362.\n\nAlso reverts part of https://github.com/pallets/click/pull/3420 now that long words truncation is simplified.",
+  "candidate_plan": "Claims about the current snapshot:\n- src/click/_textwrap.py exists in the current snapshot.\n- `TextWrapper` is defined in `src/click/_textwrap.py`.\n- src/click/formatting.py exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "src/click/_textwrap.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "src/click/_textwrap.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`TextWrapper` is defined in `src/click/_textwrap.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "src/click/_textwrap.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "src/click/formatting.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "src/click/formatting.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/pallets/click/pull/3902",
+  "base_sha": "8abb77a8432e03ed14a95f972b44f905279415a7",
+  "head_sha": "7996a89c5a4ce1c451e2e1c9c5a00eb0c844d4ce",
+  "license_spdx": "BSD-3-Clause",
+  "repository": "pallets/click",
+  "pull_request": 3902
+}

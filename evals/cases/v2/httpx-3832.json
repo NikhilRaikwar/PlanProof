@@ -1,0 +1,46 @@
+{
+  "case_id": "httpx-3832",
+  "case_version": "v2",
+  "fixture_repo": "httpx-3832",
+  "fixture_revision": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+  "change_request": "Version 1.0\n\nThis carries the Version 1.0 changes from [PR #3796](https://github.com/encode/httpx/pull/3796) and adds a temporary pytest warning filter to unblock its failing CI test.",
+  "candidate_plan": "Claims about the current snapshot:\n- httpx/__version__.py exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "httpx/__version__.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "httpx/__version__.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/encode/httpx/pull/3832",
+  "base_sha": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+  "head_sha": "aa6d8bb0ba7e457010fe0b392fe59876a9b9f2cb",
+  "license_spdx": "BSD-3-Clause",
+  "repository": "encode/httpx",
+  "pull_request": 3832
+}

@@ -1,0 +1,68 @@
+{
+  "case_id": "click-3921",
+  "case_version": "v2",
+  "fixture_repo": "click-3921",
+  "fixture_revision": "e38188e9e205005d5af5f9e59df51904c984586a",
+  "change_request": "Python 3.11 cleanups\n\nSome small cleanups following the upgrade of minimal python from 3.10 to 3.11 (see https://github.com/pallets/click/pull/3920).",
+  "candidate_plan": "Claims about the current snapshot:\n- src/click/_compat.py exists in the current snapshot.\n- `get_best_encoding` is defined in `src/click/_compat.py`.\n- src/click/_utils.py exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "src/click/_compat.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "src/click/_compat.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`get_best_encoding` is defined in `src/click/_compat.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "src/click/_compat.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "src/click/_utils.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "src/click/_utils.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/pallets/click/pull/3921",
+  "base_sha": "e38188e9e205005d5af5f9e59df51904c984586a",
+  "head_sha": "34e513b402804d0ab489b586ab3d7eb90a261bda",
+  "license_spdx": "BSD-3-Clause",
+  "repository": "pallets/click",
+  "pull_request": 3921
+}

@@ -22,7 +22,7 @@ from app.ingestion.sources import (
 )
 from app.repositories.runs import RunRepository
 
-PARSER_VERSION = "ast-regex-v1"
+PARSER_VERSION = "ast-treesitter-v1"
 INDEX_VERSION = "files-symbols-v1"
 _IGNORE_DIRS = {
     ".git",
@@ -270,7 +270,7 @@ class SnapshotIngestionService:
             extracted: list[ExtractedSymbol] = (
                 extract_python_symbols(Path(file["relative_path"]), file["text"])
                 if file["language"] == "python"
-                else extract_jsts_symbols(file["text"])
+                else extract_jsts_symbols(file["text"], path=file["relative_path"])
             )
             result.extend(
                 {"relative_path": file["relative_path"], **symbol.__dict__} for symbol in extracted

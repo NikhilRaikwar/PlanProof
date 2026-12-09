@@ -1,0 +1,68 @@
+{
+  "case_id": "axios-11472",
+  "case_version": "v2",
+  "fixture_repo": "axios-11472",
+  "fixture_revision": "9e0bac894bc1c34d860ccee13affc9f2df13c91c",
+  "change_request": "fix(http): ignore inherited proxy environment variables (v0.x)\n\n### Summary\n\nThe Node HTTP adapter resolved the proxy for a request through `proxy-from-env`, which reads variables as `process.env[name]`. That lookup also returns values inherited from `Object.prototype`, so a value that was never set in the environment could choose the proxy, override a real upper-case variable with a lower-case one, or (through `no_proxy`) skip the proxy the operator configured. `shouldBypassProxy` read `no_proxy` the same way.\n\nThe same fix for the 1.x line is in #11501.\n\n### Changes\n\n- `lib/helpers/proxyFromEnv.js` (new): resolves the proxy for a URL from the standard variables, adapted from `proxy-from-env` 1.1.0 (MIT, notice included in the file header). A name that is not set on `process.env` itself is ignored when `Object.prototype` has a property of the same name; any other name is read as before, so env objects that test runners replace or wrap keep working. Lookup order (`npm_config_<proto>_proxy`, `<proto>_proxy`, `npm_config_proxy`, `all_proxy`; lower case before upper case), scheme defaulting and `no_proxy` matching are unchanged. The only other difference is that a port on a parsed URL object is read as a decimal number, which matches every port `url.parse` produces.\n- `lib/adapters/http.js`: uses the new helper instead of `proxy-from-env`.\n- `lib/helpers/shouldBypassProxy.js`: reads `npm_config_no_proxy` / `no_proxy` through the same helper, in the same order as before.\n- `package.json` / `package-lock.json`: drops the now unused `proxy-from-env` runtime dependency (it stays in the lockfile as a dev-only transitive dependency of `puppeteer-core`).\n- `test/unit/helpers/proxyFromEnv.js` (new):\n  - lookup order, scheme defaulting, parsed URL input;\n  - `no_proxy` exact / suffix / wildcard / port matching, case-insensitive matching, IPv6 brackets, `npm_config_no_proxy` precedence in both helpers;\n  - inherited values ignored, and a replaced `process.env` that inherits its values still read;\n  - end-to-end adapter tests against local HTTP and HTTPS servers showing that inherited `http_proxy`, `https_proxy` and `no_proxy` values are ignored, that real environment proxies still work for HTTP and HTTPS targets, and that the proxy decision made again after a redirect uses the same rules.\n\n### Related issue\n\nN/A\n\n### Testing\n\n- Full unit suite (`mocha --exit --timeout 30000 'test/unit/**/*.js'`) on Node 24: 516 passing. The one failure, `should support HTTPS protocol`, calls `https://www.google.com` and fails the same way on unmodified `v0.x`.\n- New proxy tests on Node 18 and Node 24: 25 passing.\n- The adapter and `shouldBypassProxy` regression tests fail on unmodified `v0.x` and pass here.\n- Mutation checks: reading through the prototype, reading own properties only, reverting the adapter import, dropping `npm_config_no_proxy` from either helper, removing the `no_proxy` lower-casing, and using `parsedUrl.hostname` (losing IPv6 brackets) are each caught by the new tests.\n- Upstream parity: a differential run against `proxy-from-env` 1.1.0 over random environments and URLs showed no differences for any input the adapter can pass.\n- `eslint lib/**/*.js`: clean.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+  "candidate_plan": "Claims about the current snapshot:\n- lib/helpers/shouldBypassProxy.js exists in the current snapshot.\n- `hostToBytes` is defined in `lib/helpers/shouldBypassProxy.js`.\n- lib/helpers/proxyFromEnv.js exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "lib/helpers/shouldBypassProxy.js exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "lib/helpers/shouldBypassProxy.js"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`hostToBytes` is defined in `lib/helpers/shouldBypassProxy.js`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "lib/helpers/shouldBypassProxy.js"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "lib/helpers/proxyFromEnv.js exists in the current snapshot.",
+      "accepted_statuses": [
+        "DISPROVED"
+      ],
+      "required_evidence_paths": [
+        "lib/helpers/proxyFromEnv.js"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "javascript",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/axios/axios/pull/11472",
+  "base_sha": "9e0bac894bc1c34d860ccee13affc9f2df13c91c",
+  "head_sha": "237766a699ba87fdac3e3f229a02821e65d74104",
+  "license_spdx": "MIT",
+  "repository": "axios/axios",
+  "pull_request": 11472
+}

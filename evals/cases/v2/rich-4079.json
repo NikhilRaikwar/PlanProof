@@ -1,0 +1,68 @@
+{
+  "case_id": "rich-4079",
+  "case_version": "v2",
+  "fixture_repo": "rich-4079",
+  "fixture_revision": "19c67b9a3479841e9133bea94607c89ee931d3fc",
+  "change_request": "Inline table code\n\nFixes https://github.com/Textualize/rich/issues/4038",
+  "candidate_plan": "Claims about the current snapshot:\n- tests/test_markdown.py exists in the current snapshot.\n- `render` is defined in `tests/test_markdown.py`.\n- `test_inline_code_in_table_cells` is defined in `tests/test_markdown.py`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "tests/test_markdown.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_markdown.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`render` is defined in `tests/test_markdown.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_markdown.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "`test_inline_code_in_table_cells` is defined in `tests/test_markdown.py`.",
+      "accepted_statuses": [
+        "DISPROVED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_markdown.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_absent"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/Textualize/rich/pull/4079",
+  "base_sha": "19c67b9a3479841e9133bea94607c89ee931d3fc",
+  "head_sha": "cf3b5a16f7a76b2e8c4921d3314021bb72a6c5c1",
+  "license_spdx": "MIT",
+  "repository": "Textualize/rich",
+  "pull_request": 4079
+}

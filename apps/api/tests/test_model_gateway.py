@@ -147,6 +147,40 @@ async def test_demo_replay_is_the_fallback_when_configured_providers_fail(monkey
     assert result.provider == "demo-replay"
 
 
+@pytest.mark.asyncio
+async def test_provider_chain_can_put_anthropic_first(monkeypatch) -> None:
+    seen: list[str] = []
+
+    class AnthropicResponse(FakeResponse):
+        def json(self):
+            return {
+                "content": [{"type": "text", "text": "{\"ok\": true}"}],
+                "usage": {"input_tokens": 2, "output_tokens": 3},
+            }
+
+    class RecordingClient(FakeClient):
+        async def post(self, url, *args, **kwargs):
+            del args, kwargs
+            seen.append(url)
+            return AnthropicResponse()
+
+    monkeypatch.setattr(httpx, "AsyncClient", RecordingClient)
+    gateway = ProviderGateway(
+        Settings(
+            _env_file=None,
+            planproof_provider_chain="anthropic,openai",
+            anthropic_api_key=SecretStr("anthropic-key"),
+            anthropic_model="claude-test",
+            openai_api_key=SecretStr("openai-key"),
+            openai_model="gpt-test",
+        )
+    )
+    result = await gateway.complete(ModelRequest(system="s", user="u"))
+    assert result.provider == "anthropic"
+    assert result.total_tokens == 5
+    assert seen and seen[0].endswith("/v1/messages")
+
+
 def test_structured_response_rejects_invalid_json_and_non_object() -> None:
     with pytest.raises(ValueError):
         parse_json_object("not-json")

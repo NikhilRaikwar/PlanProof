@@ -1,0 +1,57 @@
+{
+  "case_id": "vitest-12231",
+  "case_version": "v2",
+  "fixture_repo": "vitest-12231",
+  "fixture_revision": "a176097d0b7119f78aa8d9a3013049e63b097f60",
+  "change_request": "fix(pool): prewarm files under their url\n\nFixes #11712\n\nNo performance impact in `vitest-dev/benchmarks` projects.",
+  "candidate_plan": "Claims about the current snapshot:\n- packages/vitest/src/node/pools/rpc.ts exists in the current snapshot.\n- `createMethodsRPC` is defined in `packages/vitest/src/node/pools/rpc.ts`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "packages/vitest/src/node/pools/rpc.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/vitest/src/node/pools/rpc.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`createMethodsRPC` is defined in `packages/vitest/src/node/pools/rpc.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/vitest/src/node/pools/rpc.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/vitest-dev/vitest/pull/12231",
+  "base_sha": "a176097d0b7119f78aa8d9a3013049e63b097f60",
+  "head_sha": "a4e0eb85f2a8d89732b297927928a0462109d8ef",
+  "license_spdx": "MIT",
+  "repository": "vitest-dev/vitest",
+  "pull_request": 12231
+}

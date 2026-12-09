@@ -1,0 +1,68 @@
+{
+  "case_id": "httpx-3690",
+  "case_version": "v2",
+  "fixture_repo": "httpx-3690",
+  "fixture_revision": "20380490fd0bd13c68704080754c1385bff96d69",
+  "change_request": "Add `.wait_ready` to parser for clean server disconnects\n\nAdd `.wait_ready()` to `HTTPParser`...\n\nWe need this in order to differentiate between clean disconnects at the start of a new request/response cycle, rather than a `ProtocolError` while calling `recv_method_line()`.",
+  "candidate_plan": "Claims about the current snapshot:\n- src/ahttpx/_parsers.py exists in the current snapshot.\n- `bounded_hex` is defined in `src/ahttpx/_parsers.py`.\n- `wait_ready` is defined in `src/ahttpx/_parsers.py`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "src/ahttpx/_parsers.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "src/ahttpx/_parsers.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`bounded_hex` is defined in `src/ahttpx/_parsers.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "src/ahttpx/_parsers.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "`wait_ready` is defined in `src/ahttpx/_parsers.py`.",
+      "accepted_statuses": [
+        "DISPROVED"
+      ],
+      "required_evidence_paths": [
+        "src/ahttpx/_parsers.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_absent"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/encode/httpx/pull/3690",
+  "base_sha": "20380490fd0bd13c68704080754c1385bff96d69",
+  "head_sha": "350221558d4f079fc4ab3673d81a4bc730fbb9c3",
+  "license_spdx": "BSD-3-Clause",
+  "repository": "encode/httpx",
+  "pull_request": 3690
+}

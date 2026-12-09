@@ -1,0 +1,57 @@
+{
+  "case_id": "pydantic-14487",
+  "case_version": "v2",
+  "fixture_repo": "pydantic-14487",
+  "fixture_revision": "10737eebc71a7d079cbd8f8522315c912e89a029",
+  "change_request": "Fix incorrect \"a\"/\"an\" articles in docstrings\n\nTypo fix only, no behaviour change.\n\n- `core_schema.int_schema()` docstring: \"a int\" → \"an int\" (3 places)\n- `NsResolver` docstring: \"an namespace\" → \"a namespace\"\n\n## Change Summary\n\n* [ ] I have read the [contributing guide](https://pydantic.dev/docs/validation/latest/get-started/contributing/) and I am assigned\n      to the issue I am closing.",
+  "candidate_plan": "Claims about the current snapshot:\n- pydantic/_internal/_namespace_utils.py exists in the current snapshot.\n- `get_module_ns_of` is defined in `pydantic/_internal/_namespace_utils.py`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "pydantic/_internal/_namespace_utils.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "pydantic/_internal/_namespace_utils.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`get_module_ns_of` is defined in `pydantic/_internal/_namespace_utils.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "pydantic/_internal/_namespace_utils.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/pydantic/pydantic/pull/14487",
+  "base_sha": "10737eebc71a7d079cbd8f8522315c912e89a029",
+  "head_sha": "348ccb26b52d9e7b5d39aff3f1e4a566c4b51a8c",
+  "license_spdx": "MIT",
+  "repository": "pydantic/pydantic",
+  "pull_request": 14487
+}

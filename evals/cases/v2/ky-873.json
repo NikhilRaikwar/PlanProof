@@ -1,0 +1,68 @@
+{
+  "case_id": "ky-873",
+  "case_version": "v2",
+  "fixture_repo": "ky-873",
+  "fixture_revision": "f37e82cda0df4001d7da7d029f235aa570df111a",
+  "change_request": "Add QUERY method support",
+  "candidate_plan": "Claims about the current snapshot:\n- source/core/constants.ts exists in the current snapshot.\n- `retry` is defined in `source/core/constants.ts`.\n- source/types/ky.ts exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "source/core/constants.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "source/core/constants.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`retry` is defined in `source/core/constants.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "source/core/constants.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "source/types/ky.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "source/types/ky.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/sindresorhus/ky/pull/873",
+  "base_sha": "f37e82cda0df4001d7da7d029f235aa570df111a",
+  "head_sha": "6ba48af6ec2992919cc5ba9841a94c2567bc69b6",
+  "license_spdx": "MIT",
+  "repository": "sindresorhus/ky",
+  "pull_request": 873
+}

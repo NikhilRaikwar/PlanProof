@@ -1,0 +1,68 @@
+{
+  "case_id": "click-3924",
+  "case_version": "v2",
+  "fixture_repo": "click-3924",
+  "fixture_revision": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "change_request": "Parser rewrite 2\n\n- Remove old parser that was private \n- Replace with with a private function `Command._parse_args`\n- That function is factored into static methods for `_build_opt_tables`, `_scan_tokens`, and `_assign_args`. \n- Remove protected args \n- Increase end to end test coverage for all cases I could think of related to parser branches \n- So far as I can tell no behavior changes for new parser except a bugfix. The parser now errors when a user invokes a normalized option that has collapsed to another option such that one is unreachable. It does not error when one of the names for an option collapses to another such as `-S` to `-s` for lowercase token normalization, when they are just other names for the same thing.\n- `split_arg_string` is now public. It was basically halfway public already where we import it in the docs but not from the top level to show how to make you own shell completion. Its very small. \n\nToDo: \n\n- [x] Make fixes from reviews",
+  "candidate_plan": "Claims about the current snapshot:\n- src/click/__init__.py exists in the current snapshot.\n- src/click/_utils.py exists in the current snapshot.\n- `Sentinel` is defined in `src/click/_utils.py`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "src/click/__init__.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "src/click/__init__.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "src/click/_utils.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "src/click/_utils.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`Sentinel` is defined in `src/click/_utils.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "src/click/_utils.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/pallets/click/pull/3924",
+  "base_sha": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "head_sha": "7a81527cb44fad28614e214b9c1089a6b0757659",
+  "license_spdx": "BSD-3-Clause",
+  "repository": "pallets/click",
+  "pull_request": 3924
+}

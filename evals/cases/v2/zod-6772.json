@@ -1,0 +1,68 @@
+{
+  "case_id": "zod-6772",
+  "case_version": "v2",
+  "fixture_repo": "zod-6772",
+  "fixture_revision": "2a343ed2a4ffbea73fb83862ee1e317662292481",
+  "change_request": "fix(v4): report an issue every union option shares once, beside the union\n\nWhen every option of a union failed, each option's full issue list went into `invalid_union.errors`. Options that parse the same child each carried that child's whole error, so a recursive union like this one built an error that doubles per level:\n\n```ts\nconst U = z.union([\n  z.object({ kind: z.literal(\"a\"), get child() { return U.optional(); } }),\n  z.object({ kind: z.literal(\"b\"), get child() { return U.optional(); } }),\n]);\n```\n\n348 bytes of JSON produced a 466 MB `error.message`, and `.format()` or `JSON.stringify(error.issues)` walked every path. Expression trees and ASTs written as a plain `z.union` of node kinds hit the same thing, with k kinds giving k^depth.\n\nAn issue every option reports identically is now reported once, at its own path, beside the union. If that leaves an option with no issues of its own, that option is the closest match, so the union reports only the shared issues:\n\n```ts\nz.union([z.object({ a: z.string(), t: z.literal(\"x\") }), z.object({ a: z.string(), t: z.literal(\"y\") })])\n  .safeParse({ a: 1, t: \"x\" });\n// before: invalid_union listing both options\n// after:  a: expected string\n```\n\nOptions that word an issue differently keep their own copies. This changes error output for union failures that share an issue, so it belongs in a minor release.\n\nCost: +325 B gzipped on classic and +340 B on a `zod/mini` bundle that uses `z.union`. Successful parses are unchanged; a failing union is about 5% slower when nothing is shared and about 50% slower when an issue is hoisted. A 40-level recursive failure now produces 41 issues.",
+  "candidate_plan": "Claims about the current snapshot:\n- packages/zod/src/v4/classic/tests/union.test.ts exists in the current snapshot.\n- `encode` is defined in `packages/zod/src/v4/classic/tests/union.test.ts`.\n- `paths` is defined in `packages/zod/src/v4/classic/tests/union.test.ts`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "packages/zod/src/v4/classic/tests/union.test.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/zod/src/v4/classic/tests/union.test.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`encode` is defined in `packages/zod/src/v4/classic/tests/union.test.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/zod/src/v4/classic/tests/union.test.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "`paths` is defined in `packages/zod/src/v4/classic/tests/union.test.ts`.",
+      "accepted_statuses": [
+        "DISPROVED"
+      ],
+      "required_evidence_paths": [
+        "packages/zod/src/v4/classic/tests/union.test.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_absent"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/colinhacks/zod/pull/6772",
+  "base_sha": "2a343ed2a4ffbea73fb83862ee1e317662292481",
+  "head_sha": "8fe17ca883dbfaba4db944bff46bd82a99cd4d6f",
+  "license_spdx": "MIT",
+  "repository": "colinhacks/zod",
+  "pull_request": 6772
+}

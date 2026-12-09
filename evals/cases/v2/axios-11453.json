@@ -1,0 +1,68 @@
+{
+  "case_id": "axios-11453",
+  "case_version": "v2",
+  "fixture_repo": "axios-11453",
+  "fixture_revision": "4ee8d46fc463770b8f5da718d5449a5b027b2c08",
+  "change_request": "fix(core): reject nullish url in getUri like dispatched requests\n\n## Summary\n\n`getUri` now applies the same url check as a dispatched request. For a config that the request would reject, it throws `AxiosError` with `ERR_INVALID_URL` instead of returning a uri the request would never send.\n\n#11237 added the check to `dispatchRequest` and deliberately left `getUri` alone, so the two disagreed: `axios.getUri({ params: { foo: 'bar' } })` returned `?foo=bar`, while `axios.get(undefined, { params: { foo: 'bar' } })` rejected. A caller using `getUri` to check or preview a config would get a uri back for a request that then fails.\n\n## Linked issue\n\nNo issue. Follow-up to #11237 and the review discussion on #11439.\n\n## Changes\n\n- `lib/core/assertValidRequestUrl.js`: the guard from `dispatchRequest`, moved to its own module so `dispatchRequest` and `Axios#getUri` share one predicate. It takes an adapter resolver and calls it only for a nullish url without `baseURL`, so a usable url never depends on adapter resolution. The message now ends with \"when baseURL is not set\" instead of \"for a dispatched request\", since `getUri` dispatches nothing. That message is unreleased, so no released behavior changes.\n- `lib/core/Axios.js`: `getUri` calls the guard after merging defaults, resolving the adapter the same way `dispatchRequest` does.\n- `lib/core/dispatchRequest.js`: calls the shared guard; behavior unchanged.\n- `tests/unit/api.test.js`: replaces the query-only `getUri` test with a matrix:\n  - nullish url without `baseURL` throws;\n  - a named built-in adapter throws, including fetch with `socketPath`;\n  - empty-string url, `baseURL`, `socketPath` on the http adapter and a custom adapter still return a uri;\n  - a usable url does not resolve an unavailable adapter;\n  - a url only an interceptor would supply still makes `getUri` throw.\n- `tests/browser/requestUrl.browser.test.js`: `getUri` cases under the browser default adapter, where `socketPath` is ignored.\n- `tests/unit/core/dispatchRequest.test.js`: updated message pattern.\n- `PRE_RELEASE_CHANGELOG.md`: new Bug Fixes entry, flagged as a behavior change. The unreleased #11237 entry no longer says `getUri` still returns query-only urls.\n- `PRE_RELEASE_DOCS.md`: pending docs entry for the `getUri` docs, README and upgrade guide.\n\n| Call | Before | After |\n|---|---|---|\n| `axios.getUri()` | `undefined` | throws `ERR_INVALID_URL` |\n| `axios.getUri({ params })` | `'?foo=bar'` | throws `ERR_INVALID_URL` |\n| `axios.getUri({ url: null, params })` | `'?foo=bar'` | throws `ERR_INVALID_URL` |\n| `getUri({ adapter: 'fetch', socketPath, params })` | `'?foo=bar'` | throws `ERR_INVALID_URL` |\n| `getUri({ params })` on an instance whose interceptor sets the url | `'?foo=bar'` | throws `ERR_INVALID_URL` |\n| `axios.getUri({ url: '', params })` | `'?foo=bar'` | unchanged |\n| `axios.getUri({ url: '/foo', params })` | `'/foo?foo=bar'` | unchanged |\n| `create({ baseURL }).getUri()` | `baseURL` | unchanged |\n| custom adapter function, nullish url | `'?foo=bar'` | unchanged |\n| `getUri({ socketPath, params })` | `'?foo=bar'` | unchanged in Node; throws in browsers (xhr ignores `socketPath`) |\n\n## Validation\n\nRun on Node v24.18.0 in a worktree of `v1.x` with this diff applied and a fresh `npm ci --ignore-scripts`:\n\n- `npx vitest run --project unit`: 1779 passed, 7 failed. The 7 failures are the http adapter DNS and `formDataHeaderPolicy` tests, which fail identically on unmodified `v1.x` in this environment (baseline: 1774 passed, 7 failed, same tests). No other unit test changed result.\n- `npx vitest run --project browser-headless tests/browser/requestUrl.browser.test.js tests/browser/instance.browser.test.js`: 78 passed.\n- `npx eslint` on the changed `lib/` and test files: clean.\n- `npx prettier --check` on the changed files: clean.\n- `npm run build`: succeeds. The built `dist/node/axios.cjs` throws `ERR_INVALID_URL` for `getUri({ params })` and returns `/u?a=1` for `getUri({ url: '/u', params: { a: 1 } })`.\n\nGitH",
+  "candidate_plan": "Claims about the current snapshot:\n- lib/core/Axios.js exists in the current snapshot.\n- `generateHTTPMethod` is defined in `lib/core/Axios.js`.\n- lib/core/dispatchRequest.js exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "lib/core/Axios.js exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "lib/core/Axios.js"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`generateHTTPMethod` is defined in `lib/core/Axios.js`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "lib/core/Axios.js"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "lib/core/dispatchRequest.js exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "lib/core/dispatchRequest.js"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "javascript",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/axios/axios/pull/11453",
+  "base_sha": "4ee8d46fc463770b8f5da718d5449a5b027b2c08",
+  "head_sha": "808719932864327110ad4045a634a165ff418426",
+  "license_spdx": "MIT",
+  "repository": "axios/axios",
+  "pull_request": 11453
+}

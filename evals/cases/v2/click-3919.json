@@ -1,0 +1,57 @@
+{
+  "case_id": "click-3919",
+  "case_version": "v2",
+  "fixture_repo": "click-3919",
+  "fixture_revision": "7512fb54ad93056eccf1577e6aa9c08ac30cf371",
+  "change_request": "Run the short stress jobs nightly, separate them from long tests\n\nI just realized that we do not have any stress tests running regularly. We skipped them because they were too long.\n\nTo get the best of both worlds, this PR:\n- Separate the long stress tests from the short ones\n- Activate nightly stress tests\n\nThis should increase our chances to catch funky regressions.\n\nThis PR targets `stable` so we benefits from them right away.\n\n### Running time\n\nHere is a comparison between the current Click tests and the ones on my fork with this branch:\n\n| Job | Before | All stress tests | Short stress tests only |\n| :-- | --: | --: | --: |\n| Stress 3.15 (main) | [5.85 s](https://github.com/pallets/click/actions/runs/43165175182/job/131005251733) | [30 min 18 s](https://github.com/kdeldycke/click/actions/runs/43206633200/job/131143328029) | 25 s |\n| Stress 3.15 (stable) | [5.18 s](https://github.com/pallets/click/actions/runs/43165175182/job/131005251892) | [1 h 05 min](https://github.com/kdeldycke/click/actions/runs/43206633200/job/131143328106) | 19 s |\n| Stress 3.15t (main) | [6.77 s](https://github.com/pallets/click/actions/runs/43165175182/job/131005252056) | [17 min 51 s](https://github.com/kdeldycke/click/actions/runs/43206633200/job/131143328126) | 34 s |\n| Stress 3.15t (stable) | [7.69 s](https://github.com/pallets/click/actions/runs/43165175182/job/131005252270) | [14 min 47 s](https://github.com/kdeldycke/click/actions/runs/43206633200/job/131143328115) | 21 s |\n| Stress Mac 3.15t (main) | [7.63 s](https://github.com/pallets/click/actions/runs/43165175182/job/131005252240) | [14 min 29 s](https://github.com/kdeldycke/click/actions/runs/43206633200/job/131181331229) | 48 s |\n| Stress Mac 3.15t (stable) | [6.29 s](https://github.com/pallets/click/actions/runs/43165175182/job/131005252310) | [9 min 56 s](https://github.com/kdeldycke/click/actions/runs/43206633200/job/131143327988) | 24 s |\n| **Sum of the 6 jobs** | **39 s** | **2 h 32 min** | **2 min 51 s** |\n\nThese results are the reasons I revised this PR in the first place to separate the long ones to the short ones.",
+  "candidate_plan": "Claims about the current snapshot:\n- tests/test_stream_lifecycle.py exists in the current snapshot.\n- `test_bytesiocopy_flush_propagates` is defined in `tests/test_stream_lifecycle.py`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "tests/test_stream_lifecycle.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_stream_lifecycle.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`test_bytesiocopy_flush_propagates` is defined in `tests/test_stream_lifecycle.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_stream_lifecycle.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/pallets/click/pull/3919",
+  "base_sha": "7512fb54ad93056eccf1577e6aa9c08ac30cf371",
+  "head_sha": "c683b4a504146b97a3ade86214976d5510e54d54",
+  "license_spdx": "BSD-3-Clause",
+  "repository": "pallets/click",
+  "pull_request": 3919
+}

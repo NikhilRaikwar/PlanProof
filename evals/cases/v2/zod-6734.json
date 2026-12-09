@@ -1,0 +1,57 @@
+{
+  "case_id": "zod-6734",
+  "case_version": "v2",
+  "fixture_repo": "zod-6734",
+  "fixture_revision": "8651451b82b454847ef9d6d8cc533496853a10d8",
+  "change_request": "fix(v4): skip a shape key that has no descriptor\n\nA Proxy, or a patched `Object.getOwnPropertyDescriptor`, can list a key with no descriptor. The first parse of an object schema and the shape helpers read `.enumerable` on that key and threw. The reporter sees this in production on a login call. These paths now skip the key, as the spread that resolves a shape always has.\n\n```ts\nconst shape = new Proxy({ name: z.string() }, { getOwnPropertyDescriptor: () => undefined });\nz.object(shape).parse({ name: \"x\" });\n// TypeError since 4.6.0, now {} as in 4.5.4\n```\n\n@AmineBenzaazaa's fix from the issue is cherry-picked as-is.\n\n| axis | result |\n| --- | --- |\n| runtime | only the cycle walk and the shape helpers change, and parsing doesn't reach them after the first walk. Interleaved minimums, load 42–77, so indicative only: `z.object().parse` 39.5 → 39.4 ns, building an object 5,317 → 5,276 ns, `.extend()` 6,225 → 5,986 ns |\n| memory | per-schema bytes unchanged within 6 B; nothing is added to an instance |\n| bundle | classic `zod-full` +4 B gzipped (26,261 → 26,265); `zod-mini-full` unchanged (4,639); `zod/mini` with the memoizer opted in +3 B (5,675 → 5,678) |\n\nCloses #6684",
+  "candidate_plan": "Claims about the current snapshot:\n- packages/zod/src/v4/core/memoizer.ts exists in the current snapshot.\n- `bucketFor` is defined in `packages/zod/src/v4/core/memoizer.ts`.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "packages/zod/src/v4/core/memoizer.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/zod/src/v4/core/memoizer.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`bucketFor` is defined in `packages/zod/src/v4/core/memoizer.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/zod/src/v4/core/memoizer.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/colinhacks/zod/pull/6734",
+  "base_sha": "8651451b82b454847ef9d6d8cc533496853a10d8",
+  "head_sha": "38e4e2598bf82de88441080c5e00cfb869877b64",
+  "license_spdx": "MIT",
+  "repository": "colinhacks/zod",
+  "pull_request": 6734
+}

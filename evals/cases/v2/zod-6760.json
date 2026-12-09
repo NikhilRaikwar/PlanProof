@@ -1,0 +1,68 @@
+{
+  "case_id": "zod-6760",
+  "case_version": "v2",
+  "fixture_repo": "zod-6760",
+  "fixture_revision": "c5ce5f60c1313d685ad20a2d86ef5db25aafd6fb",
+  "change_request": "fix(v4): skip a record key that converts to __proto__ at the write\n\nA record's key schema can return an object, and the parser compared that object to `\"__proto__\"` before the assignment converted it to a string. A key whose `toString()` answered `\"__proto__\"` passed the guard and then replaced the parsed record's prototype. The key is now converted once, and both the guard and the write use the converted value.\n\nThe same check is fixed in the compiled record path and in `zod/v3`. The compiled exhaustive branch (`z.record(z.enum([...]).transform(...))`) had no check at all, so even a plain-string `\"__proto__\"` produced by a key transform got through there. The runtime already skipped it.\n\nBundle cost is about 20 B gzipped on a record fixture, classic or mini, and nothing for bundles that don't use records. Schema memory is unchanged.",
+  "candidate_plan": "Claims about the current snapshot:\n- packages/zod/src/v3/helpers/parseUtil.ts exists in the current snapshot.\n- `addIssueToContext` is defined in `packages/zod/src/v3/helpers/parseUtil.ts`.\n- packages/zod/src/v3/tests/record.test.ts exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "packages/zod/src/v3/helpers/parseUtil.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/zod/src/v3/helpers/parseUtil.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`addIssueToContext` is defined in `packages/zod/src/v3/helpers/parseUtil.ts`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/zod/src/v3/helpers/parseUtil.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "packages/zod/src/v3/tests/record.test.ts exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "packages/zod/src/v3/tests/record.test.ts"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "pr-corpus",
+    "diff",
+    "typescript"
+  ],
+  "source_url": "https://github.com/colinhacks/zod/pull/6760",
+  "base_sha": "c5ce5f60c1313d685ad20a2d86ef5db25aafd6fb",
+  "head_sha": "7894e4ebc3cd69df506ee2aabfb562092ea3ef36",
+  "license_spdx": "MIT",
+  "repository": "colinhacks/zod",
+  "pull_request": 6760
+}

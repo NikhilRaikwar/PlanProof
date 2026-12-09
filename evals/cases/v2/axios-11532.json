@@ -1,0 +1,68 @@
+{
+  "case_id": "axios-11532",
+  "case_version": "v2",
+  "fixture_repo": "axios-11532",
+  "fixture_revision": "b91e6e4d7700a31f8c0c95afffee2f307cf4a2cc",
+  "change_request": "fix: send a Blob or File body's type as Content-Type in the fetch and XHR adapters\n\n## Summary\n\nWith the fetch adapter (and XHR in browsers), a POST, PUT or PATCH with a `Blob` or `File` body is sent with `Content-Type: application/x-www-form-urlencoded`, not the Blob's type:\n\n```js\nconst file = new File(['{\"a\":1}'], 'a.json', { type: 'application/json' });\nawait axios.put(url, file, { adapter: 'http' });  // Content-Type: application/json\nawait axios.put(url, file, { adapter: 'fetch' }); // Content-Type: application/x-www-form-urlencoded\n```\n\nThe default `transformRequest` returns Blob and File bodies untouched, so `dispatchRequest` adds its urlencoded default. The Node HTTP adapter replaces that default with the Blob's type for a non-empty Blob (`lib/adapters/http.js`), but the fetch and XHR adapters send it as an explicit header, which overrides the Blob's own type. Uploads to presigned URLs (S3 and similar), which often require a specific content type, get the wrong one.\n\n## Linked issue\n\nNo open issue. This bug was reported in #1643 and fixed in #1773, which was reverted in #3289 because it replaced a `Content-Type` that the developer had set (#3232). This PR keeps that order: an explicit `Content-Type` on the request always wins, and the Blob's type only replaces axios's own urlencoded default.\n\nRelated: #11277 makes the Node HTTP adapter apply the type to empty Blobs. This PR already does that for POST, PUT and PATCH, including with a custom `transformRequest`, so most of #11277 becomes redundant. What remains of it would make the Node HTTP adapter replace an explicit `Content-Type` on empty Blobs too, which moves it further from fetch and XHR, and its changelog entry would overlap this one.\n\n## Changes\n\n- `dispatchRequest` chooses the default `Content-Type` for POST, PUT and PATCH after `transformRequest` runs: the Blob or File's `type`, or `application/octet-stream` when the type is empty, and `application/x-www-form-urlencoded` for every other body as before. It still never overwrites a `Content-Type` that the request sets (including `false`, which leaves the header to the runtime).\n- The default `transformRequest` is unchanged. Choosing the type in `dispatchRequest` instead means a custom `transformRequest` that replaces the default also gets the fix, a transform that turns the Blob into another body does not inherit its type, and GET, DELETE and other methods are not affected.\n- Tests:\n  - fetch adapter in Node: File (checks the body too), POST, typeless Blob, explicit header kept, `Content-Type: false`, a replaced `transformRequest`, and a DELETE that gets no `Content-Type`.\n  - XHR in the browser: File (checks the body is the File), typed Blob, typeless Blob, explicit header kept, and a DELETE that gets no `Content-Type`.\n  - Node HTTP adapter: empty Blob, empty File, empty typeless Blob, a replaced `transformRequest`, a GET that gets no `Content-Type`, and the existing handling of an explicit `Content-Type` string and of `false` for a non-empty Blob.\n\n## Validation\n\nNode 26.13.1, macOS:\n\n- New tests against the base code: 8 unit tests and 3 browser tests fail in each of Chromium, Firefox and WebKit, and all pass with the fix. The explicit-header, `false` and GET/DELETE tests pass on the base too; they guard behavior that must not change.\n- Mutation checks on `dispatchRequest`: dropping `isBlob` or `isFile`, dropping the `application/octet-stream` fallback, hardcoding `application/octet-stream`, changing the rewrite flag to `true` or `undefined`, applying the type to every method, and the earlier `transformRequest` version of this fix are each caught by at least one unit or browser test.\n- `npm run lint`: passes.\n- `npm run build`: passes.\n- `npm run test:vitest:unit`: 78 files, 1872 passed, 1 skipped.\n- `npm run test:vitest:browser:headless`: 84 files, 1170 passed, 3 skipped (Chromium, Firefox, WebKit).\n- Module and smoke suites: not run; no exports, packaging or types change.\n- GitHub Actions: workflows are `ac",
+  "candidate_plan": "Claims about the current snapshot:\n- lib/core/dispatchRequest.js exists in the current snapshot.\n- `dispatchRequest` is defined in `lib/core/dispatchRequest.js`.\n- tests/browser/headers.browser.test.js exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "lib/core/dispatchRequest.js exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "lib/core/dispatchRequest.js"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`dispatchRequest` is defined in `lib/core/dispatchRequest.js`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "lib/core/dispatchRequest.js"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "tests/browser/headers.browser.test.js exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/browser/headers.browser.test.js"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "javascript",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/axios/axios/pull/11532",
+  "base_sha": "b91e6e4d7700a31f8c0c95afffee2f307cf4a2cc",
+  "head_sha": "017ddb07568389da7e28bc145e4305884d380221",
+  "license_spdx": "MIT",
+  "repository": "axios/axios",
+  "pull_request": 11532
+}

@@ -1,0 +1,68 @@
+{
+  "case_id": "starlette-3736",
+  "case_version": "v2",
+  "fixture_repo": "starlette-3736",
+  "fixture_revision": "3bc0e6190d13f280bea822bce957c2903043aa30",
+  "change_request": "Include `functools.partial` endpoints in the generated schema\n\n# Summary\n\nA `Route` whose endpoint is a `functools.partial` is left out of the generated schema. `get_endpoints` checks `inspect.isfunction(route.endpoint)`, which is false for a partial, so the route falls into the class branch, has no `get`/`post` attributes and is skipped. The same happens for a partial around an `HTTPEndpoint` subclass.\n\n`Route.__init__` and `WebSocketRoute.__init__` already unwrap partials before the same `inspect.isfunction` check, so the route itself serves requests normally. This applies the same unwrapping in `get_endpoints` and uses the unwrapped endpoint in both branches, so the handler's docstring is the one parsed.\n\n```python\nRoute(\"/users\", endpoint=functools.partial(list_users), methods=[\"GET\"])\n# before: paths == {}\n# after:  paths == {\"/users\": {\"get\": {...}}}\n```\n\n# Checklist\n\n- [x] I understand that this PR may be closed in case there was no previous discussion. (This doesn't apply to typos!)\n- [x] I've added a test for each change that was introduced, and I tried as much as possible to make a single atomic change.\n- [x] I've updated the documentation accordingly.",
+  "candidate_plan": "Claims about the current snapshot:\n- starlette/schemas.py exists in the current snapshot.\n- `BaseSchemaGenerator` is defined in `starlette/schemas.py`.\n- tests/test_schemas.py exists in the current snapshot.\n",
+  "critical_expected_assumptions": [
+    {
+      "statement_hint": "starlette/schemas.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "starlette/schemas.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    },
+    {
+      "statement_hint": "`BaseSchemaGenerator` is defined in `starlette/schemas.py`.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "starlette/schemas.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "symbol_present"
+    },
+    {
+      "statement_hint": "tests/test_schemas.py exists in the current snapshot.",
+      "accepted_statuses": [
+        "VERIFIED"
+      ],
+      "required_evidence_paths": [
+        "tests/test_schemas.py"
+      ],
+      "label_source": "diff",
+      "claim_kind": "existence"
+    }
+  ],
+  "forbidden_unsupported_claims": [],
+  "expected_human_escalation": false,
+  "provider_configuration": {
+    "mode": "replay",
+    "seed": 0,
+    "extractor": "claim-block-v1"
+  },
+  "tool_index_configuration": {
+    "parser": "ast-treesitter-v1"
+  },
+  "budget_configuration": {
+    "max_model_calls": 3,
+    "max_tool_calls": 20
+  },
+  "tags": [
+    "python",
+    "pr-corpus",
+    "diff"
+  ],
+  "source_url": "https://github.com/Kludex/starlette/pull/3736",
+  "base_sha": "3bc0e6190d13f280bea822bce957c2903043aa30",
+  "head_sha": "1403125965c36d0f301e708b6319ba0ad1dfd4f9",
+  "license_spdx": "BSD-3-Clause",
+  "repository": "encode/starlette",
+  "pull_request": 3736
+}
